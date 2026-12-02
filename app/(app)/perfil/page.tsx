@@ -1,5 +1,3 @@
-import { cookies } from "next/headers";
-import { COOKIE_TEMA, temaDesdeCookie } from "@/lib/dominio/tema";
 import Link from "next/link";
 import { Avatar } from "@/components/nav/panel-cuenta";
 import { Insignia } from "@/components/perfil/insignia";
@@ -22,7 +20,6 @@ import { requerirPerfil } from "@/lib/supabase/permisos";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 import { cn } from "@/lib/utils/cn";
 import { AvisosEmail } from "./avisos-email";
-import { ElegirTema } from "./tema";
 import { FormularioTelefono } from "./formulario-telefono";
 
 function Seccion({
@@ -334,9 +331,8 @@ export default async function PaginaPerfil() {
             <Card>
               <FormularioTelefono telefono={perfil.telefono} />
             </Card>
-            <Card className="flex flex-col gap-2">
+            <Card>
               <AvisosEmail inicial={datos?.avisos_email ?? false} />
-              <ElegirTema inicial={temaDesdeCookie((await cookies()).get(COOKIE_TEMA)?.value)} />
             </Card>
           </Seccion>
         </div>

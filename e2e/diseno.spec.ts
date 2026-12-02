@@ -57,20 +57,13 @@ test("con movimiento reducido las pantallas entran sin animar", async ({ browser
   expect(duracion).toBeLessThan(0.01);
 });
 
-test("el tema oscuro se elige en el perfil y se mantiene al volver", async ({ browser }) => {
+test("la plataforma se ve en tema claro aunque el dispositivo esté en oscuro", async ({ browser }) => {
   const a = await sesion(browser, "asesor2.nqn@pea.local");
-  await a.goto("/perfil");
-  const tema = a.getByRole("radiogroup", { name: "Tema" });
-  await tema.getByRole("radio", { name: "Oscuro" }).click();
-  await expect(a.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expect(tema.getByRole("radio", { name: "Oscuro" })).toHaveAttribute("aria-checked", "true");
-  await a.waitForTimeout(300);
+  await a.emulateMedia({ colorScheme: "dark" });
   await a.goto("/inicio");
-  await expect(a.locator("html")).toHaveAttribute("data-theme", "dark");
-  expect(await a.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(15, 15, 26)");
+  expect(await a.evaluate(() => getComputedStyle(document.body).backgroundColor)).not.toBe("rgb(15, 15, 26)");
   await a.goto("/perfil");
-  await a.getByRole("radiogroup", { name: "Tema" }).getByRole("radio", { name: "Sistema" }).click();
-  await expect(a.locator("html")).not.toHaveAttribute("data-theme", /.+/);
+  await expect(a.getByRole("radiogroup", { name: "Tema" })).toHaveCount(0);
 });
 
 test("Contenido busca por título", async ({ browser }) => {

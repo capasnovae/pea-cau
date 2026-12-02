@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { contraste, leerTokens, temaDesdeCookie } from "./tema";
+import { contraste, leerTokens } from "./tema";
 
 const css = readFileSync(new URL("../../app/globals.css", import.meta.url), "utf8");
 
@@ -43,8 +43,8 @@ describe("contraste", () => {
   });
 });
 
-describe.each(["claro", "oscuro"] as const)("tokens del tema %s", (tema) => {
-  const t = leerTokens(css, tema);
+describe("tokens del tema", () => {
+  const t = leerTokens(css);
   it.each(TEXTO)("%s sobre %s se lee (≥ 4,5:1)", (texto, fondo) => {
     expect(t[texto], texto).toMatch(/^#[0-9a-f]{6}$/i);
     expect(t[fondo], fondo).toMatch(/^#[0-9a-f]{6}$/i);
@@ -55,11 +55,9 @@ describe.each(["claro", "oscuro"] as const)("tokens del tema %s", (tema) => {
   });
 });
 
-describe("temaDesdeCookie", () => {
-  it("acepta solo los valores conocidos", () => {
-    expect(temaDesdeCookie("oscuro")).toBe("oscuro");
-    expect(temaDesdeCookie("claro")).toBe("claro");
-    expect(temaDesdeCookie(undefined)).toBe("sistema");
-    expect(temaDesdeCookie("<script>")).toBe("sistema");
+describe("tema único", () => {
+  it("la plataforma se ve siempre en tema claro: no hay estilos oscuros", () => {
+    expect(css).not.toMatch(/data-theme="dark"/);
+    expect(css).not.toMatch(/prefers-color-scheme:\s*dark/);
   });
 });

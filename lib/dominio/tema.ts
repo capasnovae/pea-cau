@@ -1,27 +1,12 @@
-export type Tema = "sistema" | "claro" | "oscuro";
-export const TEMAS: Tema[] = ["sistema", "claro", "oscuro"];
-export const COOKIE_TEMA = "pea-tema";
-
-export function temaDesdeCookie(valor: string | undefined): Tema {
-  return valor === "claro" || valor === "oscuro" ? valor : "sistema";
-}
-
-/**
- * Lee las variables de color de globals.css: el bloque `:root` (claro) o el de `[data-theme="dark"]` (oscuro),
- * que en el tema oscuro pisa a las de `:root`.
- */
-export function leerTokens(css: string, tema: "claro" | "oscuro"): Record<string, string> {
-  const bloque = (selector: string) => {
-    const i = css.indexOf(selector);
-    if (i < 0) return {};
-    const desde = css.indexOf("{", i) + 1;
-    const hasta = css.indexOf("}", desde);
-    const out: Record<string, string> = {};
-    for (const m of css.slice(desde, hasta).matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) out[m[1]!] = m[2]!.trim();
-    return out;
-  };
-  const claro = bloque(":root {");
-  return tema === "claro" ? claro : { ...claro, ...bloque(':root[data-theme="dark"] {') };
+/** Lee las variables de color del bloque `:root` de globals.css (la plataforma tiene un solo tema, claro). */
+export function leerTokens(css: string): Record<string, string> {
+  const i = css.indexOf(":root {");
+  if (i < 0) return {};
+  const desde = css.indexOf("{", i) + 1;
+  const hasta = css.indexOf("}", desde);
+  const out: Record<string, string> = {};
+  for (const m of css.slice(desde, hasta).matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) out[m[1]!] = m[2]!.trim();
+  return out;
 }
 
 function luminancia(hex: string): number {
