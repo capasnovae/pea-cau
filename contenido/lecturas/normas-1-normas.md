@@ -11,7 +11,7 @@ Lo esencial del módulo en una página.
 | Sanción | Falta | Qué implica | Dónde queda |
 |---|---|---|---|
 | Advertencia | — | No es sanción, sin consecuencias académicas | — |
-| Llamado de atención | Leve | 0 en la actividad | Solo en el legajo |
+| Llamado de atención | Leve | 0 en la actividad | No va al analítico |
 | Apercibimiento | Grave | 0 y la materia queda Libre | Legajo y analítico |
 | Suspensión | Muy grave | Además, 6 o 12 meses sin cursar ni rendir | Legajo y analítico |
 | Expulsión | Gravísima | Definitiva; se comunica a todo el Sistema Universitario Nacional | Legajo y analítico |

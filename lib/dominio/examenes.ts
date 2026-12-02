@@ -335,3 +335,41 @@ export const esquemaCaso = z
   })
   .refine((c) => c.alcance === "global" || c.sede_id, { message: "Elegí la sede." })
   .transform((c) => ({ ...c, sede_id: c.alcance === "sede" ? c.sede_id : null }));
+
+// Palabras que se leen como números en las respuestas escritas ("tres" = 3). "un" y "una" no, porque son artículos.
+const NUMEROS: Record<string, number> = {
+  cero: 0, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10,
+  once: 11, doce: 12, trece: 13, catorce: 14, quince: 15, dieciseis: 16, diecisiete: 17, dieciocho: 18,
+  diecinueve: 19, veinte: 20, veinticuatro: 24, treinta: 30, cuarenta: 40, cincuenta: 50, sesenta: 60,
+  setenta: 70, ochenta: 80, noventa: 90, cien: 100,
+};
+
+/** Normaliza y pasa a cifras lo que se escribe con palabras ("tres", "un año y medio" = 1.5). */
+function conCifras(s: string): string {
+  return normalizarTexto(s)
+    .replace(/\bun (?:ano|mes|dia|semana) y medio\b/g, "1.5")
+    .replace(/\b(\d+) (?:anos?|meses?|dias?|semanas?|horas?) y medio\b/g, (_, n: string) => `${n}.5`)
+    .replace(/\b[a-z]+\b/g, (p) => (p in NUMEROS ? String(NUMEROS[p]) : p));
+}
+
+function cifras(s: string): number[] {
+  return [...new Set((s.match(/\d+(?:[.,]\d+)?/g) ?? []).map((n) => Number(n.replace(",", "."))))].sort((a, b) => a - b);
+}
+
+/**
+ * ¿La respuesta escrita coincide con una aceptada? Si la aceptada tiene un número, vale tener exactamente ese
+ * número ("a partir de 72 horas" = 72; "5 a 7" no es 3). Si no, vale la respuesta sola o dentro de una frase.
+ * La misma regla corre en la base (public.f_coincide): mantenerlas iguales.
+ */
+export function respuestaCoincide(tuya: string, aceptada: string): boolean {
+  const t = conCifras(tuya);
+  const a = conCifras(aceptada);
+  const na = cifras(a);
+  if (na.length) {
+    const nt = cifras(t);
+    return nt.length === na.length && nt.every((n, i) => n === na[i]);
+  }
+  if (!t) return false;
+  const limpio = (s: string) => s.replace(/[^a-z0-9/ ]/g, " ").replace(/\s+/g, " ").trim();
+  return ` ${limpio(t)} `.includes(` ${limpio(a)} `);
+}

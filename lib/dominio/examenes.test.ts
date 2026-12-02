@@ -10,6 +10,7 @@ import {
   formatoDuracion,
   mensajeDeCodigo,
   normalizarTexto,
+  respuestaCoincide,
   notaFinal,
 } from "./examenes";
 
@@ -218,5 +219,31 @@ describe("pregunta de Probalo", () => {
     expect(
       preguntaParaGuardar(esquemaPregunta.parse({ ...vf, uso: "examen", item_id: UUID })).item_id,
     ).toBeNull();
+  });
+});
+
+describe("respuestaCoincide", () => {
+  it("con un número, vale el número aunque esté escrito con otras palabras", () => {
+    expect(respuestaCoincide("A partir de 72 horas hábiles se puede reclamar", "72")).toBe(true);
+    expect(respuestaCoincide("30%", "30")).toBe(true);
+    expect(respuestaCoincide("30 % de descuento", "30")).toBe(true);
+    expect(respuestaCoincide("tres", "3")).toBe(true);
+    expect(respuestaCoincide("7,2", "7.2")).toBe(true);
+    expect(respuestaCoincide("un año y medio", "1,5")).toBe(true);
+    expect(respuestaCoincide("1 año y medio", "1,5")).toBe(true);
+  });
+
+  it("un número distinto o un rango no vale", () => {
+    expect(respuestaCoincide("5 a 7 días hábiles", "3")).toBe(false);
+    expect(respuestaCoincide("48 horas", "72")).toBe(false);
+    expect(respuestaCoincide("1 año", "1,5")).toBe(false);
+    expect(respuestaCoincide("", "3")).toBe(false);
+  });
+
+  it("sin números, vale la respuesta aunque esté dentro de una frase", () => {
+    expect(respuestaCoincide("se deriva a SOPER", "SOPER")).toBe(true);
+    expect(respuestaCoincide("s/d", "S/D")).toBe(true);
+    expect(respuestaCoincide("Cobranzas", "SOPER")).toBe(false);
+    expect(respuestaCoincide("SOPERA", "SOPER")).toBe(false);
   });
 });

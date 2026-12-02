@@ -15,6 +15,8 @@ export type ExamenArchivo = {
   espera: number;
   /** Minutos para responder. */
   tiempo: number;
+  /** Examen de cada módulo: cuántas preguntas se sortean de su pozo y minutos para responder. */
+  modulo?: { preguntas: number; tiempo: number };
   modulos: { modulo: string; preguntas: PreguntaExamen[] }[];
 };
 
@@ -111,6 +113,7 @@ export function leerExamen(ruta: string, texto: string): ExamenArchivo {
     intentos: numero(meta, "intentos", ruta),
     espera: numero(meta, "espera", ruta),
     tiempo: numero(meta, "tiempo", ruta),
+    ...(meta.has("modulo") ? { modulo: { preguntas: numero(meta, "modulo", ruta), tiempo: numero(meta, "tiempo_modulo", ruta) } } : {}),
     modulos,
   };
 }
@@ -129,6 +132,8 @@ function sqlPregunta(pid: string, claveOpcion: (k: number) => string, p: Pregunt
           ? json({ una: !p.varias })
           : "null";
   const solucion = p.tipo === "formulario" ? json(p.solucion) : "null";
+  // Las de una sola respuesta piden reconocer; completar, ordenar, clasificar y varias piden reconstruir el proceso.
+  const dificultad = (p.tipo === "opcion_multiple" && !p.varias) || p.tipo === "verdadero_falso" ? 2 : 3;
   const filas = p.opciones
     .map(
       (o, k) =>
@@ -136,11 +141,11 @@ function sqlPregunta(pid: string, claveOpcion: (k: number) => string, p: Pregunt
     )
     .join(",\n");
   const sentencias = [
-    `insert into public.preguntas (id, tipo, enunciado_md, explicacion_md, categoria_id, modulo_id, estado, alcance, uso, config, solucion)
+    `insert into public.preguntas (id, tipo, enunciado_md, explicacion_md, categoria_id, modulo_id, estado, alcance, uso, config, solucion, dificultad)
 values (${pid}, '${p.tipo}', ${literal(p.enunciado)}, ${literal(p.explicacion)}, (select id from public.categorias where slug = 'reglamento'),
-        ${modulo}, 'publicado', 'global', 'examen', ${config}, ${solucion})
+        ${modulo}, 'publicado', 'global', 'examen', ${config}, ${solucion}, ${dificultad})
 on conflict (id) do update set tipo = excluded.tipo, enunciado_md = excluded.enunciado_md, explicacion_md = excluded.explicacion_md,
-  modulo_id = excluded.modulo_id, config = excluded.config, solucion = excluded.solucion
+  modulo_id = excluded.modulo_id, config = excluded.config, solucion = excluded.solucion, dificultad = excluded.dificultad
 where not public.pregunta_en_uso(excluded.id);`,
     `delete from public.opciones where pregunta_id = ${pid} and not public.pregunta_en_uso(${pid});`,
   ];
@@ -172,6 +177,22 @@ on conflict (id) do update set titulo = excluded.titulo, cantidad_preguntas = ex
     s.push(`insert into public.examen_fuentes (id, examen_id, curso_id)
 values (${id(`pea-examen-fuente:${e.curso}`)}, ${examen}, ${id(`pea-curso:${e.curso}`)})
 on conflict do nothing;`);
+    // El final reparte su cantidad entre los módulos; lo que falte sale del curso entero.
+    const cupo = Math.floor(e.preguntas / e.modulos.length);
+    for (const m of e.modulos) {
+      s.push(`insert into public.examen_fuentes (id, examen_id, modulo_id, cantidad)
+values (${id(`pea-examen-fuente:${e.curso}:${m.modulo}`)}, ${examen}, ${moduloId(e.curso, m.modulo)}, ${Math.max(1, Math.min(cupo, m.preguntas.length))})
+on conflict (id) do update set cantidad = excluded.cantidad;`);
+      if (e.modulo) {
+        s.push(`insert into public.examenes (id, titulo, tipo, modulo_id, cantidad_preguntas, nota_minima, max_intentos, espera_horas,
+                             tiempo_limite_min, mezclar, alcance, estado)
+values (${id(`pea-examen-modulo:${e.curso}:${m.modulo}`)}, ${literal(`Examen del módulo: ${m.modulo}`)}, 'modulo', ${moduloId(e.curso, m.modulo)}, ${Math.min(e.modulo.preguntas, m.preguntas.length)}, ${e.nota}, ${e.intentos},
+        ${e.espera}, ${e.modulo.tiempo}, true, 'global', 'publicado')
+on conflict (id) do update set titulo = excluded.titulo, cantidad_preguntas = excluded.cantidad_preguntas,
+  nota_minima = excluded.nota_minima, max_intentos = excluded.max_intentos, espera_horas = excluded.espera_horas,
+  tiempo_limite_min = excluded.tiempo_limite_min, estado = excluded.estado;`);
+      }
+    }
     for (const m of e.modulos) {
       m.preguntas.forEach((p, n) => {
         const clave = `${e.curso}:${m.modulo}:${n + 1}`;

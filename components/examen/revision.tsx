@@ -1,7 +1,7 @@
 import { Icono } from "@/components/ui/icono";
 import Link from "next/link";
 import { Markdown } from "@/components/markdown";
-import { normalizarTexto } from "@/lib/dominio/examenes";
+import { respuestaCoincide } from "@/lib/dominio/examenes";
 import { cn } from "@/lib/utils/cn";
 import { Enunciado, type PreguntaRender } from "./controles";
 
@@ -110,7 +110,7 @@ export function DetalleRespuesta({ p }: { p: FilaRevision }) {
         {(p.config?.campos ?? []).map((c) => {
           const aceptadas = p.solucion?.[c.id] ?? [];
           const tuyo = r.valores?.[c.id] ?? "";
-          const ok = aceptadas.some((a) => normalizarTexto(a) === normalizarTexto(tuyo));
+          const ok = aceptadas.some((a) => respuestaCoincide(tuyo, a));
           return (
             <li
               key={c.id}

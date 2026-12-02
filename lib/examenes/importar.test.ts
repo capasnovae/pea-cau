@@ -145,3 +145,34 @@ describe("preguntas complejas", () => {
     expect(sql).not.toMatch(/from \(values\n\) as x/);
   });
 });
+
+describe("exámenes por módulo", () => {
+  const conModulo = COMPLEJAS.replace("tiempo: 20\n", "tiempo: 20\nmodulo: 30\ntiempo_modulo: 60\n");
+  const e = leerExamen("contenido/examenes/cursado.md", conModulo);
+  const sql = armarSqlExamenes([e]);
+
+  it("lee la configuración del examen de módulo", () => {
+    expect(e.modulo).toEqual({ preguntas: 30, tiempo: 60 });
+  });
+
+  it("arma un examen de tipo módulo por cada módulo, con su propio pozo", () => {
+    const ingreso = `'${idDe("pea-examen-modulo:cursado:Ingreso")}'::uuid`;
+    expect(sql).toContain(ingreso);
+    expect(sql).toContain(`'${idDe("pea-examen-modulo:cursado:Modalidades")}'::uuid`);
+    expect(sql).toMatch(/\$pea0\$Examen del módulo: Ingreso\$pea0\$, 'modulo', '[0-9a-f-]+'::uuid, 5, 80/);
+  });
+
+  it("el final reparte un cupo de preguntas por módulo", () => {
+    expect(sql).toContain(`'${idDe("pea-examen-fuente:cursado:Ingreso")}'::uuid`);
+    expect(sql).toMatch(/examen_fuentes \(id, examen_id, modulo_id, cantidad\)/);
+  });
+
+  it("las preguntas complejas tienen dificultad 3 y las de una opción, 2", () => {
+    expect(sql).toMatch(/'formulario', [\s\S]*?, 3\)\non conflict/);
+    expect(sql).toMatch(/'verdadero_falso', [\s\S]*?, 2\)\non conflict/);
+  });
+
+  it("sin configuración de módulo no arma exámenes de módulo", () => {
+    expect(armarSqlExamenes([leerExamen("x.md", ARCHIVO)])).not.toContain("'modulo'");
+  });
+});
