@@ -1,0 +1,84 @@
+import { describe, expect, it } from "vitest";
+import { idDe } from "../lecciones/importar";
+import { armarSqlExamenes, leerExamen } from "./importar";
+
+const ARCHIVO = `---
+titulo: "Examen final: Cursado y modalidades"
+curso: "cursado"
+preguntas: 10
+nota: 80
+intentos: 3
+espera: 24
+tiempo: 20
+---
+
+## Ingreso
+
+### unica: Un estudiante subió el DNI de Mi Argentina. ¿Qué le decís?
+
+- [ ] Que está bien.
+  > No trae el lugar de nacimiento.
+- [x] Que cargue el DNI con frente y dorso.
+  > Es lo que pide el legajo.
+
+> El DNI de Mi Argentina no sirve.
+
+### vf: La ficha médica se reemplaza con un certificado de buena salud.
+
+- [ ] Verdadero
+- [x] Falso
+
+> Solo vale el modelo oficial.
+
+## Modalidades
+
+### unica: ¿Qué modalidad no tiene asistencia?
+
+- [ ] ED
+- [x] EDH
+- [ ] PD
+
+> EDH es todo virtual.
+`;
+
+describe("leerExamen", () => {
+  it("lee la configuración y las preguntas de cada módulo", () => {
+    const e = leerExamen("contenido/examenes/cursado.md", ARCHIVO);
+    expect(e.titulo).toBe("Examen final: Cursado y modalidades");
+    expect(e.curso).toBe("cursado");
+    expect(e).toMatchObject({ preguntas: 10, nota: 80, intentos: 3, espera: 24, tiempo: 20 });
+    expect(e.modulos.map((m) => [m.modulo, m.preguntas.length])).toEqual([
+      ["Ingreso", 2],
+      ["Modalidades", 1],
+    ]);
+    expect(e.modulos[0]!.preguntas[0]!.opciones[1]).toMatchObject({ correcta: true, explicacion: "Es lo que pide el legajo." });
+  });
+
+  it("rechaza un módulo que no existe en el curso", () => {
+    expect(() => leerExamen("x.md", ARCHIVO.replace("## Modalidades", "## Inventado"))).toThrow(/Inventado/);
+  });
+});
+
+describe("armarSqlExamenes", () => {
+  const sql = armarSqlExamenes([leerExamen("contenido/examenes/cursado.md", ARCHIVO)]);
+
+  it("crea el examen final publicado, con el curso como fuente", () => {
+    const examen = idDe("pea-examen:cursado");
+    expect(sql).toContain(`'${examen}'::uuid`);
+    expect(sql).toMatch(/'integrador'/);
+    expect(sql).toMatch(/'publicado'/);
+    expect(sql).toContain(`'${idDe("pea-curso:cursado")}'::uuid`);
+    expect(sql).toContain("insert into public.examen_fuentes");
+  });
+
+  it("carga las preguntas como de examen, con su módulo", () => {
+    expect(sql).toMatch(/'examen'/);
+    expect(sql).toContain(`'${idDe("pea-modulo:cursado:Ingreso")}'::uuid`);
+    expect(sql).toContain(`'${idDe("pea-examen-pregunta:cursado:Ingreso:1")}'::uuid`);
+    expect(sql).not.toMatch(/'practica'/);
+  });
+
+  it("toma la cantidad de preguntas del archivo, sin pasarse del pozo", () => {
+    expect(sql).toMatch(/cantidad_preguntas[\s\S]*?\b3\b/);
+  });
+});

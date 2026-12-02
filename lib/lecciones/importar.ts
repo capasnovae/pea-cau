@@ -112,7 +112,7 @@ const TIPOS_PROBALO = {
  * - clasificar: "- ítem → Columna".
  * - "> texto" sin sangría: explicación general.
  */
-function leerPregunta(ruta: string, q: string): PreguntaProbalo {
+export function leerPregunta(ruta: string, q: string): PreguntaProbalo {
   const [cabeza, ...lineas] = q.split("\n");
   const c = /^(unica|vf|ordenar|clasificar):\s*(.+)$/.exec((cabeza ?? "").trim());
   if (!c) throw new Error(`Pregunta sin tipo (unica|vf|ordenar|clasificar) en ${ruta}: ${cabeza}`);
@@ -273,7 +273,7 @@ function leerTarjetas(ruta: string, cuerpo: string): Pick<LeccionArchivo, "lecci
   return { leccion: { version: 2, tarjetas }, probalo };
 }
 
-function literal(texto: string): string {
+export function literal(texto: string): string {
   let n = 0;
   while (texto.includes(`$pea${n}$`)) n++;
   return `$pea${n}$${texto}$pea${n}$`;
