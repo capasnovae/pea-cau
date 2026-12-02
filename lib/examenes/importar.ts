@@ -15,8 +15,58 @@ export type ExamenArchivo = {
   espera: number;
   /** Minutos para responder. */
   tiempo: number;
-  modulos: { modulo: string; preguntas: PreguntaProbalo[] }[];
+  modulos: { modulo: string; preguntas: PreguntaExamen[] }[];
 };
+
+export type CampoCompletar = { id: string; tipo: "select" | "texto"; etiqueta: string; opciones?: string[] };
+
+/** Las del Probalo más dos tipos solo de examen: "varias" (más de una correcta) y "completar" (formulario). */
+export type PreguntaExamen =
+  | (PreguntaProbalo & { varias?: boolean })
+  | {
+      tipo: "formulario";
+      enunciado: string;
+      opciones: PreguntaProbalo["opciones"];
+      explicacion: string;
+      campos: CampoCompletar[];
+      solucion: Record<string, string[]>;
+    };
+
+/**
+ * Pregunta de examen. Además del formato del Probalo:
+ * - "### varias: …" con "- [x]" en todas las correctas (se elige con casillas).
+ * - "### completar: …" con un campo por línea: "- Etiqueta: [A | B | C] = B" (lista) o "- Etiqueta: ___ = valor | otro" (texto).
+ */
+function leerPreguntaExamen(ruta: string, q: string): PreguntaExamen {
+  const [cabeza, ...lineas] = q.split("\n");
+  const c = /^(varias|completar):\s*(.+)$/.exec((cabeza ?? "").trim());
+  if (!c) return leerPregunta(ruta, q);
+  if (c[1] === "varias") return { ...leerPregunta(ruta, ["unica: " + c[2], ...lineas].join("\n")), varias: true };
+  const campos: CampoCompletar[] = [];
+  const solucion: Record<string, string[]> = {};
+  const general: string[] = [];
+  for (const cruda of lineas) {
+    const l = cruda.trim();
+    let m: RegExpExecArray | null;
+    if ((m = /^- (.+?):\s*(\[(.+)\]|_{3,})\s*=\s*(.+)$/.exec(l))) {
+      const id = `c${campos.length + 1}`;
+      const aceptadas = m[4]!.split("|").map((v) => v.trim()).filter(Boolean);
+      if (m[3]) {
+        const opciones = m[3].split("|").map((v) => v.trim());
+        const fuera = aceptadas.find((a) => !opciones.includes(a));
+        if (fuera) throw new Error(`La respuesta "${fuera}" no está entre las opciones de "${m[1]}" (${ruta})`);
+        campos.push({ id, tipo: "select", etiqueta: m[1]!.trim(), opciones });
+      } else {
+        campos.push({ id, tipo: "texto", etiqueta: m[1]!.trim() });
+      }
+      solucion[id] = aceptadas;
+    } else if (l.startsWith("> ")) {
+      general.push(l.slice(2));
+    }
+  }
+  if (!campos.length) throw new Error(`"completar" sin campos en ${ruta}: ${c[2]}`);
+  return { tipo: "formulario", enunciado: c[2]!.trim(), opciones: [], explicacion: general.join(" ").trim(), campos, solucion };
+}
 
 const id = (clave: string) => `'${idDe(clave)}'::uuid`;
 const moduloId = (curso: string, modulo: string) => id(`pea-modulo:${curso}:${modulo}`);
@@ -50,7 +100,7 @@ export function leerExamen(ruta: string, texto: string): ExamenArchivo {
         .join("\n")
         .split(/^### /m)
         .slice(1)
-        .map((q) => leerPregunta(ruta, q.trim()));
+        .map((q) => leerPreguntaExamen(ruta, q.trim()));
       return { modulo, preguntas };
     });
   return {
@@ -68,26 +118,35 @@ export function leerExamen(ruta: string, texto: string): ExamenArchivo {
 const valor = (v: string | number | undefined) => (v === undefined ? "null" : typeof v === "number" ? String(v) : literal(v));
 
 /** Una pregunta y sus opciones. Si ya tiene intentos ("en uso"), no se toca: lo rendido no cambia. */
-function sqlPregunta(pid: string, claveOpcion: (k: number) => string, p: PreguntaProbalo, modulo: string): string[] {
-  const config = p.columnas
-    ? `${literal(JSON.stringify({ columnas: p.columnas }))}::jsonb`
-    : p.tipo === "opcion_multiple"
-      ? `${literal(JSON.stringify({ una: true }))}::jsonb`
-      : "null";
+function sqlPregunta(pid: string, claveOpcion: (k: number) => string, p: PreguntaExamen, modulo: string): string[] {
+  const json = (v: unknown) => `${literal(JSON.stringify(v))}::jsonb`;
+  const config =
+    p.tipo === "formulario"
+      ? json({ campos: p.campos })
+      : p.columnas
+        ? json({ columnas: p.columnas })
+        : p.tipo === "opcion_multiple"
+          ? json({ una: !p.varias })
+          : "null";
+  const solucion = p.tipo === "formulario" ? json(p.solucion) : "null";
   const filas = p.opciones
     .map(
       (o, k) =>
         `  (${id(claveOpcion(k + 1))}, ${literal(o.texto)}, ${o.correcta}, ${k + 1}, ${valor(o.explicacion)}, ${valor(o.posicion)}::int, ${valor(o.grupo)})`,
     )
     .join(",\n");
-  return [
-    `insert into public.preguntas (id, tipo, enunciado_md, explicacion_md, categoria_id, modulo_id, estado, alcance, uso, config)
+  const sentencias = [
+    `insert into public.preguntas (id, tipo, enunciado_md, explicacion_md, categoria_id, modulo_id, estado, alcance, uso, config, solucion)
 values (${pid}, '${p.tipo}', ${literal(p.enunciado)}, ${literal(p.explicacion)}, (select id from public.categorias where slug = 'reglamento'),
-        ${modulo}, 'publicado', 'global', 'examen', ${config})
+        ${modulo}, 'publicado', 'global', 'examen', ${config}, ${solucion})
 on conflict (id) do update set tipo = excluded.tipo, enunciado_md = excluded.enunciado_md, explicacion_md = excluded.explicacion_md,
-  modulo_id = excluded.modulo_id, config = excluded.config
+  modulo_id = excluded.modulo_id, config = excluded.config, solucion = excluded.solucion
 where not public.pregunta_en_uso(excluded.id);`,
     `delete from public.opciones where pregunta_id = ${pid} and not public.pregunta_en_uso(${pid});`,
+  ];
+  if (!p.opciones.length) return sentencias;
+  return [
+    ...sentencias,
     `insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, ${pid}, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
 ${filas}

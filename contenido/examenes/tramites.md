@@ -115,3 +115,54 @@ tiempo: 15
   > Se pide el legajo completo.
 
 > El analítico parcial necesita documentación completa y tasa vigente.
+
+### clasificar: Una estudiante pasa de ED a EDH. ¿Cómo queda cada materia?
+
+- Materia aprobada → Se conserva
+- Materia regular → Se conserva
+- Materia que está cursando → Libre por Pase
+- Materia Libre por Nota → Libre por Pase
+- Seminario de Práctica regular → Se conserva
+
+> Lo que ya ganó lo conserva; lo que está en curso se pierde. Entre ED y EDH el Seminario de Práctica regular conserva la regularidad.
+
+### completar: El pase de ED a EDH en el CAU. Completá.
+
+- Área a la que va: [Gestiones N2 | Trámites | Equivalencias | SOPER] = Gestiones N2
+- Qué es para el CAU: [Un cambio de submodalidad | Un cambio de carrera | Una baja] = Un cambio de submodalidad
+- Plazo máximo (días hábiles): ___ = 5 | cinco
+
+> Va con DNI, legajo, carrera, submodalidad de origen y de destino, CAU de destino y si tiene materias Cursando o Libre por Nota.
+
+### clasificar: ¿Cuánto tarda cada equivalencia?
+
+- Con regla (con predictamen) → 3 días hábiles
+- Sin regla, la analiza un tutor → 30 días hábiles
+
+> Con regla alcanzan el analítico y el plan legalizados; sin regla, se adjuntan los programas legalizados. Si mezcla las dos, es mixta y se resuelve en partes.
+
+### varias: ¿Qué no se da por equivalencia externa? Marcá todas las correctas.
+
+- [x] Práctica Solidaria.
+- [x] Práctica Profesional.
+- [x] Seminario Final.
+- [ ] Cualquier materia común con contenidos equivalentes.
+  > Esas sí se pueden reconocer.
+
+> Se aprueban en Siglo 21. Como máximo se reconoce el 70 % del plan de destino.
+
+### clasificar: ¿A qué área va cada pedido?
+
+- Certificado de alumno regular con firma digital → Trámites
+- Certificado de no sanción → Trámites
+- Analítico parcial con programas → Secretaría Académica
+- Constancia de título en trámite → Operación Títulos
+
+> El alumno regular común se descarga del Portal; con firma digital va a Trámites, igual que el de no sanción. Los analíticos parciales van a Secretaría Académica y el título en trámite, a Operación Títulos.
+
+### completar: Un estudiante tiene una equivalencia "Regular condicional". Completá.
+
+- Hasta qué semana de cursado tiene para completar la documentación: ___ = 5 | 5.ª | quinta
+- Si no la completa, esas materias quedan: [Libre | Regular | Aprobadas] = Libre
+
+> También quedan Libre las que esté cursando. Si una materia sugerida se rechaza y queda Libre, caen las correlativas que dependen de ella.

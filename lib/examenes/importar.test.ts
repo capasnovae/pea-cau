@@ -82,3 +82,66 @@ describe("armarSqlExamenes", () => {
     expect(sql).toMatch(/cantidad_preguntas[\s\S]*?\b3\b/);
   });
 });
+
+const COMPLEJAS = ARCHIVO.replace(
+  "## Modalidades",
+  `### varias: ¿Qué documentos van al legajo? Marcá todos los que correspondan.
+
+- [x] DNI frente y dorso
+- [ ] DNI de Mi Argentina
+  > No trae el lugar de nacimiento.
+- [x] Título secundario
+
+> Son los documentos del legajo.
+
+### completar: Completá el reclamo.
+
+- Área que lo recibe: [Tesorería | SOPER | Cobranzas] = SOPER
+- Plazo en días hábiles: ___ = 10 | diez
+
+> SOPER responde en 10 días hábiles.
+
+### ordenar: Ordená los pasos.
+
+1. Abrir el caso
+2. Derivar
+3. Cerrar
+
+## Modalidades`,
+);
+
+describe("preguntas complejas", () => {
+  const e = leerExamen("contenido/examenes/cursado.md", COMPLEJAS);
+  const [varias, completar, ordenar] = e.modulos[0]!.preguntas.slice(2);
+  if (completar?.tipo !== "formulario" || varias?.tipo === "formulario" || ordenar?.tipo === "formulario") throw new Error("tipos");
+
+  it("varias: opción múltiple con más de una correcta", () => {
+    expect(varias!.tipo).toBe("opcion_multiple");
+    expect(varias!.varias).toBe(true);
+    expect(varias!.opciones.filter((o) => o.correcta)).toHaveLength(2);
+  });
+
+  it("completar: formulario con campos de lista y de texto, y su solución", () => {
+    expect(completar!.tipo).toBe("formulario");
+    expect(completar!.campos).toEqual([
+      { id: "c1", tipo: "select", etiqueta: "Área que lo recibe", opciones: ["Tesorería", "SOPER", "Cobranzas"] },
+      { id: "c2", tipo: "texto", etiqueta: "Plazo en días hábiles" },
+    ]);
+    expect(completar!.solucion).toEqual({ c1: ["SOPER"], c2: ["10", "diez"] });
+    expect(completar!.explicacion).toBe("SOPER responde en 10 días hábiles.");
+  });
+
+  it("completar: la respuesta de una lista tiene que estar entre sus opciones", () => {
+    expect(() => leerExamen("x.md", COMPLEJAS.replace("= SOPER", "= Rectorado"))).toThrow(/Rectorado/);
+  });
+
+  it("el SQL guarda la solución del formulario, el config de cada tipo y no inserta opciones vacías", () => {
+    const sql = armarSqlExamenes([e]);
+    expect(sql).toContain('{"campos":[{"id":"c1"');
+    expect(sql).toContain('$pea0${"c1":["SOPER"],"c2":["10","diez"]}$pea0$::jsonb');
+    expect(sql).toContain('$pea0${"una":false}$pea0$::jsonb');
+    expect(sql).toContain("'ordenar'");
+    expect(ordenar!.opciones.map((o) => o.posicion)).toEqual([1, 2, 3]);
+    expect(sql).not.toMatch(/from \(values\n\) as x/);
+  });
+});

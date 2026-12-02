@@ -61,6 +61,40 @@ tiempo: 15
 
 > La nota final pondera 60 % Seminario + CAE y 40 % Defensa.
 
+### ordenar: Ordená las etapas del Trabajo Final de Graduación.
+
+1. Seminario Final
+2. Comisión Académica Evaluadora (CAE)
+3. Defensa Oral
+
+> El TFG tiene 3 etapas. La CAE empieza cuando Seminario Final queda Regular, y la defensa se habilita cuando la CAE aprueba el trabajo.
+
+### completar: La CAE habilitó la defensa de un estudiante de EDH. Completá.
+
+- Días corridos que tiene para pedir la mesa: ___ = 30 | treinta
+- Qué examen necesita aprobado antes, salvo en Licenciatura en Educación: [EFIP II | EFIP I | Universitarios 21] = EFIP II
+- Dónde se rinde: [Presencial en el Campus | Virtual desde su casa | En su CAU] = Presencial en el Campus
+
+> Además necesita el visado académico del analítico. La defensa es virtual solo para privados de la libertad o residentes en el exterior, con documentación.
+
+### completar: Completá cómo se calcula la nota final del TFG.
+
+- Peso de Seminario Final + CAE (%): ___ = 60 | 60 %
+- Peso de la Defensa Oral (%): ___ = 40 | 40 %
+- Si la nota final es menor a 4: [Recursa Seminario Final con un nuevo TFG | Repite solo la defensa | Rinde un recuperatorio] = Recursa Seminario Final con un nuevo TFG
+
+> Las dos instancias deben estar aprobadas, en una escala de 4 a 10.
+
+### varias: ¿Qué es cierto de la defensa oral? Marcá todas las correctas.
+
+- [x] Una vez pedida la fecha, no se puede anular.
+- [x] La matrícula del semestre tiene que estar paga al iniciar el visado y al rendir.
+- [x] La Tasa de Graduación incluye la invitación a la colación.
+- [ ] La fecha se puede reprogramar desde el Portal.
+  > La fecha no se reprograma.
+
+> La Tasa de Graduación incluye también el diploma, el analítico con legalización y la opción de envío del título al CAU.
+
 ## Título y colación
 
 ### unica: Un egresado pregunta cuándo le llega el título. ¿Qué le decís?
@@ -113,3 +147,38 @@ tiempo: 15
   > No es requisito para el envío.
 
 > Para el envío: SIDCer finalizado y SGU "Disponible para Retirar/Enviar".
+
+### ordenar: Ordená las etapas del título que muestra el Portal.
+
+1. Validación: "Tu trámite de titulación está en curso"
+2. Legalización: "Tu título está en proceso de legalización"
+3. Despacho: "Título disponible para enviar/retirar"
+
+> Validación tarda unos 75 días, legalización unos 40 y despacho unos 5. Desde la legalización lo sigue en SIDCer; si no coincide con el Portal, vale SIDCer.
+
+### clasificar: ¿Con qué visado se relaciona cada requisito?
+
+- Datos personales y documentación → Documental
+- Tasa de graduación pagada y Libre Deuda Administrativo → Administrativo
+- Sin material pendiente → Biblioteca
+- Trabajo final aprobado → Proceso CAE
+
+> A Operación Títulos ("Visado Analítico") solo van los reclamos del visado documental; los otros, a su área.
+
+### completar: Un egresado pregunta por qué no arrancó su trámite de titulación. Completá.
+
+- Días hábiles desde el egreso en que empieza solo: ___ = 15 | quince
+- Si pasó ese plazo y no se ve el inicio, área a la que derivás: [Operación Títulos | Correo | SGEA | Trámites] = Operación Títulos
+- Tipificación: [Inicio de trámite de titulación | Estado de Títulos | Envío de Título] = Inicio de trámite de titulación
+
+> No se pide por ticket: empieza automáticamente. El título y el analítico definitivo tardan unos 120 días.
+
+### varias: Un estudiante pide el título intermedio. ¿Qué necesita? Marcá todas las correctas.
+
+- [x] Las materias del 1.° al 6.° semestre aprobadas, incluido Inglés.
+- [x] El EFIP I aprobado, si cursa a distancia.
+- [x] La tasa de Titulación Intermedia pagada y el legajo completo.
+- [ ] La Práctica Solidaria aprobada.
+  > La Práctica Solidaria no es requisito.
+
+> Además, la carrera tiene que tener título intermedio. Va a Operación Títulos como "Título Intermedio".

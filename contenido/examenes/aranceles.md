@@ -83,6 +83,50 @@ tiempo: 20
 
 > En una baja: escuchar, ofrecer alternativas y derivar a Grupo de Riesgo sin prometer.
 
+### completar: Un estudiante pagó hace dos días hábiles y el ticket sigue pendiente en Pago Electrónico. Completá cómo lo gestionás.
+
+- Desde cuándo se puede reclamar (horas hábiles desde la fecha real de pago): ___ = 72 | 72 horas | 72 horas hábiles
+- Área a la que se deriva el pago no imputado: [SOPER | Cobranzas | Tesorería | Grupo de Riesgo] = SOPER
+- Plazo de respuesta (días hábiles): ___ = 3 | tres
+
+> El pago no imputado se reclama pasadas 72 horas hábiles y va a SOPER según el medio de pago; tarda 3 días hábiles.
+
+### ordenar: Un ingresante quiere la Garantía de Adaptación y además pasarse a otra carrera. Ordená la gestión manual.
+
+1. Validar que no tenga deuda ni saldo a favor de más de $10, que el CAU esté activo y que no tenga tickets del período
+2. Cargar el ticket a N2
+3. Aplicar la Garantía de Adaptación
+4. Gestionar el pase de carrera
+
+> Con pase o con varios legajos la gestión es manual: primero se valida, se carga a N2 y se aplica la garantía antes del pase, nunca al revés.
+
+### clasificar: ¿A qué área derivás cada caso?
+
+- Pago acreditado que quedó en un legajo viejo → SOPER
+- El Portal no genera el ticket de una materia extra → Cobranzas
+- El botón de libre deuda informa deuda, pero no hay deuda → Tesorería
+- Pide la baja y un reintegro por motivos personales → Grupo de Riesgo
+
+> Traspaso por pago imputado por error: SOPER. Ticket que no se genera: Cobranzas. Libre deuda con error: Tesorería. Reintegro asociado a una baja: Grupo de Riesgo.
+
+### varias: Una estudiante pide anular un pago que hizo con Mobbex en una cuota hace tres horas. ¿Qué es cierto? Marcá todas las correctas.
+
+- [x] Antes de las 18 h del mismo día, el pago se anula y no aparece en el resumen.
+- [x] Anularlo genera deuda, porque el arancel ya está facturado.
+- [x] Pierde el descuento por medio de pago.
+- [ ] Pasadas las 48 horas también se anula, con una nota de crédito.
+  > Pasadas las 48 horas no es anulación: corresponde un Riesgo de Baja.
+
+> Salvo en el pago duplicado, anular un pago genera deuda y Cobranzas da de baja administrativa el legajo.
+
+### completar: Un estudiante de grado en ED pagó Ticket A y Ticket B y no cursó ninguna materia. Terminó el semestre. Completá.
+
+- Cuánto del cursado se le puede reconocer: [hasta el 40 % del Ticket B | hasta el 50 % | hasta el 100 % del cursado] = hasta el 100 % del cursado
+- ¿Se reconoce la matrícula?: [Sí | No] = No
+- Desde dónde lo pide: [El botón de nota de crédito por período no cursado | Un ticket a SOPER | Un correo a Cobranzas] = El botón de nota de crédito por período no cursado
+
+> En ED y EDH se reconocen los aranceles de cursado, nunca la matrícula. Solo se deriva si una falla impide hacerlo desde el botón.
+
 ## Becas y beneficios
 
 ### unica: Una estudiante tiene el beneficio familiar y le otorgan una beca. ¿Qué pasa?
@@ -135,3 +179,40 @@ tiempo: 20
   > Piden 2 materias aprobadas.
 
 > Ayuda económica: promedio 8, 2 aprobadas y vulnerabilidad comprobable.
+
+### clasificar: ¿Qué es cada caso: beca o beneficio?
+
+- Talentos en situación vulnerable → Beca
+- Alto rendimiento → Beca
+- Familiar directo cursando a la vez → Beneficio
+- Segunda carrera → Beneficio
+- Persistencia a la graduación → Beneficio
+
+> La beca se otorga por mérito; el beneficio, por una situación o cualidad del estudiante, sin mirar lo académico.
+
+### completar: Un estudiante con promedio 8,5 y dos materias por cursar pregunta por el beneficio de persistencia sobre los aranceles. Completá.
+
+- Porcentaje sobre el arancel: ___ = 30 | 30 % | 30%
+- Quién lo pide: [El estudiante desde su Portal | El asesor con el botón de imitar | Becas por HubSpot] = El estudiante desde su Portal
+- Cuántas veces en la carrera: [Una sola vez | Una por semestre | Sin límite] = Una sola vez
+
+> Es un 30 % sobre el arancel, lo pide el propio estudiante en el Portal y se aplica una sola vez en toda la carrera.
+
+### ordenar: Llega un ticket de "Solicitud de beca" desde el formulario de La Nube. Ordená lo que hacés.
+
+1. Mirar en el listado de becas de SGU si ya está aplicada
+2. Revisar la documentación y los requisitos académicos
+3. Si está todo bien, derivar a Becas completando solo la nota interna
+4. Becas da la respuesta final
+
+> Si ya está aplicada, se resuelve en el momento. Si falta documentación, se cierra con un comentario público que indica qué corregir.
+
+### varias: ¿Qué es cierto de todas las becas? Marcá todas las correctas.
+
+- [x] Valen por un semestre y se renuevan a pedido del estudiante.
+- [x] No son retroactivas.
+- [x] Se pueden sumar con una promoción.
+- [ ] Se suman con un beneficio.
+  > No se suman: se aplica el que más conviene.
+
+> Primero se aplica la beca y después la promoción.

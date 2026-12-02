@@ -61,6 +61,35 @@ tiempo: 15
 
 > Copia de más del 50 %: falta grave y materia libre.
 
+### ordenar: Ordená el procedimiento disciplinario después de un examen.
+
+1. La Universidad audita el examen (10 días hábiles)
+2. Notifica la irregularidad al correo registrado (hasta 7 días hábiles más)
+3. El estudiante presenta su descargo (5 días hábiles)
+4. Recurso de Reconsideración
+5. Recurso Jerárquico
+
+> El descargo es la única instancia para ofrecer prueba y nunca se presenta por HubSpot. El Recurso Jerárquico no se ofrece de manera proactiva.
+
+### clasificar: ¿Qué sanción corresponde a cada falta?
+
+- Copia menor al 50 % en un TP → Llamado de atención
+- Copia mayor al 50 % en un TP → Apercibimiento
+- Leer en voz alta durante un examen online → Llamado de atención
+- Dos anomalías leves en el mismo examen online → Apercibimiento
+
+> Una falta leve es llamado de atención y 0; si se suma otra anomalía leve en el mismo examen, pasa a grave: apercibimiento, 0 y la materia queda Libre.
+
+### varias: ¿Qué es cierto del apercibimiento? Marcá todas las correctas.
+
+- [x] Es una sanción por falta grave.
+- [x] Pone 0 en la actividad y la materia queda Libre.
+- [x] Queda registrado en el legajo y en el analítico.
+- [ ] Aparta al estudiante de cursar y rendir 6 o 12 meses.
+  > Eso es la suspensión.
+
+> El llamado de atención queda solo en el legajo; desde el apercibimiento, también en el analítico.
+
 ## Acompañamiento
 
 ### unica: Una estudiante con discapacidad visual pide más tiempo en los exámenes por primera vez. ¿Qué hacés?
@@ -113,3 +142,20 @@ tiempo: 15
   > Nunca se recortan contenidos.
 
 > Los ajustes incluyen hasta el 100 % más de tiempo y otros apoyos.
+
+### completar: Una estudiante con discapacidad pide un ajuste por primera vez. Completá.
+
+- Dónde carga el CUD: [Digital Admin | HubSpot | Canvas] = Digital Admin
+- Área a la que derivás la primera solicitud: [Accesibilidad | Sistema Q | Gabinete de Bienestar | SGEA] = Accesibilidad
+- Plazo (horas hábiles): ___ = 72 | setenta y dos
+
+> Va con "Ajustes acordados por discapacidad", DNI, legajo, la solicitud detallada y el correo actualizado, porque el especialista la contacta por mail.
+
+### clasificar: ¿Es un ajuste razonable que existe?
+
+- Extensión de tiempo de examen → Sí existe
+- Intérprete de Lengua de Señas → Sí existe
+- Recorte de contenidos del programa → No existe
+- Apoyo terapéutico individual → No existe
+
+> Tampoco se recortan contenidos ni se brinda apoyo terapéutico individual. Quien rinde con ajustes lo hace en la sede o CAU asignado.

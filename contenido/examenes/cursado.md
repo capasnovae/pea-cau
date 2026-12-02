@@ -61,6 +61,36 @@ tiempo: 20
 
 > Con el DNI perdido o robado, presenta el comprobante del trámite y después el DNI definitivo.
 
+### completar: Un ingresante de grado todavía no tiene el analítico del secundario. Completá lo que le explicás.
+
+- Qué presenta mientras tanto: [Una constancia de título en trámite que diga que no adeuda materias | Una declaración jurada | Nada, alcanza con el DNI] = Una constancia de título en trámite que diga que no adeuda materias
+- Plazo para completar el legajo en grado (años): ___ = 1,5 | 1.5 | un año y medio | 1 año y medio
+- Si no lo completa, no se reinscribe al período número: ___ = 4 | 4.º | cuarto
+
+> En grado hay un año y medio para completar el legajo; si no, no se reinscribe al 4.º período. En pregrado, 1 año y el 3.º período.
+
+### varias: Una estudiante carga su documentación en Digital Admin. ¿Qué le van a rechazar? Marcá todas las que se rechazan.
+
+- [x] El DNI descargado de Mi Argentina.
+  > No tiene el lugar de nacimiento.
+- [x] Un certificado de buena salud en lugar de la ficha médica.
+  > Solo vale el modelo oficial, firmado por un profesional matriculado.
+- [x] Un título secundario sin legalizar.
+  > Va legalizado por el ministerio, la institución y la Universidad.
+- [ ] Una foto color, de frente y con fondo liso.
+  > Es la foto que se pide.
+
+> Desde que la carga, puede tardar hasta 7 días hábiles en verse en Documentos Digitales.
+
+### clasificar: ¿Quién puede certificar las copias de la documentación?
+
+- Personal autorizado del CAU → Sí puede
+- Un juez de paz → Sí puede
+- Un escribano público → Sí puede
+- La secretaría de un juzgado → No puede
+
+> Certifican el CAU o la sede, un juez de paz, el registro civil o un escribano público. La secretaría del juzgado no sirve.
+
 ## Modalidades
 
 ### unica: Una estudiante de PD pregunta si tiene que inscribirse a los parciales. ¿Qué le decís?
@@ -114,6 +144,32 @@ tiempo: 20
 
 > Los datos se corrigen con la copia del DNI físico, a Gestiones N2.
 
+### clasificar: ¿A qué modalidad corresponde cada característica?
+
+- Todo el cursado en la plataforma, sin asistencia → EDH
+- 4 encuentros obligatorios en el CAU por materia → ED
+- Telepresencia con tutores dinamizadores en el CAU → PD
+- Final escrito online más instancia oral → PD
+
+> ED combina Canvas con encuentros en el CAU; EDH es todo virtual; PD es presencial y su final suma una instancia oral.
+
+### completar: Un estudiante quiere cambiar de CAU. Completá la gestión.
+
+- Área a la que va el ticket: [Gestiones N2 | Trámites | Operativo SOA | SOPER] = Gestiones N2
+- Tipificación: [Cambio de CAU | Cambio de carrera | Cambio de modalidad] = Cambio de CAU
+- Plazo (días hábiles): ___ = 3 | tres
+
+> Antes, revisá que no tenga deuda ni un final pedido y que su carrera se dicte en el CAU de destino. No se puede pasar a un CAU Social.
+
+### ordenar: Un estudiante pide corregir su apellido en el legajo. Ordená la gestión.
+
+1. Verificar si ya mandó la copia del DNI físico, frente y dorso
+2. Si no la mandó, pedírsela
+3. Cargar el ticket a Gestiones N2 como "Modificación de datos en el legajo"
+4. Se corrigen todos los datos que figuran en el DNI, no solo el que pidió
+
+> El DNI de Mi Argentina no sirve. Si a un campo no le corresponde cambio, va "S/D".
+
 ## Cursado
 
 ### unica: Un estudiante promocionó una materia pero tiene pendiente la correlativa anterior. ¿Qué pasa?
@@ -166,3 +222,39 @@ tiempo: 20
   > El canal es la mensajería del aula.
 
 > Pasadas 48 horas sin respuesta por la mensajería del aula, se deriva a SGEA con la captura.
+
+### ordenar: Una estudiante quiere renunciar a la regularidad de una materia. Ordená los pasos en el Portal.
+
+1. Entrar a Materias, Inscripción a Materias
+2. En la pestaña Habilitadas, elegir la materia Regular
+3. Tocar "Inscribirme" e ingresar el código de conformidad
+4. Tocar "Dar de baja"
+
+> Es 100 % autogestiva e irreversible: antes, contale que pierde la regularidad para siempre. Solo registrás la tipificación "Renuncia de Regularidad de Materia".
+
+### completar: Terminó el cursado y la condición de una materia no cambió. Completá cómo lo gestionás.
+
+- Horas que hay que esperar el reproceso automático: ___ = 72 | 72 horas
+- Área a la que se deriva después: [Operativo SOA | SGEA | Gestiones N2 | Trámites] = Operativo SOA
+- Plazo (días hábiles): ___ = 3 | tres
+
+> La condición se reprocesa sola a las 72 horas del fin del cursado: no se pide antes. El reproceso de Idioma va a SGEA.
+
+### clasificar: ¿A qué área derivás cada reclamo?
+
+- El profesor no responde por la mensajería del Aula después de 48 horas hábiles → SGEA
+- La columna "Profesor" dice "SIN TUTORÍA", con las inscripciones cerradas → SGEA
+- Inscripción por excepción a una materia en ED → Gestiones N2
+- Extensión de regularidad por enfermedad crónica → Operativo SOA
+
+> Los reclamos al docente y las materias sin tutor van a SGEA; la inscripción por excepción a distancia, a Gestiones N2; la extensión de regularidad, a Operativo SOA.
+
+### varias: Un estudiante de grado en EDH quiere inscribirse a una materia de cuarto cuatrimestre. ¿Qué necesita? Marcá todas las correctas.
+
+- [x] Aranceles al día y estar matriculado.
+- [x] Las correlativas regulares.
+- [x] Universitarios 21 aprobado.
+- [ ] Las correlativas aprobadas.
+  > Para inscribirse alcanza con que estén regulares; aprobadas, para aprobar la materia.
+
+> Además, el legajo completo y hacerlo dentro del período del Calendario Académico.

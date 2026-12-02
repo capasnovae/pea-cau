@@ -61,6 +61,42 @@ tiempo: 15
 
 > Si solo falla eBook21, se pide el blanqueo de la biblioteca.
 
+### ordenar: Un estudiante no puede entrar a las plataformas. Ordená lo que hacés.
+
+1. Impersonar desde SGU y verificar en Perfil el correo institucional
+2. Ver si falla una plataforma o todas
+3. Que el estudiante recupere la contraseña desde el recupero institucional
+4. Si sigue sin entrar, derivar "Error Plataformas" con captura
+
+> Si el correo figura con "-", se migra con el botón Migrar. Ante una caída masiva no se deriva: se espera.
+
+### completar: Completá las reglas de la contraseña institucional.
+
+- Mínimo de caracteres: ___ = 8 | ocho
+- Cuántos de los 4 tipos de caracteres necesita: ___ = 3 | tres
+- Qué hace el mensaje "No tienes permiso para acceder a este recurso": [Se resuelve restableciendo la contraseña | Se deriva a SITA | Es una caída masiva] = Se resuelve restableciendo la contraseña
+
+> Con 10 intentos fallidos en menos de 60 segundos se bloquea un minuto.
+
+### clasificar: Nota de un TP autocorregible en MEC. ¿Se deriva o no?
+
+- Dice que no volvió a entrar y la nota cambió → Se deriva
+- La nota está en Canvas pero no en el Portal después de 24 horas → Se deriva
+- Volvió a entrar solo para mirarlo y le bajó la nota → No se deriva
+- La nota bajó por entrega tarde → No se deriva
+
+> En MEC vale el último intento, y entrar a mirar cuenta como intento. La derivación es "Carga de nota TP corrección automática".
+
+### varias: Una materia no aparece en Canvas. ¿Qué verificás antes de derivar? Marcá todas las correctas.
+
+- [x] Que esté bien inscripto.
+- [x] Que el cursado haya empezado.
+- [x] Que hayan pasado más de 72 horas desde la inscripción o el inicio.
+- [ ] Su contraseña, para probar entrar por él.
+  > Nunca pidas ni anotes la contraseña del estudiante.
+
+> Si se cumple todo, derivás "Descarga de materia en Nuevo SAM" con materia, comisión, fechas y captura.
+
 ## Exámenes online
 
 ### unica: Una estudiante rinde mañana y no se registró en Klarway. ¿Qué le decís?
@@ -113,3 +149,19 @@ tiempo: 15
   > Hace falta más.
 
 > Klarway pide programas cerrados, rostro validado, buena luz y micrófono encendido.
+
+### ordenar: Ordená lo que hace el estudiante el día del examen en Klarway.
+
+1. Cerrar los programas
+2. Entrar con las credenciales del Portal
+3. Validar el rostro
+4. Aceptar las condiciones
+
+> Antes, se registró una vez con DNI o pasaporte; el registro se valida en hasta 24 horas hábiles.
+
+### completar: Klarway falla mientras un estudiante rinde desde su casa. Completá.
+
+- Qué tiene que sacar: [Una captura del error con fecha y hora visibles | Una foto del DNI | Nada] = Una captura del error con fecha y hora visibles
+- Por dónde la envía: [Consulta Alumnos, Área Tecnológica, Sistema de Examen | El chat del docente | Un correo a Biblioteca] = Consulta Alumnos, Área Tecnológica, Sistema de Examen
+
+> También puede contactar a su CAU.
