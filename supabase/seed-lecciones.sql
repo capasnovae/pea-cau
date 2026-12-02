@@ -118,9 +118,9 @@ delete from public.opciones where pregunta_id = 'da469af9-09e9-45b9-89a6-f52b16e
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'da469af9-09e9-45b9-89a6-f52b16e9e992'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('81285ba4-c164-492b-816b-a3c561be4a19'::uuid, $pea0$Que la Universidad tendría que haberle avisado por WhatsApp, así que hacés un reclamo.$pea0$, false, 1, $pea0$El canal oficial es el correo registrado, no WhatsApp: no hay nada que reclamar.$pea0$, null::int, null),
-  ('2e9415c0-027f-4690-8ee0-9809938f0959'::uuid, $pea0$Que el correo registrado es el canal oficial y que mantenerlo actualizado es responsabilidad suya: que lo actualice ya en sus datos.$pea0$, true, 2, $pea0$Es la regla: todas las notificaciones van al correo registrado, y actualizarlo le toca al estudiante.$pea0$, null::int, null),
-  ('612df04f-d3db-4821-8b13-34e5de4b3fae'::uuid, $pea0$Le reenviás el aviso y listo: no hace falta que cambie nada.$pea0$, false, 3, $pea0$Así solo resolvés este aviso; los próximos le van a seguir llegando a un correo que no usa.$pea0$, null::int, null)
+  ('81285ba4-c164-492b-816b-a3c561be4a19'::uuid, $pea0$Que la Universidad tendría que haberle avisado por WhatsApp, así que hacés un reclamo.$pea0$, false, 2, $pea0$El canal oficial es el correo registrado, no WhatsApp: no hay nada que reclamar.$pea0$, null::int, null),
+  ('2e9415c0-027f-4690-8ee0-9809938f0959'::uuid, $pea0$Que el correo registrado es el canal oficial y que mantenerlo actualizado es responsabilidad suya: que lo actualice ya en sus datos.$pea0$, true, 3, $pea0$Es la regla: todas las notificaciones van al correo registrado, y actualizarlo le toca al estudiante.$pea0$, null::int, null),
+  ('612df04f-d3db-4821-8b13-34e5de4b3fae'::uuid, $pea0$Le reenviás el aviso y listo: no hace falta que cambie nada.$pea0$, false, 1, $pea0$Así solo resolvés este aviso; los próximos le van a seguir llegando a un correo que no usa.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'da469af9-09e9-45b9-89a6-f52b16e9e992'::uuid)
 on conflict do nothing;
@@ -160,9 +160,9 @@ delete from public.opciones where pregunta_id = 'b4c6991a-6506-4560-81d2-b6321f2
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'b4c6991a-6506-4560-81d2-b6321f2d21bd'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('d70abacc-bae7-40e8-85cd-659b491f62ce'::uuid, $pea0$Le decís que no se puede inscribir.$pea0$, false, 1, $pea0$El reglamento no lo prohíbe de entrada: la Universidad evalúa el caso.$pea0$, null::int, null),
-  ('0c9d4175-6d68-4642-8783-c843e2db4ecc'::uuid, $pea0$Le explicás que tiene que informarlo a la Universidad, que se va a expedir sobre si es viable su admisión.$pea0$, true, 2, $pea0$Es lo que pide la regla cuando falta conexión.$pea0$, null::int, null),
-  ('8fc0eb2d-c876-4f26-8be1-6a80bfbfff78'::uuid, $pea0$Le decís que no hay problema, que se arregla con los datos del celular.$pea0$, false, 3, $pea0$La conexión es un requisito y la falta de Internet hay que informarla; no la podés dar por resuelta vos.$pea0$, null::int, null)
+  ('d70abacc-bae7-40e8-85cd-659b491f62ce'::uuid, $pea0$Le decís que no se puede inscribir.$pea0$, false, 3, $pea0$El reglamento no lo prohíbe de entrada: la Universidad evalúa el caso.$pea0$, null::int, null),
+  ('0c9d4175-6d68-4642-8783-c843e2db4ecc'::uuid, $pea0$Le explicás que tiene que informarlo a la Universidad, que se va a expedir sobre si es viable su admisión.$pea0$, true, 1, $pea0$Es lo que pide la regla cuando falta conexión.$pea0$, null::int, null),
+  ('8fc0eb2d-c876-4f26-8be1-6a80bfbfff78'::uuid, $pea0$Le decís que no hay problema, que se arregla con los datos del celular.$pea0$, false, 2, $pea0$La conexión es un requisito y la falta de Internet hay que informarla; no la podés dar por resuelta vos.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'b4c6991a-6506-4560-81d2-b6321f2d21bd'::uuid)
 on conflict do nothing;
@@ -218,9 +218,9 @@ delete from public.opciones where pregunta_id = '2e4d6eb3-7635-4d7f-813a-0cafd91
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '2e4d6eb3-7635-4d7f-813a-0cafd91612a4'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('c7e0e31a-f5ec-4452-88cb-1e65fd58ece1'::uuid, $pea0$Que sí: en ED se puede sumar 1 materia íntegramente virtual por subperíodo.$pea0$, false, 1, $pea0$Esa materia extra virtual es solo para carreras de grado.$pea0$, null::int, null),
-  ('98442d17-8088-4496-8bcd-4b35d2103940'::uuid, $pea0$Que no: la materia íntegramente virtual adicional es solo para carreras de grado.$pea0$, true, 2, $pea0$Tomás es de pregrado: su tope en ED es de 2 materias con asistencia al CAU por subperíodo.$pea0$, null::int, null),
-  ('b7a3b270-fefc-447c-8fda-29e46362c2d9'::uuid, $pea0$Que sí, siempre que la rinda en el CAU.$pea0$, false, 3, $pea0$El lugar donde rinde no cambia nada: la opción no existe para pregrado.$pea0$, null::int, null)
+  ('c7e0e31a-f5ec-4452-88cb-1e65fd58ece1'::uuid, $pea0$Que sí: en ED se puede sumar 1 materia íntegramente virtual por subperíodo.$pea0$, false, 2, $pea0$Esa materia extra virtual es solo para carreras de grado.$pea0$, null::int, null),
+  ('98442d17-8088-4496-8bcd-4b35d2103940'::uuid, $pea0$Que no: la materia íntegramente virtual adicional es solo para carreras de grado.$pea0$, true, 3, $pea0$Tomás es de pregrado: su tope en ED es de 2 materias con asistencia al CAU por subperíodo.$pea0$, null::int, null),
+  ('b7a3b270-fefc-447c-8fda-29e46362c2d9'::uuid, $pea0$Que sí, siempre que la rinda en el CAU.$pea0$, false, 1, $pea0$El lugar donde rinde no cambia nada: la opción no existe para pregrado.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '2e4d6eb3-7635-4d7f-813a-0cafd91612a4'::uuid)
 on conflict do nothing;
@@ -295,9 +295,9 @@ delete from public.opciones where pregunta_id = '2a455e9a-0c90-40c0-8825-1048e03
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '2a455e9a-0c90-40c0-8825-1048e0326aa1'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('51c5a4e8-b64c-4c84-8006-741ce69e9d55'::uuid, $pea0$Que puede anotarse a 6 + 2, como cualquier alumno de grado.$pea0$, false, 1, $pea0$Quien empieza en un segundo subperíodo tiene otro tope.$pea0$, null::int, null),
-  ('1b3d5104-311a-43e7-8b99-b85f7f5b2e6f'::uuid, $pea0$Que puede anotarse a 3 y sumar 1 extra pagándola aparte.$pea0$, false, 2, $pea0$Los ingresantes no pueden anotarse a materias extra.$pea0$, null::int, null),
-  ('df746436-4559-4d98-8153-89c244fa1844'::uuid, $pea0$Que solo puede cursar materias ofrecidas en ese subperíodo, hasta 3, sin extras.$pea0$, true, 3, $pea0$Es la regla para quien empieza en junio u octubre, y como ingresante no tiene extras.$pea0$, null::int, null)
+  ('51c5a4e8-b64c-4c84-8006-741ce69e9d55'::uuid, $pea0$Que puede anotarse a 6 + 2, como cualquier alumno de grado.$pea0$, false, 3, $pea0$Quien empieza en un segundo subperíodo tiene otro tope.$pea0$, null::int, null),
+  ('1b3d5104-311a-43e7-8b99-b85f7f5b2e6f'::uuid, $pea0$Que puede anotarse a 3 y sumar 1 extra pagándola aparte.$pea0$, false, 1, $pea0$Los ingresantes no pueden anotarse a materias extra.$pea0$, null::int, null),
+  ('df746436-4559-4d98-8153-89c244fa1844'::uuid, $pea0$Que solo puede cursar materias ofrecidas en ese subperíodo, hasta 3, sin extras.$pea0$, true, 2, $pea0$Es la regla para quien empieza en junio u octubre, y como ingresante no tiene extras.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '2a455e9a-0c90-40c0-8825-1048e0326aa1'::uuid)
 on conflict do nothing;
@@ -350,9 +350,9 @@ delete from public.opciones where pregunta_id = '6b41783d-37e9-4583-808c-1e36ac3
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '6b41783d-37e9-4583-808c-1e36ac3f5202'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('79d074c0-9d80-4886-80d7-ab035439aa85'::uuid, $pea0$Conserva todo, porque es un pase dentro de distancia.$pea0$, false, 1, $pea0$Las reglas comunes se aplican a todos los pases, también ED↔EDH.$pea0$, null::int, null),
-  ('20d4d0b3-0056-41d5-8d10-5f9bba32194f'::uuid, $pea0$Conserva las aprobadas y la regular (que rinde con las reglas de ED); la Libre por Nota y las 2 que cursa quedan Libre por Pase y las tiene que recursar.$pea0$, true, 2, $pea0$Es la regla común a todos los cambios de modalidad.$pea0$, null::int, null),
-  ('ac3bb6a5-9bb5-4252-8ec5-6abf63e1fa09'::uuid, $pea0$Conserva solo las aprobadas; la regular también queda Libre por Pase.$pea0$, false, 3, $pea0$La condición Regular se conserva en todos los casos.$pea0$, null::int, null)
+  ('79d074c0-9d80-4886-80d7-ab035439aa85'::uuid, $pea0$Conserva todo, porque es un pase dentro de distancia.$pea0$, false, 3, $pea0$Las reglas comunes se aplican a todos los pases, también ED↔EDH.$pea0$, null::int, null),
+  ('20d4d0b3-0056-41d5-8d10-5f9bba32194f'::uuid, $pea0$Conserva las aprobadas y la regular (que rinde con las reglas de ED); la Libre por Nota y las 2 que cursa quedan Libre por Pase y las tiene que recursar.$pea0$, true, 1, $pea0$Es la regla común a todos los cambios de modalidad.$pea0$, null::int, null),
+  ('ac3bb6a5-9bb5-4252-8ec5-6abf63e1fa09'::uuid, $pea0$Conserva solo las aprobadas; la regular también queda Libre por Pase.$pea0$, false, 2, $pea0$La condición Regular se conserva en todos los casos.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '6b41783d-37e9-4583-808c-1e36ac3f5202'::uuid)
 on conflict do nothing;
@@ -371,9 +371,9 @@ delete from public.opciones where pregunta_id = '42369db1-c3c5-4986-8b34-2272b15
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '42369db1-c3c5-4986-8b34-2272b155a33f'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('7c1052b4-be4b-4edd-825a-f5e787c6e286'::uuid, $pea0$Que lo pierde: el Seminario de Práctica se pierde en cualquier pase.$pea0$, false, 1, $pea0$Hay una excepción justamente para ED↔EDH.$pea0$, null::int, null),
-  ('90f73ac2-f3c3-4c2c-8545-f6f4c1be0a0b'::uuid, $pea0$Que antes del pase tiene que rendir EFIP I o lo pierde.$pea0$, false, 2, $pea0$En el pase entre ED y EDH no se exige rendir el EFIP I antes.$pea0$, null::int, null),
-  ('70b6dc02-baf5-414a-8bf7-5081d3195faa'::uuid, $pea0$Que conserva la regularidad: en el pase ED↔EDH el Seminario de Práctica regular se mantiene.$pea0$, true, 3, $pea0$Es la única situación en la que el reglamento conserva esa regularidad.$pea0$, null::int, null)
+  ('7c1052b4-be4b-4edd-825a-f5e787c6e286'::uuid, $pea0$Que lo pierde: el Seminario de Práctica se pierde en cualquier pase.$pea0$, false, 2, $pea0$Hay una excepción justamente para ED↔EDH.$pea0$, null::int, null),
+  ('90f73ac2-f3c3-4c2c-8545-f6f4c1be0a0b'::uuid, $pea0$Que antes del pase tiene que rendir EFIP I o lo pierde.$pea0$, false, 3, $pea0$En el pase entre ED y EDH no se exige rendir el EFIP I antes.$pea0$, null::int, null),
+  ('70b6dc02-baf5-414a-8bf7-5081d3195faa'::uuid, $pea0$Que conserva la regularidad: en el pase ED↔EDH el Seminario de Práctica regular se mantiene.$pea0$, true, 1, $pea0$Es la única situación en la que el reglamento conserva esa regularidad.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '42369db1-c3c5-4986-8b34-2272b155a33f'::uuid)
 on conflict do nothing;
@@ -392,9 +392,9 @@ delete from public.opciones where pregunta_id = 'fb8b142d-05d3-45c5-8c98-bffdd7b
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'fb8b142d-05d3-45c5-8c98-bffdd7b114c5'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('73afc402-d673-40aa-8480-d33682ba4408'::uuid, $pea0$Nada: si cumple los requisitos, el lugar en el CAU está garantizado.$pea0$, false, 1, $pea0$No en todos los CAU se ofrecen todas las carreras o materias.$pea0$, null::int, null),
-  ('01549144-c0b9-47e1-8ed4-2498c5427457'::uuid, $pea0$Que contacte al CAU de destino para asegurar su lugar, porque es responsabilidad suya.$pea0$, true, 2, $pea0$El reglamento pone esa responsabilidad en el estudiante en todo pase a ED o cambio de CAU.$pea0$, null::int, null),
-  ('e2c56fd0-2876-48e8-86e4-73cbe375e7d7'::uuid, $pea0$Que primero apruebe Universitario 21.$pea0$, false, 3, $pea0$Para el cambio de modalidad no se exige tener Universitario 21 aprobado.$pea0$, null::int, null)
+  ('73afc402-d673-40aa-8480-d33682ba4408'::uuid, $pea0$Nada: si cumple los requisitos, el lugar en el CAU está garantizado.$pea0$, false, 3, $pea0$No en todos los CAU se ofrecen todas las carreras o materias.$pea0$, null::int, null),
+  ('01549144-c0b9-47e1-8ed4-2498c5427457'::uuid, $pea0$Que contacte al CAU de destino para asegurar su lugar, porque es responsabilidad suya.$pea0$, true, 1, $pea0$El reglamento pone esa responsabilidad en el estudiante en todo pase a ED o cambio de CAU.$pea0$, null::int, null),
+  ('e2c56fd0-2876-48e8-86e4-73cbe375e7d7'::uuid, $pea0$Que primero apruebe Universitario 21.$pea0$, false, 2, $pea0$Para el cambio de modalidad no se exige tener Universitario 21 aprobado.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'fb8b142d-05d3-45c5-8c98-bffdd7b114c5'::uuid)
 on conflict do nothing;
@@ -427,9 +427,9 @@ delete from public.opciones where pregunta_id = 'af2f9107-574e-4419-811c-91a2a94
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'af2f9107-574e-4419-811c-91a2a94f4b51'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('76b4b1b0-3409-49c1-8878-6baa1097ae0a'::uuid, $pea0$Que sí, si las materias tienen el mismo nombre.$pea0$, false, 1, $pea0$El nombre no define la equivalencia y, además, esas materias están exceptuadas.$pea0$, null::int, null),
-  ('c026a0c0-1e32-45b1-8efe-c47571da6f6d'::uuid, $pea0$Que se las pueden dar como regulares y después rinde el final.$pea0$, false, 2, $pea0$Nunca se otorga la condición de regular por equivalencia.$pea0$, null::int, null),
-  ('1f6b0e2c-a305-44ba-8594-e268704fc01d'::uuid, $pea0$Que no: Práctica Profesional, Práctica Solidaria y Seminario Final se aprueban siempre en Siglo 21.$pea0$, true, 3, $pea0$Son materias exceptuadas del reconocimiento externo.$pea0$, null::int, null)
+  ('76b4b1b0-3409-49c1-8878-6baa1097ae0a'::uuid, $pea0$Que sí, si las materias tienen el mismo nombre.$pea0$, false, 3, $pea0$El nombre no define la equivalencia y, además, esas materias están exceptuadas.$pea0$, null::int, null),
+  ('c026a0c0-1e32-45b1-8efe-c47571da6f6d'::uuid, $pea0$Que se las pueden dar como regulares y después rinde el final.$pea0$, false, 1, $pea0$Nunca se otorga la condición de regular por equivalencia.$pea0$, null::int, null),
+  ('1f6b0e2c-a305-44ba-8594-e268704fc01d'::uuid, $pea0$Que no: Práctica Profesional, Práctica Solidaria y Seminario Final se aprueban siempre en Siglo 21.$pea0$, true, 2, $pea0$Son materias exceptuadas del reconocimiento externo.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'af2f9107-574e-4419-811c-91a2a94f4b51'::uuid)
 on conflict do nothing;
@@ -504,9 +504,9 @@ delete from public.opciones where pregunta_id = '8458be8d-9545-4c2d-8ab1-f082680
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '8458be8d-9545-4c2d-8ab1-f08268066010'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('b70f6832-cd45-488f-8faa-854156a977a2'::uuid, $pea0$Que le tramitás la baja igual: el libro no tiene nada que ver.$pea0$, false, 1, $pea0$No adeudar libros es requisito para otorgar la baja.$pea0$, null::int, null),
-  ('1ac17b47-4f7f-46ce-846f-f2778b27107f'::uuid, $pea0$Que primero tiene que devolver el libro; después puede pedir la baja.$pea0$, true, 2, $pea0$Es uno de los requisitos expresos.$pea0$, null::int, null),
-  ('b33ccd23-ffe1-434f-83c1-4de98a700699'::uuid, $pea0$Que no puede darse de baja porque tiene materias regulares.$pea0$, false, 3, $pea0$Tener materias regulares no impide la baja.$pea0$, null::int, null)
+  ('b70f6832-cd45-488f-8faa-854156a977a2'::uuid, $pea0$Que le tramitás la baja igual: el libro no tiene nada que ver.$pea0$, false, 3, $pea0$No adeudar libros es requisito para otorgar la baja.$pea0$, null::int, null),
+  ('1ac17b47-4f7f-46ce-846f-f2778b27107f'::uuid, $pea0$Que primero tiene que devolver el libro; después puede pedir la baja.$pea0$, true, 1, $pea0$Es uno de los requisitos expresos.$pea0$, null::int, null),
+  ('b33ccd23-ffe1-434f-83c1-4de98a700699'::uuid, $pea0$Que no puede darse de baja porque tiene materias regulares.$pea0$, false, 2, $pea0$Tener materias regulares no impide la baja.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '8458be8d-9545-4c2d-8ab1-f08268066010'::uuid)
 on conflict do nothing;
@@ -601,9 +601,9 @@ delete from public.opciones where pregunta_id = 'e0dab6bb-f345-44a0-8f90-fc5b7ad
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'e0dab6bb-f345-44a0-8f90-fc5b7adf3b78'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('c32ff703-2208-428b-8e7e-6283179e0712'::uuid, $pea0$Que se emite automáticamente cuando cumple los requisitos.$pea0$, false, 1, $pea0$El título intermedio se inicia a pedido del estudiante.$pea0$, null::int, null),
-  ('844af01d-6743-405f-889c-0043002b3eea'::uuid, $pea0$Que no se puede pedir hasta terminar la carrera completa.$pea0$, false, 2, $pea0$Se puede pedir apenas cumple lo exigido para la titulación intermedia.$pea0$, null::int, null),
-  ('d6043a67-38cd-42e1-82a8-722de74510d2'::uuid, $pea0$Que lo tiene que solicitar él y abonar la tasa del trámite.$pea0$, true, 3, $pea0$El trámite se inicia a requerimiento del estudiante y paga tasa como cualquier título.$pea0$, null::int, null)
+  ('c32ff703-2208-428b-8e7e-6283179e0712'::uuid, $pea0$Que se emite automáticamente cuando cumple los requisitos.$pea0$, false, 2, $pea0$El título intermedio se inicia a pedido del estudiante.$pea0$, null::int, null),
+  ('844af01d-6743-405f-889c-0043002b3eea'::uuid, $pea0$Que no se puede pedir hasta terminar la carrera completa.$pea0$, false, 3, $pea0$Se puede pedir apenas cumple lo exigido para la titulación intermedia.$pea0$, null::int, null),
+  ('d6043a67-38cd-42e1-82a8-722de74510d2'::uuid, $pea0$Que lo tiene que solicitar él y abonar la tasa del trámite.$pea0$, true, 1, $pea0$El trámite se inicia a requerimiento del estudiante y paga tasa como cualquier título.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'e0dab6bb-f345-44a0-8f90-fc5b7adf3b78'::uuid)
 on conflict do nothing;
@@ -657,9 +657,9 @@ delete from public.opciones where pregunta_id = '48188209-7e94-41c1-8c51-f59ffb1
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '48188209-7e94-41c1-8c51-f59ffb1dd64a'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('b079315d-6b43-4405-8cdf-05ee247460f7'::uuid, $pea0$1/6 del arancel A+B, con el 50% de beca.$pea0$, false, 1, $pea0$Las becas y beneficios no se aplican a materias extra.$pea0$, null::int, null),
-  ('1b0b929b-1f77-4a53-8e51-ca79a4ec08b9'::uuid, $pea0$1/6 del arancel A+B, sin beca.$pea0$, true, 2, $pea0$Es el arancel de la extra en grado, y no se aplican becas.$pea0$, null::int, null),
-  ('ef22e1aa-4004-4ed5-872b-8b5bb024e253'::uuid, $pea0$Nada, porque está dentro del tope de 6 + 2.$pea0$, false, 3, $pea0$Estar dentro del tope habilita la inscripción, pero la extra se paga aparte.$pea0$, null::int, null)
+  ('b079315d-6b43-4405-8cdf-05ee247460f7'::uuid, $pea0$1/6 del arancel A+B, con el 50% de beca.$pea0$, false, 2, $pea0$Las becas y beneficios no se aplican a materias extra.$pea0$, null::int, null),
+  ('1b0b929b-1f77-4a53-8e51-ca79a4ec08b9'::uuid, $pea0$1/6 del arancel A+B, sin beca.$pea0$, true, 3, $pea0$Es el arancel de la extra en grado, y no se aplican becas.$pea0$, null::int, null),
+  ('ef22e1aa-4004-4ed5-872b-8b5bb024e253'::uuid, $pea0$Nada, porque está dentro del tope de 6 + 2.$pea0$, false, 1, $pea0$Estar dentro del tope habilita la inscripción, pero la extra se paga aparte.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '48188209-7e94-41c1-8c51-f59ffb1dd64a'::uuid)
 on conflict do nothing;
@@ -678,9 +678,9 @@ delete from public.opciones where pregunta_id = '7988da7e-8946-4368-8653-34f0c55
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '7988da7e-8946-4368-8653-34f0c5548c2c'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('aef65e80-3d3e-4f70-8ffe-95642332d7a7'::uuid, $pea0$Solo el Ticket A.$pea0$, false, 1, $pea0$En pregrado no hay arancel único para el subperíodo A.$pea0$, null::int, null),
-  ('93de6a79-2846-473e-887f-49d928d85eff'::uuid, $pea0$El semestre completo (Ticket A + Ticket B).$pea0$, true, 2, $pea0$Pregrado y ciclos de complementación en distancia que cursan en A pagan semestre completo.$pea0$, null::int, null),
-  ('f0dc20c9-bc7d-4dd7-8118-e544ff1c5f25'::uuid, $pea0$1/4 del arancel A+B, como una materia extra.$pea0$, false, 3, $pea0$Ese es el arancel de las materias extra, no el de su paquete.$pea0$, null::int, null)
+  ('aef65e80-3d3e-4f70-8ffe-95642332d7a7'::uuid, $pea0$Solo el Ticket A.$pea0$, false, 2, $pea0$En pregrado no hay arancel único para el subperíodo A.$pea0$, null::int, null),
+  ('93de6a79-2846-473e-887f-49d928d85eff'::uuid, $pea0$El semestre completo (Ticket A + Ticket B).$pea0$, true, 3, $pea0$Pregrado y ciclos de complementación en distancia que cursan en A pagan semestre completo.$pea0$, null::int, null),
+  ('f0dc20c9-bc7d-4dd7-8118-e544ff1c5f25'::uuid, $pea0$1/4 del arancel A+B, como una materia extra.$pea0$, false, 1, $pea0$Ese es el arancel de las materias extra, no el de su paquete.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '7988da7e-8946-4368-8653-34f0c5548c2c'::uuid)
 on conflict do nothing;
@@ -789,9 +789,9 @@ delete from public.opciones where pregunta_id = '9bc4ddf0-d48b-411d-8d61-2bd5ad1
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '9bc4ddf0-d48b-411d-8d61-2bd5ad1774bd'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('84dada2f-d28f-4eec-8fb5-28b459361b6b'::uuid, $pea0$Que sí, se suman los dos descuentos.$pea0$, false, 1, $pea0$Becas y beneficios no son acumulables entre sí.$pea0$, null::int, null),
-  ('0be8df5b-0cd7-4761-8986-a93e589e9e7e'::uuid, $pea0$Que no se suman: se le aplica la ayuda que le resulte más provechosa.$pea0$, true, 2, $pea0$Es la regla cuando alguien califica para más de una ayuda económica.$pea0$, null::int, null),
-  ('375f9ff2-d86e-499f-8e40-adb506e34a73'::uuid, $pea0$Que por pedir el beneficio pierde la beca.$pea0$, false, 3, $pea0$No pierde nada: se aplica la más provechosa.$pea0$, null::int, null)
+  ('84dada2f-d28f-4eec-8fb5-28b459361b6b'::uuid, $pea0$Que sí, se suman los dos descuentos.$pea0$, false, 3, $pea0$Becas y beneficios no son acumulables entre sí.$pea0$, null::int, null),
+  ('0be8df5b-0cd7-4761-8986-a93e589e9e7e'::uuid, $pea0$Que no se suman: se le aplica la ayuda que le resulte más provechosa.$pea0$, true, 1, $pea0$Es la regla cuando alguien califica para más de una ayuda económica.$pea0$, null::int, null),
+  ('375f9ff2-d86e-499f-8e40-adb506e34a73'::uuid, $pea0$Que por pedir el beneficio pierde la beca.$pea0$, false, 2, $pea0$No pierde nada: se aplica la más provechosa.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '9bc4ddf0-d48b-411d-8d61-2bd5ad1774bd'::uuid)
 on conflict do nothing;
@@ -810,9 +810,9 @@ delete from public.opciones where pregunta_id = '7d55d7f5-76c7-4024-8ec1-cbb7984
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '7d55d7f5-76c7-4024-8ec1-cbb7984bf46e'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('a2f13588-0acf-4273-8c14-9b057915c4e2'::uuid, $pea0$Que está a tiempo hasta que empiecen las clases del segundo semestre.$pea0$, false, 1, $pea0$La postulación del segundo semestre cierra el 1 de julio.$pea0$, null::int, null),
-  ('a3ec715e-618f-4bf5-8a05-21edfbb893c8'::uuid, $pea0$Que se postule igual y, si sale, se le aplica desde el inicio del semestre.$pea0$, false, 2, $pea0$Las ayudas rigen desde su otorgamiento y nunca son retroactivas.$pea0$, null::int, null),
-  ('07f8c268-f676-4e86-8b6c-276f62d8a1c7'::uuid, $pea0$Que la postulación cerró el 1 de julio y que la próxima es para el primer semestre, del 1 de octubre al 1 de enero.$pea0$, true, 3, $pea0$Son los plazos fijos del reglamento para becas.$pea0$, null::int, null)
+  ('a2f13588-0acf-4273-8c14-9b057915c4e2'::uuid, $pea0$Que está a tiempo hasta que empiecen las clases del segundo semestre.$pea0$, false, 2, $pea0$La postulación del segundo semestre cierra el 1 de julio.$pea0$, null::int, null),
+  ('a3ec715e-618f-4bf5-8a05-21edfbb893c8'::uuid, $pea0$Que se postule igual y, si sale, se le aplica desde el inicio del semestre.$pea0$, false, 3, $pea0$Las ayudas rigen desde su otorgamiento y nunca son retroactivas.$pea0$, null::int, null),
+  ('07f8c268-f676-4e86-8b6c-276f62d8a1c7'::uuid, $pea0$Que la postulación cerró el 1 de julio y que la próxima es para el primer semestre, del 1 de octubre al 1 de enero.$pea0$, true, 1, $pea0$Son los plazos fijos del reglamento para becas.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '7d55d7f5-76c7-4024-8ec1-cbb7984bf46e'::uuid)
 on conflict do nothing;
@@ -889,9 +889,9 @@ delete from public.opciones where pregunta_id = '83cdc2c5-16bd-484d-8072-dddf700
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '83cdc2c5-16bd-484d-8072-dddf700eccc3'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('bd3d4141-1316-423b-8e6c-af949b4b7d91'::uuid, $pea0$Que no hay problema: tiene un año y medio para completarlo.$pea0$, false, 1, $pea0$Ese plazo es para grado; en pregrado es el primer año.$pea0$, null::int, null),
-  ('073358c6-e3ae-46c1-83e8-93bf3118e30c'::uuid, $pea0$Que sin el legajo completo no puede reinscribirse al tercer período: en pregrado vence en el primer año.$pea0$, true, 2, $pea0$Es la consecuencia que fija el reglamento para pregrado.$pea0$, null::int, null),
-  ('2a74ec0b-da35-496d-80fc-23328e59a36a'::uuid, $pea0$Que puede reinscribirse, pero pierde las materias que aprobó.$pea0$, false, 3, $pea0$El reglamento no prevé esa consecuencia: lo que bloquea es la reinscripción.$pea0$, null::int, null)
+  ('bd3d4141-1316-423b-8e6c-af949b4b7d91'::uuid, $pea0$Que no hay problema: tiene un año y medio para completarlo.$pea0$, false, 2, $pea0$Ese plazo es para grado; en pregrado es el primer año.$pea0$, null::int, null),
+  ('073358c6-e3ae-46c1-83e8-93bf3118e30c'::uuid, $pea0$Que sin el legajo completo no puede reinscribirse al tercer período: en pregrado vence en el primer año.$pea0$, true, 3, $pea0$Es la consecuencia que fija el reglamento para pregrado.$pea0$, null::int, null),
+  ('2a74ec0b-da35-496d-80fc-23328e59a36a'::uuid, $pea0$Que puede reinscribirse, pero pierde las materias que aprobó.$pea0$, false, 1, $pea0$El reglamento no prevé esa consecuencia: lo que bloquea es la reinscripción.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '83cdc2c5-16bd-484d-8072-dddf700eccc3'::uuid)
 on conflict do nothing;
@@ -989,9 +989,9 @@ delete from public.opciones where pregunta_id = '5c9e43cf-dc17-4062-8593-d733e5a
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '5c9e43cf-dc17-4062-8593-d733e5a1bff8'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('0d59ac43-1715-4ad5-8c61-b9a4eac153a7'::uuid, $pea0$Que con el pasaporte alcanza para toda la carrera.$pea0$, false, 1, $pea0$En grado y pregrado tiene que presentar el DNI argentino durante el primer año.$pea0$, null::int, null),
-  ('84c1f613-71f4-45c2-8bc7-0ae81dbfcff5'::uuid, $pea0$Que tiene que presentar el DNI argentino durante el primer año de ingreso.$pea0$, true, 2, $pea0$Es obligatorio para grado y pregrado.$pea0$, null::int, null),
-  ('d854c6de-2773-4a9e-8643-a11b3be61e16'::uuid, $pea0$Que el Centro de Internacionalización le tramita la residencia y el DNI.$pea0$, false, 3, $pea0$El Centro le da la constancia de inscripción; el trámite en Migraciones lo hace él.$pea0$, null::int, null)
+  ('0d59ac43-1715-4ad5-8c61-b9a4eac153a7'::uuid, $pea0$Que con el pasaporte alcanza para toda la carrera.$pea0$, false, 3, $pea0$En grado y pregrado tiene que presentar el DNI argentino durante el primer año.$pea0$, null::int, null),
+  ('84c1f613-71f4-45c2-8bc7-0ae81dbfcff5'::uuid, $pea0$Que tiene que presentar el DNI argentino durante el primer año de ingreso.$pea0$, true, 1, $pea0$Es obligatorio para grado y pregrado.$pea0$, null::int, null),
+  ('d854c6de-2773-4a9e-8643-a11b3be61e16'::uuid, $pea0$Que el Centro de Internacionalización le tramita la residencia y el DNI.$pea0$, false, 2, $pea0$El Centro le da la constancia de inscripción; el trámite en Migraciones lo hace él.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '5c9e43cf-dc17-4062-8593-d733e5a1bff8'::uuid)
 on conflict do nothing;
@@ -1024,9 +1024,9 @@ delete from public.opciones where pregunta_id = 'd1b553a5-1e5b-4590-8c58-2a34826
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'd1b553a5-1e5b-4590-8c58-2a348262adf9'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('1b37e9c3-91ac-408e-8816-46e3fae25a1c'::uuid, $pea0$Que sí, como en todas las materias de ED y EDH.$pea0$, false, 1, $pea0$Esa ventana es para las materias bimestrales; MIP es cuatrimestral.$pea0$, null::int, null),
-  ('0e24bf89-efa7-4b9d-86e8-449a395029dc'::uuid, $pea0$Que no: en MIP el 1er parcial va de la semana 1 a la 8, el 2do de la 10 a la 17 y el recuperatorio es en la 18.$pea0$, true, 2, $pea0$Es el esquema de MIP en Distancia.$pea0$, null::int, null),
-  ('b8e0e9a8-33ac-4110-8418-15bfe4f4f0fc'::uuid, $pea0$Que lo rinde en la semana 9, junto con los recuperatorios.$pea0$, false, 3, $pea0$La semana 9 es de recuperatorios en las materias bimestrales.$pea0$, null::int, null)
+  ('1b37e9c3-91ac-408e-8816-46e3fae25a1c'::uuid, $pea0$Que sí, como en todas las materias de ED y EDH.$pea0$, false, 3, $pea0$Esa ventana es para las materias bimestrales; MIP es cuatrimestral.$pea0$, null::int, null),
+  ('0e24bf89-efa7-4b9d-86e8-449a395029dc'::uuid, $pea0$Que no: en MIP el 1er parcial va de la semana 1 a la 8, el 2do de la 10 a la 17 y el recuperatorio es en la 18.$pea0$, true, 1, $pea0$Es el esquema de MIP en Distancia.$pea0$, null::int, null),
+  ('b8e0e9a8-33ac-4110-8418-15bfe4f4f0fc'::uuid, $pea0$Que lo rinde en la semana 9, junto con los recuperatorios.$pea0$, false, 2, $pea0$La semana 9 es de recuperatorios en las materias bimestrales.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'd1b553a5-1e5b-4590-8c58-2a348262adf9'::uuid)
 on conflict do nothing;
@@ -1103,9 +1103,9 @@ delete from public.opciones where pregunta_id = 'd0a2521d-72d6-4c75-8520-2bb9ba1
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'd0a2521d-72d6-4c75-8520-2bb9ba15a85a'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('fae48907-0cfb-4b19-8702-9061088288c3'::uuid, $pea0$Que puede cursar las 5 si tiene las correlativas en regla.$pea0$, false, 1, $pea0$El máximo en verano es 4 materias.$pea0$, null::int, null),
-  ('78c9d279-fcbd-46f2-857c-8f7e6abdc782'::uuid, $pea0$Que puede hasta 4 y solo MEC o MIA: la MIP no se dicta en verano.$pea0$, true, 2, $pea0$En verano se excluyen MIP y las materias de proceso.$pea0$, null::int, null),
-  ('49c03a8b-ba65-4e8c-884f-0070c5a3e74d'::uuid, $pea0$Que puede cursar las 5 si paga el arancel de cada una.$pea0$, false, 3, $pea0$El arancel no habilita a superar el máximo ni a cursar MIP.$pea0$, null::int, null)
+  ('fae48907-0cfb-4b19-8702-9061088288c3'::uuid, $pea0$Que puede cursar las 5 si tiene las correlativas en regla.$pea0$, false, 2, $pea0$El máximo en verano es 4 materias.$pea0$, null::int, null),
+  ('78c9d279-fcbd-46f2-857c-8f7e6abdc782'::uuid, $pea0$Que puede hasta 4 y solo MEC o MIA: la MIP no se dicta en verano.$pea0$, true, 3, $pea0$En verano se excluyen MIP y las materias de proceso.$pea0$, null::int, null),
+  ('49c03a8b-ba65-4e8c-884f-0070c5a3e74d'::uuid, $pea0$Que puede cursar las 5 si paga el arancel de cada una.$pea0$, false, 1, $pea0$El arancel no habilita a superar el máximo ni a cursar MIP.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'd0a2521d-72d6-4c75-8520-2bb9ba15a85a'::uuid)
 on conflict do nothing;
@@ -1124,9 +1124,9 @@ delete from public.opciones where pregunta_id = 'eb8c5da7-bf72-4641-8e38-7198dd8
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'eb8c5da7-bf72-4641-8e38-7198dd822712'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('a39966fa-682d-4d9c-8873-1818fb8d4d71'::uuid, $pea0$Que puede, y se le aplica la beca.$pea0$, false, 1, $pea0$Los ingresantes no cursan en verano, y en verano no aplican becas.$pea0$, null::int, null),
-  ('97e478a6-e6e2-4eb6-8024-a7842c366047'::uuid, $pea0$Que puede si paga el arancel completo, sin la beca.$pea0$, false, 2, $pea0$Los ingresantes están excluidos del verano en todas las modalidades.$pea0$, null::int, null),
-  ('5ce1ce02-cc9c-4c6c-81d0-49a580c87c19'::uuid, $pea0$Que no puede: el verano es solo para quienes se reinscriben.$pea0$, true, 3, $pea0$Los ingresantes quedan excluidos sin distinción de modalidad.$pea0$, null::int, null)
+  ('a39966fa-682d-4d9c-8873-1818fb8d4d71'::uuid, $pea0$Que puede, y se le aplica la beca.$pea0$, false, 3, $pea0$Los ingresantes no cursan en verano, y en verano no aplican becas.$pea0$, null::int, null),
+  ('97e478a6-e6e2-4eb6-8024-a7842c366047'::uuid, $pea0$Que puede si paga el arancel completo, sin la beca.$pea0$, false, 1, $pea0$Los ingresantes están excluidos del verano en todas las modalidades.$pea0$, null::int, null),
+  ('5ce1ce02-cc9c-4c6c-81d0-49a580c87c19'::uuid, $pea0$Que no puede: el verano es solo para quienes se reinscriben.$pea0$, true, 2, $pea0$Los ingresantes quedan excluidos sin distinción de modalidad.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'eb8c5da7-bf72-4641-8e38-7198dd822712'::uuid)
 on conflict do nothing;
@@ -1200,9 +1200,9 @@ delete from public.opciones where pregunta_id = 'd32ce0d1-1995-462e-8041-6bcb0d3
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'd32ce0d1-1995-462e-8041-6bcb0d3aee45'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('c151f78f-9ad1-45a2-8113-45a2cf8ca648'::uuid, $pea0$Se pierde, porque no está en el plan nuevo.$pea0$, false, 1, $pea0$El reglamento prevé reconocerla de otro modo.$pea0$, null::int, null),
-  ('3fb44398-cff0-43d3-8892-dee7423b9cb6'::uuid, $pea0$Puede considerarse como electiva en el plan nuevo.$pea0$, true, 2, $pea0$Así lo establece el reglamento para materias que no pertenecen al plan nuevo.$pea0$, null::int, null),
-  ('4517de5b-784c-4753-8f3d-fa5776673a1a'::uuid, $pea0$Se reconoce automáticamente por cualquier materia obligatoria del plan nuevo.$pea0$, false, 3, $pea0$La equivalencia automática es solo para materias que están en los dos planes.$pea0$, null::int, null)
+  ('c151f78f-9ad1-45a2-8113-45a2cf8ca648'::uuid, $pea0$Se pierde, porque no está en el plan nuevo.$pea0$, false, 2, $pea0$El reglamento prevé reconocerla de otro modo.$pea0$, null::int, null),
+  ('3fb44398-cff0-43d3-8892-dee7423b9cb6'::uuid, $pea0$Puede considerarse como electiva en el plan nuevo.$pea0$, true, 3, $pea0$Así lo establece el reglamento para materias que no pertenecen al plan nuevo.$pea0$, null::int, null),
+  ('4517de5b-784c-4753-8f3d-fa5776673a1a'::uuid, $pea0$Se reconoce automáticamente por cualquier materia obligatoria del plan nuevo.$pea0$, false, 1, $pea0$La equivalencia automática es solo para materias que están en los dos planes.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'd32ce0d1-1995-462e-8041-6bcb0d3aee45'::uuid)
 on conflict do nothing;
@@ -1333,9 +1333,9 @@ delete from public.opciones where pregunta_id = '233aad7a-517e-4f9b-8ab7-268f794
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '233aad7a-517e-4f9b-8ab7-268f7944dc92'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('0f0518fa-444a-426f-87b7-c85d5dbfb4b9'::uuid, $pea0$Que es un error del sistema, porque con la materia regular alcanza.$pea0$, false, 1, $pea0$Regular alcanza para correlativas comunes, pero Universitarios 21 tiene que estar aprobado.$pea0$, null::int, null),
-  ('ad4879aa-4505-446d-8269-fcfd4bcf4001'::uuid, $pea0$Que para anotarse a materias de 4.º cuatrimestre necesita aprobadas las dos materias de Universitarios 21.$pea0$, true, 2, $pea0$Es el requisito del programa de ingreso.$pea0$, null::int, null),
-  ('a051fd7e-b416-4ce8-8d43-3f064043fea6'::uuid, $pea0$Que pida una equivalencia externa para reemplazar esa materia.$pea0$, false, 3, $pea0$El reconocimiento de materias externas no exime de Universitarios 21.$pea0$, null::int, null)
+  ('0f0518fa-444a-426f-87b7-c85d5dbfb4b9'::uuid, $pea0$Que es un error del sistema, porque con la materia regular alcanza.$pea0$, false, 2, $pea0$Regular alcanza para correlativas comunes, pero Universitarios 21 tiene que estar aprobado.$pea0$, null::int, null),
+  ('ad4879aa-4505-446d-8269-fcfd4bcf4001'::uuid, $pea0$Que para anotarse a materias de 4.º cuatrimestre necesita aprobadas las dos materias de Universitarios 21.$pea0$, true, 3, $pea0$Es el requisito del programa de ingreso.$pea0$, null::int, null),
+  ('a051fd7e-b416-4ce8-8d43-3f064043fea6'::uuid, $pea0$Que pida una equivalencia externa para reemplazar esa materia.$pea0$, false, 1, $pea0$El reconocimiento de materias externas no exime de Universitarios 21.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '233aad7a-517e-4f9b-8ab7-268f7944dc92'::uuid)
 on conflict do nothing;
@@ -1550,10 +1550,10 @@ delete from public.opciones where pregunta_id = 'dc462016-2585-44ea-8ee1-6bdab95
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'dc462016-2585-44ea-8ee1-6bdab95b72ec'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('49a9edd4-53c4-49cd-8354-a7e1eca637bd'::uuid, $pea0$Que anule la inscripción desde el portal antes de que falten 24 horas.$pea0$, false, 1, $pea0$En ED y EDH la inscripción al parcial no se puede anular en ningún caso.$pea0$, null::int, null),
-  ('e43ccf3c-5b8f-4ae6-839c-bd449fb2f808'::uuid, $pea0$Que pida reprogramarlo presentando una constancia laboral.$pea0$, false, 2, $pea0$Las razones laborales no habilitan a reprogramar un examen.$pea0$, null::int, null),
-  ('f15333eb-5433-4c6c-829a-c26ee658768f'::uuid, $pea0$Que la inscripción no se anula ni se modifica: si no va, queda Ausente y después puede ir al recuperatorio.$pea0$, true, 3, $pea0$Faltar a un parcial habilita el recuperatorio.$pea0$, null::int, null),
-  ('c7a10173-c126-4159-8e9e-64130b20410e'::uuid, $pea0$Que cambie la fecha por otra dentro de las semanas 1 a 4.$pea0$, false, 4, $pea0$La inscripción al parcial tampoco se puede modificar.$pea0$, null::int, null)
+  ('49a9edd4-53c4-49cd-8354-a7e1eca637bd'::uuid, $pea0$Que anule la inscripción desde el portal antes de que falten 24 horas.$pea0$, false, 3, $pea0$En ED y EDH la inscripción al parcial no se puede anular en ningún caso.$pea0$, null::int, null),
+  ('e43ccf3c-5b8f-4ae6-839c-bd449fb2f808'::uuid, $pea0$Que pida reprogramarlo presentando una constancia laboral.$pea0$, false, 4, $pea0$Las razones laborales no habilitan a reprogramar un examen.$pea0$, null::int, null),
+  ('f15333eb-5433-4c6c-829a-c26ee658768f'::uuid, $pea0$Que la inscripción no se anula ni se modifica: si no va, queda Ausente y después puede ir al recuperatorio.$pea0$, true, 1, $pea0$Faltar a un parcial habilita el recuperatorio.$pea0$, null::int, null),
+  ('c7a10173-c126-4159-8e9e-64130b20410e'::uuid, $pea0$Que cambie la fecha por otra dentro de las semanas 1 a 4.$pea0$, false, 2, $pea0$La inscripción al parcial tampoco se puede modificar.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'dc462016-2585-44ea-8ee1-6bdab95b72ec'::uuid)
 on conflict do nothing;
@@ -1572,9 +1572,9 @@ delete from public.opciones where pregunta_id = '47b33b58-af32-427f-8382-6413f4d
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '47b33b58-af32-427f-8382-6413f4deb85f'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('823adb15-d8b3-44c8-8113-30bc518c0247'::uuid, $pea0$Hasta 24 horas antes, y que no se puede anular.$pea0$, false, 1, $pea0$Esa es la regla de ED y EDH.$pea0$, null::int, null),
-  ('d79cf3b1-e1d4-4c42-82aa-ab6a41420994'::uuid, $pea0$Que en PD los parciales no requieren inscripción.$pea0$, true, 2, $pea0$En PD solo se inscribe a finales, recuperatorios e integradores.$pea0$, null::int, null),
-  ('79a31340-d41f-4d3f-8922-9710bef943da'::uuid, $pea0$Con al menos 4 días corridos de anticipación.$pea0$, false, 3, $pea0$Ese es el plazo de los finales.$pea0$, null::int, null)
+  ('823adb15-d8b3-44c8-8113-30bc518c0247'::uuid, $pea0$Hasta 24 horas antes, y que no se puede anular.$pea0$, false, 2, $pea0$Esa es la regla de ED y EDH.$pea0$, null::int, null),
+  ('d79cf3b1-e1d4-4c42-82aa-ab6a41420994'::uuid, $pea0$Que en PD los parciales no requieren inscripción.$pea0$, true, 3, $pea0$En PD solo se inscribe a finales, recuperatorios e integradores.$pea0$, null::int, null),
+  ('79a31340-d41f-4d3f-8922-9710bef943da'::uuid, $pea0$Con al menos 4 días corridos de anticipación.$pea0$, false, 1, $pea0$Ese es el plazo de los finales.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '47b33b58-af32-427f-8382-6413f4deb85f'::uuid)
 on conflict do nothing;
@@ -1651,9 +1651,9 @@ delete from public.opciones where pregunta_id = 'c394e7c0-5f3e-46cd-8ad4-ff4ea9c
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'c394e7c0-5f3e-46cd-8ad4-ff4ea9c820ec'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('4e889188-d7af-4554-88a6-12abc05a53ac'::uuid, $pea0$Que tiene 18 meses y 3 oportunidades para el final.$pea0$, false, 1, $pea0$Eso corresponde al final regular.$pea0$, null::int, null),
-  ('bc034b2c-03af-445b-800e-a3a3517aa487'::uuid, $pea0$Que tiene 3 meses y una sola oportunidad para un final de 50 preguntas, que aprueba con 24 correctas.$pea0$, true, 2, $pea0$Esas son las condiciones del libre por nota.$pea0$, null::int, null),
-  ('c7f365b9-eed4-46f0-8ac3-76f011c619ea'::uuid, $pea0$Que tiene que recursar la materia sí o sí.$pea0$, false, 3, $pea0$Recursa quien queda Libre, no quien queda libre por nota.$pea0$, null::int, null)
+  ('4e889188-d7af-4554-88a6-12abc05a53ac'::uuid, $pea0$Que tiene 18 meses y 3 oportunidades para el final.$pea0$, false, 2, $pea0$Eso corresponde al final regular.$pea0$, null::int, null),
+  ('bc034b2c-03af-445b-800e-a3a3517aa487'::uuid, $pea0$Que tiene 3 meses y una sola oportunidad para un final de 50 preguntas, que aprueba con 24 correctas.$pea0$, true, 3, $pea0$Esas son las condiciones del libre por nota.$pea0$, null::int, null),
+  ('c7f365b9-eed4-46f0-8ac3-76f011c619ea'::uuid, $pea0$Que tiene que recursar la materia sí o sí.$pea0$, false, 1, $pea0$Recursa quien queda Libre, no quien queda libre por nota.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'c394e7c0-5f3e-46cd-8ad4-ff4ea9c820ec'::uuid)
 on conflict do nothing;
@@ -1708,10 +1708,10 @@ delete from public.opciones where pregunta_id = '60fdca89-8cf5-40bc-8b7e-bb12210
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '60fdca89-8cf5-40bc-8b7e-bb12210864fb'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('05e272ff-cb94-42ba-85f7-12e9570e3a77'::uuid, $pea0$Que la práctica queda aprobada igual: la correlativa no influye.$pea0$, false, 1, $pea0$Sin las correlativas aprobadas la práctica no se aprueba.$pea0$, null::int, null),
-  ('d879e955-da24-448e-83cd-9a3a87882a2a'::uuid, $pea0$Que queda Libre y tiene que recursarla.$pea0$, false, 2, $pea0$Cumplió las demás condiciones: queda Regular, no Libre.$pea0$, null::int, null),
-  ('97bf8ced-311e-42c9-8383-f34f6dc5e5ca'::uuid, $pea0$Que queda Regular hasta aprobar la correlativa, con un máximo de 18 meses; si no la aprueba en ese plazo, recursa.$pea0$, true, 3, $pea0$Es la regla de la Práctica Profesional.$pea0$, null::int, null),
-  ('6a18df1c-89c6-403a-845f-8bb7be18c3f9'::uuid, $pea0$Que apruebe la correlativa y después rinda el final de la práctica.$pea0$, false, 4, $pea0$Las materias de proceso no tienen final: la nota es el promedio de los TP.$pea0$, null::int, null)
+  ('05e272ff-cb94-42ba-85f7-12e9570e3a77'::uuid, $pea0$Que la práctica queda aprobada igual: la correlativa no influye.$pea0$, false, 2, $pea0$Sin las correlativas aprobadas la práctica no se aprueba.$pea0$, null::int, null),
+  ('d879e955-da24-448e-83cd-9a3a87882a2a'::uuid, $pea0$Que queda Libre y tiene que recursarla.$pea0$, false, 3, $pea0$Cumplió las demás condiciones: queda Regular, no Libre.$pea0$, null::int, null),
+  ('97bf8ced-311e-42c9-8383-f34f6dc5e5ca'::uuid, $pea0$Que queda Regular hasta aprobar la correlativa, con un máximo de 18 meses; si no la aprueba en ese plazo, recursa.$pea0$, true, 4, $pea0$Es la regla de la Práctica Profesional.$pea0$, null::int, null),
+  ('6a18df1c-89c6-403a-845f-8bb7be18c3f9'::uuid, $pea0$Que apruebe la correlativa y después rinda el final de la práctica.$pea0$, false, 1, $pea0$Las materias de proceso no tienen final: la nota es el promedio de los TP.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '60fdca89-8cf5-40bc-8b7e-bb12210864fb'::uuid)
 on conflict do nothing;
@@ -1730,10 +1730,10 @@ delete from public.opciones where pregunta_id = '865f2ebb-0e64-49aa-836b-18ad7c4
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '865f2ebb-0e64-49aa-836b-18ad7c4f6b42'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('1b9a5aec-7c39-47d4-8c66-68949a04326c'::uuid, $pea0$Aprueba, porque tiene 3 de 4 TP.$pea0$, false, 1, $pea0$Error común: el TP4 es obligatorio.$pea0$, null::int, null),
-  ('1da5a069-e4fb-4cf7-8990-9f66024e2153'::uuid, $pea0$Queda Libre y tiene que recursar la materia.$pea0$, true, 2, $pea0$Sin el TP4 aprobado no cumple las condiciones, y las materias de proceso no tienen otra instancia.$pea0$, null::int, null),
-  ('fd591761-1093-4fb4-83bf-f8244376ce64'::uuid, $pea0$Rinde un examen final para compensar el TP4.$pea0$, false, 3, $pea0$La Práctica Solidaria no tiene examen final.$pea0$, null::int, null),
-  ('a5068f1f-dfd0-4343-8379-0d37d3fd3aa5'::uuid, $pea0$La puede rendir como libre por nota.$pea0$, false, 4, $pea0$Las materias de proceso no se rinden libres por nota.$pea0$, null::int, null)
+  ('1b9a5aec-7c39-47d4-8c66-68949a04326c'::uuid, $pea0$Aprueba, porque tiene 3 de 4 TP.$pea0$, false, 4, $pea0$Error común: el TP4 es obligatorio.$pea0$, null::int, null),
+  ('1da5a069-e4fb-4cf7-8990-9f66024e2153'::uuid, $pea0$Queda Libre y tiene que recursar la materia.$pea0$, true, 1, $pea0$Sin el TP4 aprobado no cumple las condiciones, y las materias de proceso no tienen otra instancia.$pea0$, null::int, null),
+  ('fd591761-1093-4fb4-83bf-f8244376ce64'::uuid, $pea0$Rinde un examen final para compensar el TP4.$pea0$, false, 2, $pea0$La Práctica Solidaria no tiene examen final.$pea0$, null::int, null),
+  ('a5068f1f-dfd0-4343-8379-0d37d3fd3aa5'::uuid, $pea0$La puede rendir como libre por nota.$pea0$, false, 3, $pea0$Las materias de proceso no se rinden libres por nota.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '865f2ebb-0e64-49aa-836b-18ad7c4f6b42'::uuid)
 on conflict do nothing;
@@ -1787,9 +1787,9 @@ delete from public.opciones where pregunta_id = 'd0777b37-f1f0-4aba-88b1-5064afe
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'd0777b37-f1f0-4aba-88b1-5064afedafa3'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('1221705c-6931-4df9-8cfc-4c318ede2c41'::uuid, $pea0$Que mire las fechas en la Cartelera del Portal y se inscriba hasta 6 días antes.$pea0$, false, 1, $pea0$Da por hecho que el EFIP le corresponde, y no es así.$pea0$, null::int, null),
-  ('f5a70644-8e61-45d5-8456-3ace5d5578c9'::uuid, $pea0$Que no rinde EFIP: es solo para carreras de grado en ED y EDH.$pea0$, true, 2, $pea0$El pregrado está excluido del EFIP; su instancia final es Integración Profesional - Estudio del Caso.$pea0$, null::int, null),
-  ('be7d1859-4b97-49fa-81cc-167255393b69'::uuid, $pea0$Que rinde solo el EFIP I, porque el EFIP II es para grado.$pea0$, false, 3, $pea0$El pregrado no rinde ninguno de los dos.$pea0$, null::int, null)
+  ('1221705c-6931-4df9-8cfc-4c318ede2c41'::uuid, $pea0$Que mire las fechas en la Cartelera del Portal y se inscriba hasta 6 días antes.$pea0$, false, 2, $pea0$Da por hecho que el EFIP le corresponde, y no es así.$pea0$, null::int, null),
+  ('f5a70644-8e61-45d5-8456-3ace5d5578c9'::uuid, $pea0$Que no rinde EFIP: es solo para carreras de grado en ED y EDH.$pea0$, true, 3, $pea0$El pregrado está excluido del EFIP; su instancia final es Integración Profesional - Estudio del Caso.$pea0$, null::int, null),
+  ('be7d1859-4b97-49fa-81cc-167255393b69'::uuid, $pea0$Que rinde solo el EFIP I, porque el EFIP II es para grado.$pea0$, false, 1, $pea0$El pregrado no rinde ninguno de los dos.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'd0777b37-f1f0-4aba-88b1-5064afedafa3'::uuid)
 on conflict do nothing;
@@ -1808,9 +1808,9 @@ delete from public.opciones where pregunta_id = '8080da1a-b662-44a5-83a1-fccff0a
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '8080da1a-b662-44a5-83a1-fccff0a8be67'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('ae217f65-451f-4a4b-8a25-81cacbd43e1d'::uuid, $pea0$Integración curricular y producción en idioma, como todos.$pea0$, false, 1, $pea0$Con el integrador de idioma aprobado queda eximido del módulo de idioma.$pea0$, null::int, null),
-  ('e934abda-bef1-40ba-8390-a95a5d3c7d2c'::uuid, $pea0$Solo la integración curricular, escrita y oral.$pea0$, true, 2, $pea0$Queda eximido del módulo de idioma del EFIP I.$pea0$, null::int, null),
-  ('07252fea-1dd1-4c59-8144-281b8182ea62'::uuid, $pea0$Solo el módulo de idioma.$pea0$, false, 3, $pea0$La integración curricular es obligatoria siempre.$pea0$, null::int, null)
+  ('ae217f65-451f-4a4b-8a25-81cacbd43e1d'::uuid, $pea0$Integración curricular y producción en idioma, como todos.$pea0$, false, 3, $pea0$Con el integrador de idioma aprobado queda eximido del módulo de idioma.$pea0$, null::int, null),
+  ('e934abda-bef1-40ba-8390-a95a5d3c7d2c'::uuid, $pea0$Solo la integración curricular, escrita y oral.$pea0$, true, 1, $pea0$Queda eximido del módulo de idioma del EFIP I.$pea0$, null::int, null),
+  ('07252fea-1dd1-4c59-8144-281b8182ea62'::uuid, $pea0$Solo el módulo de idioma.$pea0$, false, 2, $pea0$La integración curricular es obligatoria siempre.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '8080da1a-b662-44a5-83a1-fccff0a8be67'::uuid)
 on conflict do nothing;
@@ -1829,10 +1829,10 @@ delete from public.opciones where pregunta_id = '46488501-3675-4b12-8e07-21d9c4f
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '46488501-3675-4b12-8e07-21d9c4ff53ca'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('bcbc823f-d0ad-4062-8e66-0aeaadc0f559'::uuid, $pea0$Que pida una cuarta oportunidad por excepción.$pea0$, false, 1, $pea0$El tope son 3 veces; la regla dice qué hacer después.$pea0$, null::int, null),
-  ('0863b741-a1d9-460c-8e57-a485cd7a3d60'::uuid, $pea0$Que se inscriba al Módulo de cursado EFIP I.$pea0$, false, 2, $pea0$Esa es la salida solo para las carreras que tienen el Módulo.$pea0$, null::int, null),
-  ('80deb3e3-aa4b-47bc-85db-19cfc2afd9e9'::uuid, $pea0$Que tiene que recursar Seminario de Práctica o Seminario de Planificación y Control de Gestión, según su carrera.$pea0$, true, 3, $pea0$Es lo que corresponde cuando la carrera no tiene Módulo EFIP I.$pea0$, null::int, null),
-  ('34ffb8fe-ad36-427c-8c07-6e3570eab0b7'::uuid, $pea0$Que como ya aprobó el Seminario de Práctica, el EFIP I se da por aprobado.$pea0$, false, 4, $pea0$Aprobar el Seminario no aprueba el EFIP I.$pea0$, null::int, null)
+  ('bcbc823f-d0ad-4062-8e66-0aeaadc0f559'::uuid, $pea0$Que pida una cuarta oportunidad por excepción.$pea0$, false, 2, $pea0$El tope son 3 veces; la regla dice qué hacer después.$pea0$, null::int, null),
+  ('0863b741-a1d9-460c-8e57-a485cd7a3d60'::uuid, $pea0$Que se inscriba al Módulo de cursado EFIP I.$pea0$, false, 3, $pea0$Esa es la salida solo para las carreras que tienen el Módulo.$pea0$, null::int, null),
+  ('80deb3e3-aa4b-47bc-85db-19cfc2afd9e9'::uuid, $pea0$Que tiene que recursar Seminario de Práctica o Seminario de Planificación y Control de Gestión, según su carrera.$pea0$, true, 4, $pea0$Es lo que corresponde cuando la carrera no tiene Módulo EFIP I.$pea0$, null::int, null),
+  ('34ffb8fe-ad36-427c-8c07-6e3570eab0b7'::uuid, $pea0$Que como ya aprobó el Seminario de Práctica, el EFIP I se da por aprobado.$pea0$, false, 1, $pea0$Aprobar el Seminario no aprueba el EFIP I.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '46488501-3675-4b12-8e07-21d9c4ff53ca'::uuid)
 on conflict do nothing;
@@ -1944,9 +1944,9 @@ delete from public.opciones where pregunta_id = '5bf6758d-c69c-4aae-8d01-435c43d
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '5bf6758d-c69c-4aae-8d01-435c43d5ab12'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('b3d6bdff-9fb7-4314-806f-2834b8691c97'::uuid, $pea0$Que sí, que pida una prórroga de la regularidad.$pea0$, false, 1, $pea0$El plazo de 18 meses no tiene prórroga.$pea0$, null::int, null),
-  ('7f359767-867d-4592-8cb6-3caf7a85024b'::uuid, $pea0$Que no: pasaron los 18 meses, queda Libre en Seminario Final y tiene que recursarla para hacer un nuevo TFG.$pea0$, true, 2, $pea0$Es la regla del plazo máximo.$pea0$, null::int, null),
-  ('49d0077a-97ce-4fb9-85d3-b83f2060cfe8'::uuid, $pea0$Que sí, siempre que tenga el EFIP II aprobado.$pea0$, false, 3, $pea0$El EFIP II no extiende el plazo del TFG.$pea0$, null::int, null)
+  ('b3d6bdff-9fb7-4314-806f-2834b8691c97'::uuid, $pea0$Que sí, que pida una prórroga de la regularidad.$pea0$, false, 2, $pea0$El plazo de 18 meses no tiene prórroga.$pea0$, null::int, null),
+  ('7f359767-867d-4592-8cb6-3caf7a85024b'::uuid, $pea0$Que no: pasaron los 18 meses, queda Libre en Seminario Final y tiene que recursarla para hacer un nuevo TFG.$pea0$, true, 3, $pea0$Es la regla del plazo máximo.$pea0$, null::int, null),
+  ('49d0077a-97ce-4fb9-85d3-b83f2060cfe8'::uuid, $pea0$Que sí, siempre que tenga el EFIP II aprobado.$pea0$, false, 1, $pea0$El EFIP II no extiende el plazo del TFG.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '5bf6758d-c69c-4aae-8d01-435c43d5ab12'::uuid)
 on conflict do nothing;
@@ -1965,9 +1965,9 @@ delete from public.opciones where pregunta_id = 'e99490cd-5a26-45c7-8b38-aabea1d
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'e99490cd-5a26-45c7-8b38-aabea1d54cc3'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('638f3f4c-8e99-439d-86e0-60b05108559e'::uuid, $pea0$Que hace un TFG con defensa oral, como en grado.$pea0$, false, 1, $pea0$El TFG con defensa oral es de las carreras de grado.$pea0$, null::int, null),
-  ('b3278753-1e9e-4e15-8e75-41295a29cbd7'::uuid, $pea0$Que su instancia final es la materia Integración Profesional - Estudio del Caso.$pea0$, true, 2, $pea0$Es la evaluación integral del pregrado.$pea0$, null::int, null),
-  ('8e9e22d5-8294-4ea9-884f-c42d3ebea061'::uuid, $pea0$Que en pregrado no hay ninguna instancia final integral.$pea0$, false, 3, $pea0$Todas las carreras tienen una evaluación integral para egresar.$pea0$, null::int, null)
+  ('638f3f4c-8e99-439d-86e0-60b05108559e'::uuid, $pea0$Que hace un TFG con defensa oral, como en grado.$pea0$, false, 2, $pea0$El TFG con defensa oral es de las carreras de grado.$pea0$, null::int, null),
+  ('b3278753-1e9e-4e15-8e75-41295a29cbd7'::uuid, $pea0$Que su instancia final es la materia Integración Profesional - Estudio del Caso.$pea0$, true, 3, $pea0$Es la evaluación integral del pregrado.$pea0$, null::int, null),
+  ('8e9e22d5-8294-4ea9-884f-c42d3ebea061'::uuid, $pea0$Que en pregrado no hay ninguna instancia final integral.$pea0$, false, 1, $pea0$Todas las carreras tienen una evaluación integral para egresar.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'e99490cd-5a26-45c7-8b38-aabea1d54cc3'::uuid)
 on conflict do nothing;
@@ -2042,9 +2042,9 @@ delete from public.opciones where pregunta_id = '2d9ca37e-5a12-46e1-8093-72726e5
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '2d9ca37e-5a12-46e1-8093-72726e5cfbe8'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('94f9fcd8-b523-4593-8b03-33da05ab13b3'::uuid, $pea0$Que le pida una prórroga al tutor de Seminario Final.$pea0$, false, 1, $pea0$La fuente no prevé prórrogas para la entrega ajustada.$pea0$, null::int, null),
-  ('bc503d25-0bed-4b00-872a-4e7e56aa7f91'::uuid, $pea0$Que si no entrega dentro del plazo (30 días corridos) o no responde a lo pedido, Seminario Final queda desaprobado y tiene que recursarla con un nuevo TFG.$pea0$, true, 2, $pea0$Es la consecuencia prevista.$pea0$, null::int, null),
-  ('f60dc8b9-6de7-4a8b-87a6-96d71d4d16ce'::uuid, $pea0$Que pasa igual a la defensa, con una nota más baja.$pea0$, false, 3, $pea0$Sin los ajustes no queda habilitado a la defensa.$pea0$, null::int, null)
+  ('94f9fcd8-b523-4593-8b03-33da05ab13b3'::uuid, $pea0$Que le pida una prórroga al tutor de Seminario Final.$pea0$, false, 2, $pea0$La fuente no prevé prórrogas para la entrega ajustada.$pea0$, null::int, null),
+  ('bc503d25-0bed-4b00-872a-4e7e56aa7f91'::uuid, $pea0$Que si no entrega dentro del plazo (30 días corridos) o no responde a lo pedido, Seminario Final queda desaprobado y tiene que recursarla con un nuevo TFG.$pea0$, true, 3, $pea0$Es la consecuencia prevista.$pea0$, null::int, null),
+  ('f60dc8b9-6de7-4a8b-87a6-96d71d4d16ce'::uuid, $pea0$Que pasa igual a la defensa, con una nota más baja.$pea0$, false, 1, $pea0$Sin los ajustes no queda habilitado a la defensa.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '2d9ca37e-5a12-46e1-8093-72726e5cfbe8'::uuid)
 on conflict do nothing;
@@ -2063,9 +2063,9 @@ delete from public.opciones where pregunta_id = '2c8d2508-72a4-4863-8a24-1a9ed06
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '2c8d2508-72a4-4863-8a24-1a9ed0699e73'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('5466cd8a-4751-4a9c-8ba3-be6b6c3048a9'::uuid, $pea0$Sí: el EFIP II se rinde después de la defensa.$pea0$, false, 1, $pea0$El EFIP II es requisito previo de la defensa.$pea0$, null::int, null),
-  ('b5325603-3f3f-47be-8555-c87f521b98f0'::uuid, $pea0$Sí, si tiene todas las materias aprobadas.$pea0$, false, 2, $pea0$Las materias aprobadas no reemplazan al EFIP II.$pea0$, null::int, null),
-  ('8e770297-538e-4de4-8640-ad0001642ed2'::uuid, $pea0$No: en ED/EDH necesita el EFIP II aprobado, además del visado del analítico.$pea0$, true, 3, $pea0$Son condiciones para la Defensa Oral.$pea0$, null::int, null)
+  ('5466cd8a-4751-4a9c-8ba3-be6b6c3048a9'::uuid, $pea0$Sí: el EFIP II se rinde después de la defensa.$pea0$, false, 3, $pea0$El EFIP II es requisito previo de la defensa.$pea0$, null::int, null),
+  ('b5325603-3f3f-47be-8555-c87f521b98f0'::uuid, $pea0$Sí, si tiene todas las materias aprobadas.$pea0$, false, 1, $pea0$Las materias aprobadas no reemplazan al EFIP II.$pea0$, null::int, null),
+  ('8e770297-538e-4de4-8640-ad0001642ed2'::uuid, $pea0$No: en ED/EDH necesita el EFIP II aprobado, además del visado del analítico.$pea0$, true, 2, $pea0$Son condiciones para la Defensa Oral.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '2c8d2508-72a4-4863-8a24-1a9ed0699e73'::uuid)
 on conflict do nothing;
@@ -2098,9 +2098,9 @@ delete from public.opciones where pregunta_id = 'df467d01-3f9f-40ca-8005-d511d42
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'df467d01-3f9f-40ca-8005-d511d4203049'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('b84b0ee7-4071-4121-81d2-b7c490d465d5'::uuid, $pea0$Que entre con su DNI como usuario.$pea0$, false, 1, $pea0$Se entra con la cuenta institucional, no con el DNI.$pea0$, null::int, null),
-  ('97e98095-0cb2-4cfd-8ab2-1b286ab36606'::uuid, $pea0$Que restablezca la contraseña desde el portal.$pea0$, false, 2, $pea0$Sin haber recibido todavía el usuario, primero hay que verificar el correo.$pea0$, null::int, null),
-  ('f752d813-87d3-4af6-8108-7990a3df6e1f'::uuid, $pea0$Que revise el correo no deseado del mail que informó al inscribirse, y que puede demorar hasta 48 hs hábiles.$pea0$, true, 3, $pea0$Es lo que indica la guía para ingresantes.$pea0$, null::int, null)
+  ('b84b0ee7-4071-4121-81d2-b7c490d465d5'::uuid, $pea0$Que entre con su DNI como usuario.$pea0$, false, 3, $pea0$Se entra con la cuenta institucional, no con el DNI.$pea0$, null::int, null),
+  ('97e98095-0cb2-4cfd-8ab2-1b286ab36606'::uuid, $pea0$Que restablezca la contraseña desde el portal.$pea0$, false, 1, $pea0$Sin haber recibido todavía el usuario, primero hay que verificar el correo.$pea0$, null::int, null),
+  ('f752d813-87d3-4af6-8108-7990a3df6e1f'::uuid, $pea0$Que revise el correo no deseado del mail que informó al inscribirse, y que puede demorar hasta 48 hs hábiles.$pea0$, true, 2, $pea0$Es lo que indica la guía para ingresantes.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'df467d01-3f9f-40ca-8005-d511d4203049'::uuid)
 on conflict do nothing;
@@ -2141,9 +2141,9 @@ delete from public.opciones where pregunta_id = 'a1f26b77-a60b-4611-899e-2edaf68
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'a1f26b77-a60b-4611-899e-2edaf689e1eb'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('73f81558-7c6e-464a-8ce5-ccd9d457eb24'::uuid, $pea0$Que el simulador da un precio fijo y tiene que reclamar la diferencia.$pea0$, false, 1, $pea0$El simulador no garantiza el precio.$pea0$, null::int, null),
-  ('1d109db7-85be-4678-8ba2-b55fa8792dd1'::uuid, $pea0$Que el simulador es estimativo, que la estimación vale 24 hs y que los descuentos y becas pueden variar.$pea0$, true, 2, $pea0$Es lo que aclara la guía del portal.$pea0$, null::int, null),
-  ('f565c580-78f7-4030-8e92-5f8ddc007230'::uuid, $pea0$Que es un error de ePagos y tiene que pagar igual el monto de ayer.$pea0$, false, 3, $pea0$No hay error: el monto del simulador era una estimación.$pea0$, null::int, null)
+  ('73f81558-7c6e-464a-8ce5-ccd9d457eb24'::uuid, $pea0$Que el simulador da un precio fijo y tiene que reclamar la diferencia.$pea0$, false, 3, $pea0$El simulador no garantiza el precio.$pea0$, null::int, null),
+  ('1d109db7-85be-4678-8ba2-b55fa8792dd1'::uuid, $pea0$Que el simulador es estimativo, que la estimación vale 24 hs y que los descuentos y becas pueden variar.$pea0$, true, 1, $pea0$Es lo que aclara la guía del portal.$pea0$, null::int, null),
+  ('f565c580-78f7-4030-8e92-5f8ddc007230'::uuid, $pea0$Que es un error de ePagos y tiene que pagar igual el monto de ayer.$pea0$, false, 2, $pea0$No hay error: el monto del simulador era una estimación.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'a1f26b77-a60b-4611-899e-2edaf689e1eb'::uuid)
 on conflict do nothing;
@@ -2197,9 +2197,9 @@ delete from public.opciones where pregunta_id = '1d98327f-f4d9-4a89-8b27-15b3141
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '1d98327f-f4d9-4a89-8b27-15b314168fed'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('e260bc48-1466-4742-8580-a650b5279b7a'::uuid, $pea0$Que mire la casilla del correo institucional.$pea0$, false, 1, $pea0$Si no puede entrar con la clave, tampoco puede leer el correo institucional: el envío va a otro mail.$pea0$, null::int, null),
-  ('ee59d077-9d02-45f2-8388-8a594e78903d'::uuid, $pea0$Que le escriba al docente por la mensajería de Canvas.$pea0$, false, 2, $pea0$El docente no gestiona claves y, además, ella no puede entrar al aula.$pea0$, null::int, null),
-  ('4b7917c7-1e19-4b42-8666-35d913316690'::uuid, $pea0$Qué mail personal tiene registrado en el Portal de Estudiantes, porque ahí llega la recuperación.$pea0$, true, 3, $pea0$El correo de recuperación es el mail personal registrado en el Portal.$pea0$, null::int, null)
+  ('e260bc48-1466-4742-8580-a650b5279b7a'::uuid, $pea0$Que mire la casilla del correo institucional.$pea0$, false, 2, $pea0$Si no puede entrar con la clave, tampoco puede leer el correo institucional: el envío va a otro mail.$pea0$, null::int, null),
+  ('ee59d077-9d02-45f2-8388-8a594e78903d'::uuid, $pea0$Que le escriba al docente por la mensajería de Canvas.$pea0$, false, 3, $pea0$El docente no gestiona claves y, además, ella no puede entrar al aula.$pea0$, null::int, null),
+  ('4b7917c7-1e19-4b42-8666-35d913316690'::uuid, $pea0$Qué mail personal tiene registrado en el Portal de Estudiantes, porque ahí llega la recuperación.$pea0$, true, 1, $pea0$El correo de recuperación es el mail personal registrado en el Portal.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '1d98327f-f4d9-4a89-8b27-15b314168fed'::uuid)
 on conflict do nothing;
@@ -2253,9 +2253,9 @@ delete from public.opciones where pregunta_id = '4239eb9f-3b8f-485f-84ff-d4f0c83
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '4239eb9f-3b8f-485f-84ff-d4f0c8383322'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('6f069635-fc99-49c7-8cf2-c5e42fa19b58'::uuid, $pea0$Que se registre el mismo día, unos minutos antes de rendir.$pea0$, false, 1, $pea0$La validación del registro puede demorar hasta 24 horas hábiles: si lo deja para último momento, puede no estar aprobado.$pea0$, null::int, null),
-  ('a9227629-7986-4066-8ef2-6f53561a6a33'::uuid, $pea0$Que se registre ya, con su DNI o pasaporte, en un lugar iluminado, fondo liso y sin auriculares, y verifique que el registro quede aprobado.$pea0$, true, 2, $pea0$El registro se hace una vez, antes de rendir, y puede quedar en revisión hasta 24 horas hábiles.$pea0$, null::int, null),
-  ('db9d1715-c3f7-420a-8e3c-9915452ea50d'::uuid, $pea0$Que no hace falta: se registra automáticamente al entrar al examen.$pea0$, false, 3, $pea0$El empadronamiento es un paso previo obligatorio para validar la identidad.$pea0$, null::int, null)
+  ('6f069635-fc99-49c7-8cf2-c5e42fa19b58'::uuid, $pea0$Que se registre el mismo día, unos minutos antes de rendir.$pea0$, false, 2, $pea0$La validación del registro puede demorar hasta 24 horas hábiles: si lo deja para último momento, puede no estar aprobado.$pea0$, null::int, null),
+  ('a9227629-7986-4066-8ef2-6f53561a6a33'::uuid, $pea0$Que se registre ya, con su DNI o pasaporte, en un lugar iluminado, fondo liso y sin auriculares, y verifique que el registro quede aprobado.$pea0$, true, 3, $pea0$El registro se hace una vez, antes de rendir, y puede quedar en revisión hasta 24 horas hábiles.$pea0$, null::int, null),
+  ('db9d1715-c3f7-420a-8e3c-9915452ea50d'::uuid, $pea0$Que no hace falta: se registra automáticamente al entrar al examen.$pea0$, false, 1, $pea0$El empadronamiento es un paso previo obligatorio para validar la identidad.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '4239eb9f-3b8f-485f-84ff-d4f0c8383322'::uuid)
 on conflict do nothing;
@@ -2274,9 +2274,9 @@ delete from public.opciones where pregunta_id = 'd8449da0-d8fa-48f7-8fb7-f437844
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'd8449da0-d8fa-48f7-8fb7-f4378449bb12'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('2187a6ae-0b0d-4ddb-8697-2e064be4ce13'::uuid, $pea0$Que se inscriba de nuevo al parcial en el Portal para otra fecha.$pea0$, false, 1, $pea0$No se reprograma por inscripción. Primero hay que reportar el error con evidencia.$pea0$, null::int, null),
-  ('c9a56592-bc74-4e1d-88d5-cd4d38ed863a'::uuid, $pea0$Que le escriba al docente por Canvas explicando lo que pasó.$pea0$, false, 2, $pea0$El canal para fallas del sistema de examen es Consulta Alumnos, Área Tecnológica.$pea0$, null::int, null),
-  ('27a6163f-35d3-47b7-82fc-0ef61e7136f8'::uuid, $pea0$Que mande una captura del error, con día y hora visibles, por Consulta Alumnos > Área Tecnológica > Sistema de Examen.$pea0$, true, 3, $pea0$Es el procedimiento indicado cuando se rinde desde el hogar.$pea0$, null::int, null)
+  ('2187a6ae-0b0d-4ddb-8697-2e064be4ce13'::uuid, $pea0$Que se inscriba de nuevo al parcial en el Portal para otra fecha.$pea0$, false, 2, $pea0$No se reprograma por inscripción. Primero hay que reportar el error con evidencia.$pea0$, null::int, null),
+  ('c9a56592-bc74-4e1d-88d5-cd4d38ed863a'::uuid, $pea0$Que le escriba al docente por Canvas explicando lo que pasó.$pea0$, false, 3, $pea0$El canal para fallas del sistema de examen es Consulta Alumnos, Área Tecnológica.$pea0$, null::int, null),
+  ('27a6163f-35d3-47b7-82fc-0ef61e7136f8'::uuid, $pea0$Que mande una captura del error, con día y hora visibles, por Consulta Alumnos > Área Tecnológica > Sistema de Examen.$pea0$, true, 1, $pea0$Es el procedimiento indicado cuando se rinde desde el hogar.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'd8449da0-d8fa-48f7-8fb7-f4378449bb12'::uuid)
 on conflict do nothing;
@@ -2329,9 +2329,9 @@ delete from public.opciones where pregunta_id = 'c1387fe8-abc5-4013-8667-8c06e50
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'c1387fe8-abc5-4013-8667-8c06e508b862'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('8894013e-6224-40f0-8603-c68c24a1e19c'::uuid, $pea0$Que el plazo venció y el sistema le va a asignar una fecha automática.$pea0$, false, 1, $pea0$Eso aplica a ED/EDH cuando no se inscriben a tiempo. En PD no hay inscripción a parciales.$pea0$, null::int, null),
-  ('8ec5ffe6-6137-48fc-802c-9ce04add66ac'::uuid, $pea0$Que en PD no se inscribe: fecha, lugar y franja se asignan según el cronograma y los ve en su Portal.$pea0$, true, 2, $pea0$Así lo indica la guía para la modalidad Presencial Distribuida.$pea0$, null::int, null),
-  ('2f40e43f-320d-48b7-8613-9bed71904697'::uuid, $pea0$Que entre en Exámenes, Nueva inscripción, y elija fecha y franja.$pea0$, false, 3, $pea0$Es el procedimiento de ED/EDH; en PD el parcial ya viene asignado.$pea0$, null::int, null)
+  ('8894013e-6224-40f0-8603-c68c24a1e19c'::uuid, $pea0$Que el plazo venció y el sistema le va a asignar una fecha automática.$pea0$, false, 3, $pea0$Eso aplica a ED/EDH cuando no se inscriben a tiempo. En PD no hay inscripción a parciales.$pea0$, null::int, null),
+  ('8ec5ffe6-6137-48fc-802c-9ce04add66ac'::uuid, $pea0$Que en PD no se inscribe: fecha, lugar y franja se asignan según el cronograma y los ve en su Portal.$pea0$, true, 1, $pea0$Así lo indica la guía para la modalidad Presencial Distribuida.$pea0$, null::int, null),
+  ('2f40e43f-320d-48b7-8613-9bed71904697'::uuid, $pea0$Que entre en Exámenes, Nueva inscripción, y elija fecha y franja.$pea0$, false, 2, $pea0$Es el procedimiento de ED/EDH; en PD el parcial ya viene asignado.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'c1387fe8-abc5-4013-8667-8c06e508b862'::uuid)
 on conflict do nothing;
@@ -2350,9 +2350,9 @@ delete from public.opciones where pregunta_id = '6063fc98-61bf-4610-834f-9fccce2
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '6063fc98-61bf-4610-834f-9fccce26d79c'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('c0b40ac1-06c3-40c8-8908-3002d4a9f3dc'::uuid, $pea0$Que se inscriba otra vez al Parcial 2 en otra franja.$pea0$, false, 1, $pea0$La inasistencia no habilita reprogramar el parcial.$pea0$, null::int, null),
-  ('925de17d-4083-44cf-804b-6db9eb5797c7'::uuid, $pea0$Que queda registrado como Ausente y no se reprograma; según su situación, puede inscribirse al recuperatorio o integrador hasta 24 horas antes.$pea0$, true, 2, $pea0$La fuente indica que en parciales la inasistencia no habilita reprogramación; la inscripción a recuperatorio o integrador cierra 24 horas antes.$pea0$, null::int, null),
-  ('40163dc1-dfb1-4e26-84f5-39426d725288'::uuid, $pea0$Que perdió una oportunidad y quedó libre en la materia.$pea0$, false, 3, $pea0$Perder una oportunidad aplica a los finales, no a los parciales.$pea0$, null::int, null)
+  ('c0b40ac1-06c3-40c8-8908-3002d4a9f3dc'::uuid, $pea0$Que se inscriba otra vez al Parcial 2 en otra franja.$pea0$, false, 3, $pea0$La inasistencia no habilita reprogramar el parcial.$pea0$, null::int, null),
+  ('925de17d-4083-44cf-804b-6db9eb5797c7'::uuid, $pea0$Que queda registrado como Ausente y no se reprograma; según su situación, puede inscribirse al recuperatorio o integrador hasta 24 horas antes.$pea0$, true, 1, $pea0$La fuente indica que en parciales la inasistencia no habilita reprogramación; la inscripción a recuperatorio o integrador cierra 24 horas antes.$pea0$, null::int, null),
+  ('40163dc1-dfb1-4e26-84f5-39426d725288'::uuid, $pea0$Que perdió una oportunidad y quedó libre en la materia.$pea0$, false, 2, $pea0$Perder una oportunidad aplica a los finales, no a los parciales.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '6063fc98-61bf-4610-834f-9fccce26d79c'::uuid)
 on conflict do nothing;
@@ -2408,9 +2408,9 @@ delete from public.opciones where pregunta_id = 'bfaccff1-04ee-4d42-87a9-3fed159
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'bfaccff1-04ee-4d42-87a9-3fed159462aa'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('4ae4c26a-bba1-4a05-8239-57170be7a87d'::uuid, $pea0$Que el visado se pide aparte, por Consulta Alumnos.$pea0$, false, 1, $pea0$El visado no se solicita: arranca automáticamente al pagar la tasa.$pea0$, null::int, null),
-  ('69d0e05c-5b05-44ef-801e-c545d0621ceb'::uuid, $pea0$Que en EDH necesita el EFIP II aprobado para el visado y para pedir la mesa; sin eso no avanza.$pea0$, true, 2, $pea0$En ED/EDH el EFIP II aprobado es requisito del visado y de la solicitud de mesa.$pea0$, null::int, null),
-  ('2b4767f6-0ce5-4291-8226-2d5c3cf15668'::uuid, $pea0$Que es normal: el visado tarda hasta 10 días hábiles y después sigue solo.$pea0$, false, 3, $pea0$Los plazos corren cuando se cumplen todos los requisitos; sin EFIP II aprobado, no avanza.$pea0$, null::int, null)
+  ('4ae4c26a-bba1-4a05-8239-57170be7a87d'::uuid, $pea0$Que el visado se pide aparte, por Consulta Alumnos.$pea0$, false, 2, $pea0$El visado no se solicita: arranca automáticamente al pagar la tasa.$pea0$, null::int, null),
+  ('69d0e05c-5b05-44ef-801e-c545d0621ceb'::uuid, $pea0$Que en EDH necesita el EFIP II aprobado para el visado y para pedir la mesa; sin eso no avanza.$pea0$, true, 3, $pea0$En ED/EDH el EFIP II aprobado es requisito del visado y de la solicitud de mesa.$pea0$, null::int, null),
+  ('2b4767f6-0ce5-4291-8226-2d5c3cf15668'::uuid, $pea0$Que es normal: el visado tarda hasta 10 días hábiles y después sigue solo.$pea0$, false, 1, $pea0$Los plazos corren cuando se cumplen todos los requisitos; sin EFIP II aprobado, no avanza.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'bfaccff1-04ee-4d42-87a9-3fed159462aa'::uuid)
 on conflict do nothing;
@@ -2452,9 +2452,9 @@ delete from public.opciones where pregunta_id = 'fb752522-4668-4dfd-8d7b-668d20e
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'fb752522-4668-4dfd-8d7b-668d20ea40e2'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('681f2be6-c464-4646-8aac-0d27ff2e50ed'::uuid, $pea0$Que la anule desde el Portal hasta 8 días antes, como un final.$pea0$, false, 1, $pea0$Ese plazo es de los exámenes finales; la defensa oral tiene su propia regla.$pea0$, null::int, null),
-  ('d2c0cd35-e9fd-4c10-830d-36506f5065d9'::uuid, $pea0$Que una vez solicitada la fecha de la Defensa Oral, no se puede anular.$pea0$, true, 2, $pea0$La fuente lo dice textualmente.$pea0$, null::int, null),
-  ('ba8afcb0-92fa-4bd0-8210-16e0089f0077'::uuid, $pea0$Que pida rendirla en su CAU para no viajar.$pea0$, false, 3, $pea0$Todas las defensas orales son presenciales en el Campus de la Universidad.$pea0$, null::int, null)
+  ('681f2be6-c464-4646-8aac-0d27ff2e50ed'::uuid, $pea0$Que la anule desde el Portal hasta 8 días antes, como un final.$pea0$, false, 2, $pea0$Ese plazo es de los exámenes finales; la defensa oral tiene su propia regla.$pea0$, null::int, null),
+  ('d2c0cd35-e9fd-4c10-830d-36506f5065d9'::uuid, $pea0$Que una vez solicitada la fecha de la Defensa Oral, no se puede anular.$pea0$, true, 3, $pea0$La fuente lo dice textualmente.$pea0$, null::int, null),
+  ('ba8afcb0-92fa-4bd0-8210-16e0089f0077'::uuid, $pea0$Que pida rendirla en su CAU para no viajar.$pea0$, false, 1, $pea0$Todas las defensas orales son presenciales en el Campus de la Universidad.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'fb752522-4668-4dfd-8d7b-668d20ea40e2'::uuid)
 on conflict do nothing;
@@ -2487,9 +2487,9 @@ delete from public.opciones where pregunta_id = '5fb9eeda-39a7-4a1f-8423-d203f91
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '5fb9eeda-39a7-4a1f-8423-d203f91a314e'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('2d1829bd-6d86-40b4-8728-c0465b755eaa'::uuid, $pea0$Sí: cualquier certificado de Cambridge con B2 exime de todos los niveles.$pea0$, false, 1, $pea0$Los certificados de Cambridge English (FCE, CAE, CPE) son otra cosa; Cambridge International tiene un alcance distinto.$pea0$, null::int, null),
-  ('75855dd1-a408-4539-8281-f634dfac76c7'::uuid, $pea0$No: Cambridge International con B2 exime de cursar y rendir el inglés del curso de ingreso, no de todos los niveles.$pea0$, true, 2, $pea0$Es el alcance que fija la fuente para Cambridge International.$pea0$, null::int, null),
-  ('947435f4-3624-4667-89e9-fa1c63dc04c3'::uuid, $pea0$Sí, igual que con un certificado de Oxford B2.$pea0$, false, 3, $pea0$Oxford B2 exime del placement test y de los niveles del plan; Cambridge International no tiene el mismo alcance.$pea0$, null::int, null)
+  ('2d1829bd-6d86-40b4-8728-c0465b755eaa'::uuid, $pea0$Sí: cualquier certificado de Cambridge con B2 exime de todos los niveles.$pea0$, false, 2, $pea0$Los certificados de Cambridge English (FCE, CAE, CPE) son otra cosa; Cambridge International tiene un alcance distinto.$pea0$, null::int, null),
+  ('75855dd1-a408-4539-8281-f634dfac76c7'::uuid, $pea0$No: Cambridge International con B2 exime de cursar y rendir el inglés del curso de ingreso, no de todos los niveles.$pea0$, true, 3, $pea0$Es el alcance que fija la fuente para Cambridge International.$pea0$, null::int, null),
+  ('947435f4-3624-4667-89e9-fa1c63dc04c3'::uuid, $pea0$Sí, igual que con un certificado de Oxford B2.$pea0$, false, 1, $pea0$Oxford B2 exime del placement test y de los niveles del plan; Cambridge International no tiene el mismo alcance.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '5fb9eeda-39a7-4a1f-8423-d203f91a314e'::uuid)
 on conflict do nothing;
@@ -2508,9 +2508,9 @@ delete from public.opciones where pregunta_id = 'be9088a1-00ab-425f-8406-a2bc577
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'be9088a1-00ab-425f-8406-a2bc577f8373'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('955775f0-6f42-46fc-847b-50b9e8feb68c'::uuid, $pea0$Le decís que no alcanza, porque se pide 60 o más.$pea0$, false, 1, $pea0$60 es el mínimo del TOEFL iBT; 520 corresponde a otra escala.$pea0$, null::int, null),
-  ('46ee9245-b6d0-4f39-84f5-8c77fa1cda0c'::uuid, $pea0$Le preguntás qué versión rindió: en TOEFL Paper se acepta 500 o más, así que podría alcanzar si es comprobable.$pea0$, true, 2, $pea0$Cada versión tiene su mínimo: iBT 60, Computer 173, Paper 500.$pea0$, null::int, null),
-  ('92f2c5ec-28cf-406a-8769-02c60abe826b'::uuid, $pea0$Le decís que el TOEFL no está entre las certificaciones aceptadas.$pea0$, false, 3, $pea0$El TOEFL sí está aceptado, en sus tres versiones.$pea0$, null::int, null)
+  ('955775f0-6f42-46fc-847b-50b9e8feb68c'::uuid, $pea0$Le decís que no alcanza, porque se pide 60 o más.$pea0$, false, 2, $pea0$60 es el mínimo del TOEFL iBT; 520 corresponde a otra escala.$pea0$, null::int, null),
+  ('46ee9245-b6d0-4f39-84f5-8c77fa1cda0c'::uuid, $pea0$Le preguntás qué versión rindió: en TOEFL Paper se acepta 500 o más, así que podría alcanzar si es comprobable.$pea0$, true, 3, $pea0$Cada versión tiene su mínimo: iBT 60, Computer 173, Paper 500.$pea0$, null::int, null),
+  ('92f2c5ec-28cf-406a-8769-02c60abe826b'::uuid, $pea0$Le decís que el TOEFL no está entre las certificaciones aceptadas.$pea0$, false, 1, $pea0$El TOEFL sí está aceptado, en sus tres versiones.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'be9088a1-00ab-425f-8406-a2bc577f8373'::uuid)
 on conflict do nothing;
@@ -2644,9 +2644,9 @@ delete from public.opciones where pregunta_id = 'ec9975a2-9339-4da8-807b-3ee87d1
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'ec9975a2-9339-4da8-807b-3ee87d1af53e'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('bfd061ee-9c2a-4eef-8552-3176ff59061d'::uuid, $pea0$Que el Gabinete atiende solo en el Campus y le conviene hablar con su tutor.$pea0$, false, 1, $pea0$El Gabinete acompaña sin importar la modalidad de cursado.$pea0$, null::int, null),
-  ('be27f6ea-5cb4-4249-8dba-db874f82dcaa'::uuid, $pea0$Que el Gabinete es para todas las modalidades: puede sumarse al Ciclo de bienestar y preparación para EFIP o pedir un encuentro individual.$pea0$, true, 2, $pea0$La fuente aclara que es para cualquier modalidad y ofrece las dos opciones.$pea0$, null::int, null),
-  ('b1c1e393-2c19-4b6e-87a0-a250f8429a1f'::uuid, $pea0$Que le pida al docente que le reprograme el examen.$pea0$, false, 3, $pea0$La ansiedad no es motivo de reprogramación; el acompañamiento es por el Gabinete.$pea0$, null::int, null)
+  ('bfd061ee-9c2a-4eef-8552-3176ff59061d'::uuid, $pea0$Que el Gabinete atiende solo en el Campus y le conviene hablar con su tutor.$pea0$, false, 3, $pea0$El Gabinete acompaña sin importar la modalidad de cursado.$pea0$, null::int, null),
+  ('be27f6ea-5cb4-4249-8dba-db874f82dcaa'::uuid, $pea0$Que el Gabinete es para todas las modalidades: puede sumarse al Ciclo de bienestar y preparación para EFIP o pedir un encuentro individual.$pea0$, true, 1, $pea0$La fuente aclara que es para cualquier modalidad y ofrece las dos opciones.$pea0$, null::int, null),
+  ('b1c1e393-2c19-4b6e-87a0-a250f8429a1f'::uuid, $pea0$Que le pida al docente que le reprograme el examen.$pea0$, false, 2, $pea0$La ansiedad no es motivo de reprogramación; el acompañamiento es por el Gabinete.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'ec9975a2-9339-4da8-807b-3ee87d1af53e'::uuid)
 on conflict do nothing;
@@ -2665,9 +2665,9 @@ delete from public.opciones where pregunta_id = '68948be4-b0e4-4c41-840a-fec5c79
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '68948be4-b0e4-4c41-840a-fec5c797d77f'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('b859c67d-5b77-467c-8d13-d9663e905caf'::uuid, $pea0$Un encuentro con su Profesor Tutor Virtual.$pea0$, false, 1, $pea0$El CPV acompaña el primer año en organización y cursado, no la preparación de la defensa.$pea0$, null::int, null),
-  ('83865ede-24b9-45db-8f0e-bbe03fb16c28'::uuid, $pea0$El ciclo de dos talleres del Gabinete para la Defensa Oral: guion, materiales visuales, práctica cronometrada y manejo de la ansiedad.$pea0$, true, 2, $pea0$Ese ciclo integra herramientas técnicas y emocionales para la defensa.$pea0$, null::int, null),
-  ('433c3d4a-f769-46eb-864b-a7afa1e63524'::uuid, $pea0$Que pida rendir la defensa desde su casa para estar más tranquilo.$pea0$, false, 3, $pea0$Todas las defensas orales son presenciales en el Campus.$pea0$, null::int, null)
+  ('b859c67d-5b77-467c-8d13-d9663e905caf'::uuid, $pea0$Un encuentro con su Profesor Tutor Virtual.$pea0$, false, 2, $pea0$El CPV acompaña el primer año en organización y cursado, no la preparación de la defensa.$pea0$, null::int, null),
+  ('83865ede-24b9-45db-8f0e-bbe03fb16c28'::uuid, $pea0$El ciclo de dos talleres del Gabinete para la Defensa Oral: guion, materiales visuales, práctica cronometrada y manejo de la ansiedad.$pea0$, true, 3, $pea0$Ese ciclo integra herramientas técnicas y emocionales para la defensa.$pea0$, null::int, null),
+  ('433c3d4a-f769-46eb-864b-a7afa1e63524'::uuid, $pea0$Que pida rendir la defensa desde su casa para estar más tranquilo.$pea0$, false, 1, $pea0$Todas las defensas orales son presenciales en el Campus.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '68948be4-b0e4-4c41-840a-fec5c797d77f'::uuid)
 on conflict do nothing;
@@ -2721,9 +2721,9 @@ delete from public.opciones where pregunta_id = 'f169a431-51c1-4f1f-8e73-bb8fa57
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'f169a431-51c1-4f1f-8e73-bb8fa57a7c7d'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('1f321f7c-b332-4237-89c4-fe0ce4aadbdb'::uuid, $pea0$Que cargás la reprogramación por HubSpot.$pea0$, false, 1, $pea0$En PD las reprogramaciones no van por HubSpot.$pea0$, null::int, null),
-  ('4f14e77c-05a2-4a58-8c2a-c87aaaabf5fa'::uuid, $pea0$Que el supervisor lo carga en el formulario.$pea0$, false, 2, $pea0$El formulario es para parciales, recuperatorios e integradores, y por motivos previstos.$pea0$, null::int, null),
-  ('45bd73c6-ad3a-436e-8954-8e6bfc1f2596'::uuid, $pea0$Que en PD los finales no se reprograman.$pea0$, true, 3, $pea0$Solo se reprograman parciales, recuperatorios e integradores, por los motivos previstos.$pea0$, null::int, null)
+  ('1f321f7c-b332-4237-89c4-fe0ce4aadbdb'::uuid, $pea0$Que cargás la reprogramación por HubSpot.$pea0$, false, 2, $pea0$En PD las reprogramaciones no van por HubSpot.$pea0$, null::int, null),
+  ('4f14e77c-05a2-4a58-8c2a-c87aaaabf5fa'::uuid, $pea0$Que el supervisor lo carga en el formulario.$pea0$, false, 3, $pea0$El formulario es para parciales, recuperatorios e integradores, y por motivos previstos.$pea0$, null::int, null),
+  ('45bd73c6-ad3a-436e-8954-8e6bfc1f2596'::uuid, $pea0$Que en PD los finales no se reprograman.$pea0$, true, 1, $pea0$Solo se reprograman parciales, recuperatorios e integradores, por los motivos previstos.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'f169a431-51c1-4f1f-8e73-bb8fa57a7c7d'::uuid)
 on conflict do nothing;
@@ -2776,9 +2776,9 @@ delete from public.opciones where pregunta_id = 'f702717d-857d-48a1-8494-e6b4909
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'f702717d-857d-48a1-8494-e6b4909e91ca'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('28b1bcf9-96a4-47e8-8928-6c9d5da4a7af'::uuid, $pea0$Pedís la anulación por excepción a Sistema Q.$pea0$, false, 1, $pea0$La anulación es para exámenes iniciados que se cortaron; si no pudo entrar, no corresponde.$pea0$, null::int, null),
-  ('c8b87154-9088-46af-8901-2ba749131a04'::uuid, $pea0$Gestionás una reprogramación del examen.$pea0$, true, 2, $pea0$Si no pudo ingresar, el camino es la reprogramación.$pea0$, null::int, null),
-  ('ec1550aa-a113-47ec-8bf7-938fd35d5946'::uuid, $pea0$Le decís que queda Ausente y no hay nada para hacer.$pea0$, false, 3, $pea0$Hay una gestión: la reprogramación.$pea0$, null::int, null)
+  ('28b1bcf9-96a4-47e8-8928-6c9d5da4a7af'::uuid, $pea0$Pedís la anulación por excepción a Sistema Q.$pea0$, false, 2, $pea0$La anulación es para exámenes iniciados que se cortaron; si no pudo entrar, no corresponde.$pea0$, null::int, null),
+  ('c8b87154-9088-46af-8901-2ba749131a04'::uuid, $pea0$Gestionás una reprogramación del examen.$pea0$, true, 3, $pea0$Si no pudo ingresar, el camino es la reprogramación.$pea0$, null::int, null),
+  ('ec1550aa-a113-47ec-8bf7-938fd35d5946'::uuid, $pea0$Le decís que queda Ausente y no hay nada para hacer.$pea0$, false, 1, $pea0$Hay una gestión: la reprogramación.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'f702717d-857d-48a1-8494-e6b4909e91ca'::uuid)
 on conflict do nothing;
@@ -2797,9 +2797,9 @@ delete from public.opciones where pregunta_id = 'f38cc434-a337-43b3-830c-547ccd7
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'f38cc434-a337-43b3-830c-547ccd7beee0'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('cc5ea670-e4f8-4376-8c62-f70a43ea22e5'::uuid, $pea0$Que generás la revisión por HubSpot a Sistema Q.$pea0$, false, 1, $pea0$Solo se deriva si la pidió en Klarway en plazo y ya le respondieron.$pea0$, null::int, null),
-  ('64d6a131-b2d3-4eb2-8f03-1127a1b82cf2'::uuid, $pea0$Que la revisión se pedía en Klarway en los 15 minutos siguientes al final, y era la única instancia.$pea0$, true, 2, $pea0$Pasado ese plazo, no hay otra vía.$pea0$, null::int, null),
-  ('b4777d14-5bfa-41ec-8e11-cdfc4cfdad5d'::uuid, $pea0$Que tiene 15 días hábiles para pedirla.$pea0$, false, 3, $pea0$El plazo es de 15 minutos, en Klarway.$pea0$, null::int, null)
+  ('cc5ea670-e4f8-4376-8c62-f70a43ea22e5'::uuid, $pea0$Que generás la revisión por HubSpot a Sistema Q.$pea0$, false, 2, $pea0$Solo se deriva si la pidió en Klarway en plazo y ya le respondieron.$pea0$, null::int, null),
+  ('64d6a131-b2d3-4eb2-8f03-1127a1b82cf2'::uuid, $pea0$Que la revisión se pedía en Klarway en los 15 minutos siguientes al final, y era la única instancia.$pea0$, true, 3, $pea0$Pasado ese plazo, no hay otra vía.$pea0$, null::int, null),
+  ('b4777d14-5bfa-41ec-8e11-cdfc4cfdad5d'::uuid, $pea0$Que tiene 15 días hábiles para pedirla.$pea0$, false, 1, $pea0$El plazo es de 15 minutos, en Klarway.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'f38cc434-a337-43b3-830c-547ccd7beee0'::uuid)
 on conflict do nothing;
@@ -2853,9 +2853,9 @@ delete from public.opciones where pregunta_id = 'e71d6e4f-5d95-43f5-85f3-6f83143
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'e71d6e4f-5d95-43f5-85f3-6f83143f3ad0'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('edc78699-3373-4a6c-811d-0de1f606c9c8'::uuid, $pea0$Que pedís la anulación por excepción a SAI.$pea0$, false, 1, $pea0$Tiene que pedirse con al menos 7 días corridos de anticipación.$pea0$, null::int, null),
-  ('7073f638-c4f6-44bd-8154-1d7e1951187a'::uuid, $pea0$Que ya no se puede anular: el plazo es de 7 días corridos antes de la mesa.$pea0$, true, 2, $pea0$Fuera de ese plazo no procede la anulación.$pea0$, null::int, null),
-  ('b1937b33-9aad-464a-8acd-f08112c7193d'::uuid, $pea0$Que la anule ella desde el Portal el mismo día.$pea0$, false, 3, $pea0$No hay anulación fuera del plazo.$pea0$, null::int, null)
+  ('edc78699-3373-4a6c-811d-0de1f606c9c8'::uuid, $pea0$Que pedís la anulación por excepción a SAI.$pea0$, false, 3, $pea0$Tiene que pedirse con al menos 7 días corridos de anticipación.$pea0$, null::int, null),
+  ('7073f638-c4f6-44bd-8154-1d7e1951187a'::uuid, $pea0$Que ya no se puede anular: el plazo es de 7 días corridos antes de la mesa.$pea0$, true, 1, $pea0$Fuera de ese plazo no procede la anulación.$pea0$, null::int, null),
+  ('b1937b33-9aad-464a-8acd-f08112c7193d'::uuid, $pea0$Que la anule ella desde el Portal el mismo día.$pea0$, false, 2, $pea0$No hay anulación fuera del plazo.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'e71d6e4f-5d95-43f5-85f3-6f83143f3ad0'::uuid)
 on conflict do nothing;
@@ -2874,9 +2874,9 @@ delete from public.opciones where pregunta_id = 'fa41396a-3388-4c8a-8be8-a5d4821
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'fa41396a-3388-4c8a-8be8-a5d4821fd453'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('63edbbaa-5e8a-495e-8f28-52fb41c56c3c'::uuid, $pea0$Derivás a SAI la carga de nota.$pea0$, false, 1, $pea0$Si está en el Historial Académico, ya está registrada.$pea0$, null::int, null),
-  ('e72d72d4-a94e-4d51-8985-b7e2de5355b9'::uuid, $pea0$Le explicás que la nota está bien registrada: no se ve en el Portal porque es un examen final, no una materia.$pea0$, true, 2, $pea0$Es la consideración para EFIP II.$pea0$, null::int, null),
-  ('3696d094-be20-46b6-8bd7-2b7eff5b4fe2'::uuid, $pea0$Le pedís que vuelva a rendir.$pea0$, false, 3, $pea0$La nota ya está registrada.$pea0$, null::int, null)
+  ('63edbbaa-5e8a-495e-8f28-52fb41c56c3c'::uuid, $pea0$Derivás a SAI la carga de nota.$pea0$, false, 2, $pea0$Si está en el Historial Académico, ya está registrada.$pea0$, null::int, null),
+  ('e72d72d4-a94e-4d51-8985-b7e2de5355b9'::uuid, $pea0$Le explicás que la nota está bien registrada: no se ve en el Portal porque es un examen final, no una materia.$pea0$, true, 3, $pea0$Es la consideración para EFIP II.$pea0$, null::int, null),
+  ('3696d094-be20-46b6-8bd7-2b7eff5b4fe2'::uuid, $pea0$Le pedís que vuelva a rendir.$pea0$, false, 1, $pea0$La nota ya está registrada.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'fa41396a-3388-4c8a-8be8-a5d4821fd453'::uuid)
 on conflict do nothing;
@@ -2950,9 +2950,9 @@ delete from public.opciones where pregunta_id = 'ddf7f1c3-ab21-4df0-807a-3c9663e
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'ddf7f1c3-ab21-4df0-807a-3c9663efaf55'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('61998f64-095f-4df6-8515-54b2788655ff'::uuid, $pea0$Queda pagado lo de la primera tarjeta y debe la diferencia.$pea0$, false, 1, $pea0$Si no se aprueban las dos operaciones, se anula todo.$pea0$, null::int, null),
-  ('01418667-456a-47f3-8e0b-60a56cd12a99'::uuid, $pea0$Se anula todo: tiene que volver a hacer el pago completo.$pea0$, true, 2, $pea0$Los pagos con dos tarjetas que no completan las dos operaciones quedan como no realizados.$pea0$, null::int, null),
-  ('9b8cc4d1-313e-49bf-8f6e-b8201f489491'::uuid, $pea0$Se aprueba igual en 72 horas.$pea0$, false, 3, $pea0$No se aprueba: se anula.$pea0$, null::int, null)
+  ('61998f64-095f-4df6-8515-54b2788655ff'::uuid, $pea0$Queda pagado lo de la primera tarjeta y debe la diferencia.$pea0$, false, 2, $pea0$Si no se aprueban las dos operaciones, se anula todo.$pea0$, null::int, null),
+  ('01418667-456a-47f3-8e0b-60a56cd12a99'::uuid, $pea0$Se anula todo: tiene que volver a hacer el pago completo.$pea0$, true, 3, $pea0$Los pagos con dos tarjetas que no completan las dos operaciones quedan como no realizados.$pea0$, null::int, null),
+  ('9b8cc4d1-313e-49bf-8f6e-b8201f489491'::uuid, $pea0$Se aprueba igual en 72 horas.$pea0$, false, 1, $pea0$No se aprueba: se anula.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'ddf7f1c3-ab21-4df0-807a-3c9663efaf55'::uuid)
 on conflict do nothing;
@@ -3005,9 +3005,9 @@ delete from public.opciones where pregunta_id = 'a182985c-eb22-4fe6-825e-0a6d61f
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'a182985c-eb22-4fe6-825e-0a6d61f343fa'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('e38d7c3d-5734-4ae0-8451-0cb21f8c7859'::uuid, $pea0$Que se le reconoce el 100 % de todo, matrícula incluida.$pea0$, false, 1, $pea0$La matrícula nunca se reconoce.$pea0$, null::int, null),
-  ('50d220b5-8cc4-4961-8594-cbba9bc3b6cc'::uuid, $pea0$Que puede pedir una nota de crédito de hasta el 100 % del cursado (A y B), pero no de la matrícula.$pea0$, true, 2, $pea0$Es el criterio para grado sin materias cursadas.$pea0$, null::int, null),
-  ('4728f980-3f30-4e67-870c-6befe29bb470'::uuid, $pea0$Que no corresponde nada porque ya pagó.$pea0$, false, 3, $pea0$Si no cursó, puede pedir el reconocimiento del cursado.$pea0$, null::int, null)
+  ('e38d7c3d-5734-4ae0-8451-0cb21f8c7859'::uuid, $pea0$Que se le reconoce el 100 % de todo, matrícula incluida.$pea0$, false, 2, $pea0$La matrícula nunca se reconoce.$pea0$, null::int, null),
+  ('50d220b5-8cc4-4961-8594-cbba9bc3b6cc'::uuid, $pea0$Que puede pedir una nota de crédito de hasta el 100 % del cursado (A y B), pero no de la matrícula.$pea0$, true, 3, $pea0$Es el criterio para grado sin materias cursadas.$pea0$, null::int, null),
+  ('4728f980-3f30-4e67-870c-6befe29bb470'::uuid, $pea0$Que no corresponde nada porque ya pagó.$pea0$, false, 1, $pea0$Si no cursó, puede pedir el reconocimiento del cursado.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'a182985c-eb22-4fe6-825e-0a6d61f343fa'::uuid)
 on conflict do nothing;
@@ -3047,9 +3047,9 @@ delete from public.opciones where pregunta_id = '0bb7b2b0-e7bf-40d2-8c5a-761eb1c
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '0bb7b2b0-e7bf-40d2-8c5a-761eb1cbc1a9'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('b56bbc3a-a71b-45bf-8a58-102f934d3488'::uuid, $pea0$Le decís que pague igual.$pea0$, false, 1, $pea0$Primero hay que entender el origen.$pea0$, null::int, null),
-  ('865cda7a-3322-41bc-8d41-c6c02a15cd21'::uuid, $pea0$Derivás por HubSpot "Análisis motivo de deuda", con la nota #GESTIONES SOPER y sus datos.$pea0$, true, 2, $pea0$Es la gestión cuando el origen no se puede determinar.$pea0$, null::int, null),
-  ('173c88a4-010a-4245-8e0e-a311679d29fc'::uuid, $pea0$Le hacés una nota de crédito por el monto.$pea0$, false, 3, $pea0$La nota de crédito es para otra situación.$pea0$, null::int, null)
+  ('b56bbc3a-a71b-45bf-8a58-102f934d3488'::uuid, $pea0$Le decís que pague igual.$pea0$, false, 3, $pea0$Primero hay que entender el origen.$pea0$, null::int, null),
+  ('865cda7a-3322-41bc-8d41-c6c02a15cd21'::uuid, $pea0$Derivás por HubSpot "Análisis motivo de deuda", con la nota #GESTIONES SOPER y sus datos.$pea0$, true, 1, $pea0$Es la gestión cuando el origen no se puede determinar.$pea0$, null::int, null),
+  ('173c88a4-010a-4245-8e0e-a311679d29fc'::uuid, $pea0$Le hacés una nota de crédito por el monto.$pea0$, false, 2, $pea0$La nota de crédito es para otra situación.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '0bb7b2b0-e7bf-40d2-8c5a-761eb1cbc1a9'::uuid)
 on conflict do nothing;
@@ -3082,9 +3082,9 @@ delete from public.opciones where pregunta_id = 'ea5bbfc8-af1b-4f68-8aff-6156f1b
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'ea5bbfc8-af1b-4f68-8aff-6156f1bdd97b'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('c5a1bff9-5e80-413f-8350-8b03904ed2a1'::uuid, $pea0$Que se lo devuelven en 7 días hábiles.$pea0$, false, 1, $pea0$El asesor no promete reintegros.$pea0$, null::int, null),
-  ('b11f4a3c-d7f9-4756-8259-bc731094748a'::uuid, $pea0$Que el reintegro no lo define el CAU: registrás el caso y Grupo de Riesgo lo analiza y lo contacta.$pea0$, true, 2, $pea0$El asesor no ofrece reintegros ni excepciones; lo evalúa el área especializada.$pea0$, null::int, null),
-  ('88bf9a1d-8e72-4919-8107-811da2f292c7'::uuid, $pea0$Que no corresponde ningún reintegro.$pea0$, false, 3, $pea0$Tampoco lo podés negar vos: lo analiza Grupo de Riesgo.$pea0$, null::int, null)
+  ('c5a1bff9-5e80-413f-8350-8b03904ed2a1'::uuid, $pea0$Que se lo devuelven en 7 días hábiles.$pea0$, false, 3, $pea0$El asesor no promete reintegros.$pea0$, null::int, null),
+  ('b11f4a3c-d7f9-4756-8259-bc731094748a'::uuid, $pea0$Que el reintegro no lo define el CAU: registrás el caso y Grupo de Riesgo lo analiza y lo contacta.$pea0$, true, 1, $pea0$El asesor no ofrece reintegros ni excepciones; lo evalúa el área especializada.$pea0$, null::int, null),
+  ('88bf9a1d-8e72-4919-8107-811da2f292c7'::uuid, $pea0$Que no corresponde ningún reintegro.$pea0$, false, 2, $pea0$Tampoco lo podés negar vos: lo analiza Grupo de Riesgo.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'ea5bbfc8-af1b-4f68-8aff-6156f1bdd97b'::uuid)
 on conflict do nothing;
@@ -3103,9 +3103,9 @@ delete from public.opciones where pregunta_id = '8b214e8b-8b84-4e47-80a9-4c17916
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '8b214e8b-8b84-4e47-80a9-4c179169ddc8'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('08555e75-f476-49ef-83ab-9ca779ef0dd3'::uuid, $pea0$La derivás igual a Grupo de Riesgo.$pea0$, false, 1, $pea0$Con deuda no corresponde derivar hasta regularizar.$pea0$, null::int, null),
-  ('4238d3ce-bed7-4b35-88c1-42089b20d19b'::uuid, $pea0$Le explicás que primero tiene que regularizar la deuda y después se deriva el caso.$pea0$, true, 2, $pea0$Es la condición previa a la derivación.$pea0$, null::int, null),
-  ('1afc26dc-4d0a-49b5-8fb6-fb552bd6bc16'::uuid, $pea0$Le anulás la deuda para que pueda darse de baja.$pea0$, false, 3, $pea0$El asesor no anula deudas.$pea0$, null::int, null)
+  ('08555e75-f476-49ef-83ab-9ca779ef0dd3'::uuid, $pea0$La derivás igual a Grupo de Riesgo.$pea0$, false, 3, $pea0$Con deuda no corresponde derivar hasta regularizar.$pea0$, null::int, null),
+  ('4238d3ce-bed7-4b35-88c1-42089b20d19b'::uuid, $pea0$Le explicás que primero tiene que regularizar la deuda y después se deriva el caso.$pea0$, true, 1, $pea0$Es la condición previa a la derivación.$pea0$, null::int, null),
+  ('1afc26dc-4d0a-49b5-8fb6-fb552bd6bc16'::uuid, $pea0$Le anulás la deuda para que pueda darse de baja.$pea0$, false, 2, $pea0$El asesor no anula deudas.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '8b214e8b-8b84-4e47-80a9-4c179169ddc8'::uuid)
 on conflict do nothing;
@@ -3200,9 +3200,9 @@ delete from public.opciones where pregunta_id = '90d3169e-addf-40d3-8fa8-8f1a4be
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '90d3169e-addf-40d3-8fa8-8f1a4be1b0c2'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('2aa6edc9-4245-4e50-8851-4c3b1b52918d'::uuid, $pea0$Que lo anulás por excepción en Cobranzas.$pea0$, false, 1, $pea0$Si cursó y pagó, no corresponde anular.$pea0$, null::int, null),
-  ('b85c4c7d-840d-4fc7-8b09-24a8303560df'::uuid, $pea0$Que no corresponde anular el ticket: lo cursó y lo pagó, así que se factura.$pea0$, true, 2, $pea0$Es el criterio de Cobranzas.$pea0$, null::int, null),
-  ('fdf1520e-49ed-4523-8fe9-f58396826208'::uuid, $pea0$Que lo anula SOA.$pea0$, false, 3, $pea0$SOA anula inscripciones, no tickets pagados y cursados.$pea0$, null::int, null)
+  ('2aa6edc9-4245-4e50-8851-4c3b1b52918d'::uuid, $pea0$Que lo anulás por excepción en Cobranzas.$pea0$, false, 2, $pea0$Si cursó y pagó, no corresponde anular.$pea0$, null::int, null),
+  ('b85c4c7d-840d-4fc7-8b09-24a8303560df'::uuid, $pea0$Que no corresponde anular el ticket: lo cursó y lo pagó, así que se factura.$pea0$, true, 3, $pea0$Es el criterio de Cobranzas.$pea0$, null::int, null),
+  ('fdf1520e-49ed-4523-8fe9-f58396826208'::uuid, $pea0$Que lo anula SOA.$pea0$, false, 1, $pea0$SOA anula inscripciones, no tickets pagados y cursados.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '90d3169e-addf-40d3-8fa8-8f1a4be1b0c2'::uuid)
 on conflict do nothing;
@@ -3235,9 +3235,9 @@ delete from public.opciones where pregunta_id = 'b33de5c6-cb0d-4a1c-8fc2-6147b5d
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'b33de5c6-cb0d-4a1c-8fc2-6147b5d66a2a'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('17081ec1-1f80-4841-8c3d-e3f012b97910'::uuid, $pea0$Que el descuento se aplica igual sobre los aranceles.$pea0$, false, 1, $pea0$El descuento solo se aplica si paga todo el semestre en un solo pago.$pea0$, null::int, null),
-  ('e380868a-7ac8-40e1-8b8e-110e517eb421'::uuid, $pea0$Que el descuento de recupero se aplica solo si paga todo junto: al haber pagado primero la matrícula, no lo tiene.$pea0$, true, 2, $pea0$Es la condición de la promoción.$pea0$, null::int, null),
-  ('fc2e683b-351b-43cc-8a3b-9b6872fa391f'::uuid, $pea0$Que el descuento se lo devuelven el semestre siguiente.$pea0$, false, 3, $pea0$Lo que vuelve el semestre siguiente es lo pagado con la promoción, no un descuento perdido.$pea0$, null::int, null)
+  ('17081ec1-1f80-4841-8c3d-e3f012b97910'::uuid, $pea0$Que el descuento se aplica igual sobre los aranceles.$pea0$, false, 2, $pea0$El descuento solo se aplica si paga todo el semestre en un solo pago.$pea0$, null::int, null),
+  ('e380868a-7ac8-40e1-8b8e-110e517eb421'::uuid, $pea0$Que el descuento de recupero se aplica solo si paga todo junto: al haber pagado primero la matrícula, no lo tiene.$pea0$, true, 3, $pea0$Es la condición de la promoción.$pea0$, null::int, null),
+  ('fc2e683b-351b-43cc-8a3b-9b6872fa391f'::uuid, $pea0$Que el descuento se lo devuelven el semestre siguiente.$pea0$, false, 1, $pea0$Lo que vuelve el semestre siguiente es lo pagado con la promoción, no un descuento perdido.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'b33de5c6-cb0d-4a1c-8fc2-6147b5d66a2a'::uuid)
 on conflict do nothing;
@@ -3256,9 +3256,9 @@ delete from public.opciones where pregunta_id = 'bf21ab26-4281-4ea1-8100-758bcad
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'bf21ab26-4281-4ea1-8100-758bcad45214'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('0d798fe2-872b-4427-8cef-93e91c38a81b'::uuid, $pea0$Lo derivás a Grupo Recupero.$pea0$, false, 1, $pea0$Si el tema es la baja, no corresponde recupero.$pea0$, null::int, null),
-  ('e2cb865c-c5c0-4d40-81ca-7998fcead69a'::uuid, $pea0$Lo gestionás como Riesgo de Baja, con su tipificación.$pea0$, true, 2, $pea0$Las consultas de baja van a Riesgo de Baja, no a recupero.$pea0$, null::int, null),
-  ('3d2232b7-07f0-4fa9-880a-6e98bd15d0bd'::uuid, $pea0$Le aplicás recupero para que no se vaya.$pea0$, false, 3, $pea0$Si quiere la baja, el circuito es Riesgo de Baja.$pea0$, null::int, null)
+  ('0d798fe2-872b-4427-8cef-93e91c38a81b'::uuid, $pea0$Lo derivás a Grupo Recupero.$pea0$, false, 2, $pea0$Si el tema es la baja, no corresponde recupero.$pea0$, null::int, null),
+  ('e2cb865c-c5c0-4d40-81ca-7998fcead69a'::uuid, $pea0$Lo gestionás como Riesgo de Baja, con su tipificación.$pea0$, true, 3, $pea0$Las consultas de baja van a Riesgo de Baja, no a recupero.$pea0$, null::int, null),
+  ('3d2232b7-07f0-4fa9-880a-6e98bd15d0bd'::uuid, $pea0$Le aplicás recupero para que no se vaya.$pea0$, false, 1, $pea0$Si quiere la baja, el circuito es Riesgo de Baja.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'bf21ab26-4281-4ea1-8100-758bcad45214'::uuid)
 on conflict do nothing;
@@ -3311,9 +3311,9 @@ delete from public.opciones where pregunta_id = '3ee5af87-6d32-497e-8494-e785993
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '3ee5af87-6d32-497e-8494-e785993184d0'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('a0325c3c-f9f9-4f9c-8e7d-acf323232b32'::uuid, $pea0$Que generás el ticket igual y el final se pasa al CAU nuevo.$pea0$, false, 1, $pea0$Con una mesa de final solicitada, el cambio no se puede gestionar.$pea0$, null::int, null),
-  ('5594518a-7867-4387-8229-03967dced5b7'::uuid, $pea0$Que primero rinda (o se dé de baja de esa mesa) y después se gestiona el cambio de CAU.$pea0$, true, 2, $pea0$Tener un final solicitado impide el cambio.$pea0$, null::int, null),
-  ('81673297-fa65-4b52-8d9d-8ce5fe2ed642'::uuid, $pea0$Que lo cambiás ahora y anulás el final.$pea0$, false, 3, $pea0$El asesor no anula la mesa para hacer el cambio.$pea0$, null::int, null)
+  ('a0325c3c-f9f9-4f9c-8e7d-acf323232b32'::uuid, $pea0$Que generás el ticket igual y el final se pasa al CAU nuevo.$pea0$, false, 2, $pea0$Con una mesa de final solicitada, el cambio no se puede gestionar.$pea0$, null::int, null),
+  ('5594518a-7867-4387-8229-03967dced5b7'::uuid, $pea0$Que primero rinda (o se dé de baja de esa mesa) y después se gestiona el cambio de CAU.$pea0$, true, 3, $pea0$Tener un final solicitado impide el cambio.$pea0$, null::int, null),
+  ('81673297-fa65-4b52-8d9d-8ce5fe2ed642'::uuid, $pea0$Que lo cambiás ahora y anulás el final.$pea0$, false, 1, $pea0$El asesor no anula la mesa para hacer el cambio.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '3ee5af87-6d32-497e-8494-e785993184d0'::uuid)
 on conflict do nothing;
@@ -3332,9 +3332,9 @@ delete from public.opciones where pregunta_id = 'ccfec50d-a2b4-40b4-87e4-8bf2364
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'ccfec50d-a2b4-40b4-87e4-8bf236401975'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('264856fc-80f5-4d6c-8bb6-82faa96a2ae8'::uuid, $pea0$Que completa el formulario y lo derivás a Gestiones N2.$pea0$, false, 1, $pea0$Asunción es un CAU Social: está excluido.$pea0$, null::int, null),
-  ('765514f8-60f6-483c-8548-3ac97ea8c151'::uuid, $pea0$Que no se puede pedir el cambio a ese CAU: los CAU Sociales están excluidos.$pea0$, true, 2, $pea0$No es posible solicitar cambio hacia CAU Sociales.$pea0$, null::int, null),
-  ('0d32d6b0-17df-440d-8e4d-6e0ba20bfadc'::uuid, $pea0$Que lo pida a Trámites.$pea0$, false, 3, $pea0$No es un problema de área: ese destino está excluido.$pea0$, null::int, null)
+  ('264856fc-80f5-4d6c-8bb6-82faa96a2ae8'::uuid, $pea0$Que completa el formulario y lo derivás a Gestiones N2.$pea0$, false, 3, $pea0$Asunción es un CAU Social: está excluido.$pea0$, null::int, null),
+  ('765514f8-60f6-483c-8548-3ac97ea8c151'::uuid, $pea0$Que no se puede pedir el cambio a ese CAU: los CAU Sociales están excluidos.$pea0$, true, 1, $pea0$No es posible solicitar cambio hacia CAU Sociales.$pea0$, null::int, null),
+  ('0d32d6b0-17df-440d-8e4d-6e0ba20bfadc'::uuid, $pea0$Que lo pida a Trámites.$pea0$, false, 2, $pea0$No es un problema de área: ese destino está excluido.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'ccfec50d-a2b4-40b4-87e4-8bf236401975'::uuid)
 on conflict do nothing;
@@ -3387,9 +3387,9 @@ delete from public.opciones where pregunta_id = '1e400496-95ea-42d6-8e97-8752a27
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '1e400496-95ea-42d6-8e97-8752a275a05a'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('850e10af-0c1b-4452-86ed-8e35d2e90d46'::uuid, $pea0$Que generás el ticket y la documentación la presenta después.$pea0$, false, 1, $pea0$Sin la documentación obligatoria completa, el cambio no se realiza.$pea0$, null::int, null),
-  ('5ef6891e-7812-4180-8a05-da1e8e760970'::uuid, $pea0$Que primero tiene que completar la documentación del legajo y después se gestiona el cambio.$pea0$, true, 2, $pea0$Es una de las validaciones previas.$pea0$, null::int, null),
-  ('6010bb6b-a25e-4189-81eb-00fbb50dbb09'::uuid, $pea0$Que el cambio de carrera no pide documentación.$pea0$, false, 3, $pea0$La documentación obligatoria del legajo es requisito.$pea0$, null::int, null)
+  ('850e10af-0c1b-4452-86ed-8e35d2e90d46'::uuid, $pea0$Que generás el ticket y la documentación la presenta después.$pea0$, false, 3, $pea0$Sin la documentación obligatoria completa, el cambio no se realiza.$pea0$, null::int, null),
+  ('5ef6891e-7812-4180-8a05-da1e8e760970'::uuid, $pea0$Que primero tiene que completar la documentación del legajo y después se gestiona el cambio.$pea0$, true, 1, $pea0$Es una de las validaciones previas.$pea0$, null::int, null),
+  ('6010bb6b-a25e-4189-81eb-00fbb50dbb09'::uuid, $pea0$Que el cambio de carrera no pide documentación.$pea0$, false, 2, $pea0$La documentación obligatoria del legajo es requisito.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '1e400496-95ea-42d6-8e97-8752a275a05a'::uuid)
 on conflict do nothing;
@@ -3429,9 +3429,9 @@ delete from public.opciones where pregunta_id = '89bae315-ffbf-4c52-8167-ea83a6b
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '89bae315-ffbf-4c52-8167-ea83a6b450a0'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('8a3aeb53-6c65-448f-854d-44f8035ddfd7'::uuid, $pea0$Que es normal: el Seminario Final se pierde con el pase.$pea0$, false, 1, $pea0$El Seminario Final regular se mantiene en todos los casos.$pea0$, null::int, null),
-  ('7889317d-98c1-4582-8439-5b479de1498f'::uuid, $pea0$Que el Seminario Final mantiene la regularidad siempre: si no figura, se reporta a Trámites como revisión de condición tras el pase.$pea0$, true, 2, $pea0$Es la verificación previa antes de reportar.$pea0$, null::int, null),
-  ('5fb4da34-5581-4bb3-8855-ad303c2084b6'::uuid, $pea0$Que tiene que volver a cursarlo.$pea0$, false, 3, $pea0$No corresponde: la regularidad se mantiene.$pea0$, null::int, null)
+  ('8a3aeb53-6c65-448f-854d-44f8035ddfd7'::uuid, $pea0$Que es normal: el Seminario Final se pierde con el pase.$pea0$, false, 2, $pea0$El Seminario Final regular se mantiene en todos los casos.$pea0$, null::int, null),
+  ('7889317d-98c1-4582-8439-5b479de1498f'::uuid, $pea0$Que el Seminario Final mantiene la regularidad siempre: si no figura, se reporta a Trámites como revisión de condición tras el pase.$pea0$, true, 3, $pea0$Es la verificación previa antes de reportar.$pea0$, null::int, null),
+  ('5fb4da34-5581-4bb3-8855-ad303c2084b6'::uuid, $pea0$Que tiene que volver a cursarlo.$pea0$, false, 1, $pea0$No corresponde: la regularidad se mantiene.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '89bae315-ffbf-4c52-8167-ea83a6b450a0'::uuid)
 on conflict do nothing;
@@ -3464,9 +3464,9 @@ delete from public.opciones where pregunta_id = 'e8081c15-bb94-4216-80cd-e4851df
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'e8081c15-bb94-4216-80cd-e4851df4487e'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('f236d342-f5ad-434f-8409-fb7e7c363a35'::uuid, $pea0$Derivás la corrección con esa captura.$pea0$, false, 1, $pea0$No se acepta el DNI de Mi Argentina.$pea0$, null::int, null),
-  ('8eec3e9b-cd12-4779-8544-0ee7ce451e22'::uuid, $pea0$Le pedís una foto del DNI físico, frente y dorso, antes de derivar.$pea0$, true, 2, $pea0$Toda validación documental requiere el DNI físico.$pea0$, null::int, null),
-  ('d6d0aca4-031a-4ded-8338-8ac4455d1f2d'::uuid, $pea0$Corregís solo la fecha de nacimiento en el momento.$pea0$, false, 3, $pea0$La corrección la hace la segunda línea con el DNI válido.$pea0$, null::int, null)
+  ('f236d342-f5ad-434f-8409-fb7e7c363a35'::uuid, $pea0$Derivás la corrección con esa captura.$pea0$, false, 2, $pea0$No se acepta el DNI de Mi Argentina.$pea0$, null::int, null),
+  ('8eec3e9b-cd12-4779-8544-0ee7ce451e22'::uuid, $pea0$Le pedís una foto del DNI físico, frente y dorso, antes de derivar.$pea0$, true, 3, $pea0$Toda validación documental requiere el DNI físico.$pea0$, null::int, null),
+  ('d6d0aca4-031a-4ded-8338-8ac4455d1f2d'::uuid, $pea0$Corregís solo la fecha de nacimiento en el momento.$pea0$, false, 1, $pea0$La corrección la hace la segunda línea con el DNI válido.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'e8081c15-bb94-4216-80cd-e4851df4487e'::uuid)
 on conflict do nothing;
@@ -3485,9 +3485,9 @@ delete from public.opciones where pregunta_id = 'f331ff58-1247-4389-8fde-291bda0
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'f331ff58-1247-4389-8fde-291bda05305f'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('8a69eabb-e264-49b5-8901-9bc5e8f3d1fb'::uuid, $pea0$Pedís la reapertura directo a Gestiones N2.$pea0$, false, 1, $pea0$Con baja por anulación de pago, primero tiene que intervenir Cobranzas.$pea0$, null::int, null),
-  ('5e2c78e6-d36f-459b-8772-a0f807fe7386'::uuid, $pea0$Derivás primero a Cobranzas para que valide el pago y autorice la reapertura.$pea0$, true, 2, $pea0$Es el paso previo obligatorio en esa situación.$pea0$, null::int, null),
-  ('ebb3f1bc-2eea-4393-8eff-9ab47228792a'::uuid, $pea0$Le decís que no se puede reabrir nunca.$pea0$, false, 3, $pea0$Se puede, una vez regularizado y autorizado.$pea0$, null::int, null)
+  ('8a69eabb-e264-49b5-8901-9bc5e8f3d1fb'::uuid, $pea0$Pedís la reapertura directo a Gestiones N2.$pea0$, false, 3, $pea0$Con baja por anulación de pago, primero tiene que intervenir Cobranzas.$pea0$, null::int, null),
+  ('5e2c78e6-d36f-459b-8772-a0f807fe7386'::uuid, $pea0$Derivás primero a Cobranzas para que valide el pago y autorice la reapertura.$pea0$, true, 1, $pea0$Es el paso previo obligatorio en esa situación.$pea0$, null::int, null),
+  ('ebb3f1bc-2eea-4393-8eff-9ab47228792a'::uuid, $pea0$Le decís que no se puede reabrir nunca.$pea0$, false, 2, $pea0$Se puede, una vez regularizado y autorizado.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'f331ff58-1247-4389-8fde-291bda05305f'::uuid)
 on conflict do nothing;
@@ -3582,9 +3582,9 @@ delete from public.opciones where pregunta_id = '527e49ae-2e54-4cd3-8c93-b5f21ca
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '527e49ae-2e54-4cd3-8c93-b5f21cab8d6d'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('1b2f6ea3-2de2-437c-8b5d-d7fef6028442'::uuid, $pea0$Que lo descarga del Portal.$pea0$, false, 1, $pea0$El del Portal no tiene legalización ministerial.$pea0$, null::int, null),
-  ('104b50e7-f0a5-4834-8b25-5f99a2304e84'::uuid, $pea0$Que se pide junto con el analítico con legalización ministerial, a Secretaría Académica, y tarda unos 90 días hábiles.$pea0$, true, 2, $pea0$El Ministerio no admite gestionarlo por separado.$pea0$, null::int, null),
-  ('c6c97d65-fbda-426f-8c09-89c08cf8f469'::uuid, $pea0$Que se pide a Trámites con firma digital y tarda 3 días.$pea0$, false, 3, $pea0$La firma digital no reemplaza la legalización ministerial.$pea0$, null::int, null)
+  ('1b2f6ea3-2de2-437c-8b5d-d7fef6028442'::uuid, $pea0$Que lo descarga del Portal.$pea0$, false, 3, $pea0$El del Portal no tiene legalización ministerial.$pea0$, null::int, null),
+  ('104b50e7-f0a5-4834-8b25-5f99a2304e84'::uuid, $pea0$Que se pide junto con el analítico con legalización ministerial, a Secretaría Académica, y tarda unos 90 días hábiles.$pea0$, true, 1, $pea0$El Ministerio no admite gestionarlo por separado.$pea0$, null::int, null),
+  ('c6c97d65-fbda-426f-8c09-89c08cf8f469'::uuid, $pea0$Que se pide a Trámites con firma digital y tarda 3 días.$pea0$, false, 2, $pea0$La firma digital no reemplaza la legalización ministerial.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '527e49ae-2e54-4cd3-8c93-b5f21cab8d6d'::uuid)
 on conflict do nothing;
@@ -3638,9 +3638,9 @@ delete from public.opciones where pregunta_id = '009bd9ec-d9ee-431f-8050-eaff873
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '009bd9ec-d9ee-431f-8050-eaff873d0468'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('74df8b71-15ff-42bb-8db3-7f71a96add52'::uuid, $pea0$5 días hábiles, solo con DNI y legajo.$pea0$, false, 1, $pea0$La legalización ministerial suma el trámite ante el Ministerio.$pea0$, null::int, null),
-  ('f21e1688-e1d8-4a6e-8688-962215f179a1'::uuid, $pea0$5 días hábiles del área más unos 90 días hábiles en el Ministerio, e indicás el país y la institución donde lo presenta.$pea0$, true, 2, $pea0$Son los plazos y datos del analítico con legalización ministerial.$pea0$, null::int, null),
-  ('c75d4055-6fac-48de-8fa0-732938f78f35'::uuid, $pea0$3 días hábiles, por Trámites.$pea0$, false, 3, $pea0$Va a Secretaría Académica.$pea0$, null::int, null)
+  ('74df8b71-15ff-42bb-8db3-7f71a96add52'::uuid, $pea0$5 días hábiles, solo con DNI y legajo.$pea0$, false, 3, $pea0$La legalización ministerial suma el trámite ante el Ministerio.$pea0$, null::int, null),
+  ('f21e1688-e1d8-4a6e-8688-962215f179a1'::uuid, $pea0$5 días hábiles del área más unos 90 días hábiles en el Ministerio, e indicás el país y la institución donde lo presenta.$pea0$, true, 1, $pea0$Son los plazos y datos del analítico con legalización ministerial.$pea0$, null::int, null),
+  ('c75d4055-6fac-48de-8fa0-732938f78f35'::uuid, $pea0$3 días hábiles, por Trámites.$pea0$, false, 2, $pea0$Va a Secretaría Académica.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '009bd9ec-d9ee-431f-8050-eaff873d0468'::uuid)
 on conflict do nothing;
@@ -3714,9 +3714,9 @@ delete from public.opciones where pregunta_id = '65680031-86ba-4cbb-8bea-882bff0
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '65680031-86ba-4cbb-8bea-882bff0a2081'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('fd4877a7-dd5b-4073-8a77-e196915fada6'::uuid, $pea0$Que impreso vale igual.$pea0$, false, 1, $pea0$Impreso pierde su validez como original digital.$pea0$, null::int, null),
-  ('52ac6043-95cc-450f-8c09-d2e5d1c6056d'::uuid, $pea0$Que al imprimirlo pierde la validez de original: tiene que compartirlo en formato digital.$pea0$, true, 2, $pea0$El certificado se emite digital y se comparte por medios digitales.$pea0$, null::int, null),
-  ('1936e744-fe23-46ae-8e80-6509af0df97f'::uuid, $pea0$Que tiene que pedir uno nuevo en papel sin ninguna nota.$pea0$, false, 3, $pea0$En papel solo con nota firmada y sellada por la institución.$pea0$, null::int, null)
+  ('fd4877a7-dd5b-4073-8a77-e196915fada6'::uuid, $pea0$Que impreso vale igual.$pea0$, false, 3, $pea0$Impreso pierde su validez como original digital.$pea0$, null::int, null),
+  ('52ac6043-95cc-450f-8c09-d2e5d1c6056d'::uuid, $pea0$Que al imprimirlo pierde la validez de original: tiene que compartirlo en formato digital.$pea0$, true, 1, $pea0$El certificado se emite digital y se comparte por medios digitales.$pea0$, null::int, null),
+  ('1936e744-fe23-46ae-8e80-6509af0df97f'::uuid, $pea0$Que tiene que pedir uno nuevo en papel sin ninguna nota.$pea0$, false, 2, $pea0$En papel solo con nota firmada y sellada por la institución.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '65680031-86ba-4cbb-8bea-882bff0a2081'::uuid)
 on conflict do nothing;
@@ -3790,9 +3790,9 @@ delete from public.opciones where pregunta_id = 'c2eccfc4-443c-464f-827c-1321930
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'c2eccfc4-443c-464f-827c-132193098017'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('7da68381-5cd3-4d8c-8258-607c2e4329b9'::uuid, $pea0$Nada: el sistema le asigna las materias solo.$pea0$, false, 1, $pea0$Sin regla, el estudiante sugiere las materias equivalentes.$pea0$, null::int, null),
-  ('06adc194-5efe-45f6-8225-9112ee782eb3'::uuid, $pea0$Elegir la materia de Siglo 21 que considera equivalente por los contenidos mínimos y adjuntar los programas legalizados; lo analiza un tutor.$pea0$, true, 2, $pea0$Es el proceso sin predictamen.$pea0$, null::int, null),
-  ('5084ed89-2fc3-42e9-8c7c-ec6e91bbe3f1'::uuid, $pea0$Pedirle al asesor que cargue las equivalencias.$pea0$, false, 3, $pea0$El trámite lo inicia el estudiante en el Portal.$pea0$, null::int, null)
+  ('7da68381-5cd3-4d8c-8258-607c2e4329b9'::uuid, $pea0$Nada: el sistema le asigna las materias solo.$pea0$, false, 3, $pea0$Sin regla, el estudiante sugiere las materias equivalentes.$pea0$, null::int, null),
+  ('06adc194-5efe-45f6-8225-9112ee782eb3'::uuid, $pea0$Elegir la materia de Siglo 21 que considera equivalente por los contenidos mínimos y adjuntar los programas legalizados; lo analiza un tutor.$pea0$, true, 1, $pea0$Es el proceso sin predictamen.$pea0$, null::int, null),
+  ('5084ed89-2fc3-42e9-8c7c-ec6e91bbe3f1'::uuid, $pea0$Pedirle al asesor que cargue las equivalencias.$pea0$, false, 2, $pea0$El trámite lo inicia el estudiante en el Portal.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'c2eccfc4-443c-464f-827c-132193098017'::uuid)
 on conflict do nothing;
@@ -3845,9 +3845,9 @@ delete from public.opciones where pregunta_id = '149598c2-2599-4dc2-87c4-affb6a2
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '149598c2-2599-4dc2-87c4-affb6a24f623'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('8ba0f201-27ae-40f2-899e-85aba2ebad81'::uuid, $pea0$Se quedan regulares igual.$pea0$, false, 1, $pea0$Sin la documentación en plazo, pierden la condición.$pea0$, null::int, null),
-  ('064868c8-d662-45cc-8e68-2b97dea460a5'::uuid, $pea0$Las materias, y las correlativas que haya cursado, quedan Libre.$pea0$, true, 2, $pea0$Es la consecuencia de no completar la documentación.$pea0$, null::int, null),
-  ('8345d102-8069-42d9-8221-b8b8a786241b'::uuid, $pea0$Se extiende el plazo automáticamente.$pea0$, false, 3, $pea0$No hay extensión automática.$pea0$, null::int, null)
+  ('8ba0f201-27ae-40f2-899e-85aba2ebad81'::uuid, $pea0$Se quedan regulares igual.$pea0$, false, 3, $pea0$Sin la documentación en plazo, pierden la condición.$pea0$, null::int, null),
+  ('064868c8-d662-45cc-8e68-2b97dea460a5'::uuid, $pea0$Las materias, y las correlativas que haya cursado, quedan Libre.$pea0$, true, 1, $pea0$Es la consecuencia de no completar la documentación.$pea0$, null::int, null),
+  ('8345d102-8069-42d9-8221-b8b8a786241b'::uuid, $pea0$Se extiende el plazo automáticamente.$pea0$, false, 2, $pea0$No hay extensión automática.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '149598c2-2599-4dc2-87c4-affb6a24f623'::uuid)
 on conflict do nothing;
@@ -3866,9 +3866,9 @@ delete from public.opciones where pregunta_id = '57a546cd-262b-4726-8802-60c7145
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '57a546cd-262b-4726-8802-60c71456fad7'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('4890e8cc-8829-4293-81bb-92725c8af0a2'::uuid, $pea0$Derivás a Equivalencias sin revisar nada.$pea0$, false, 1, $pea0$Antes de derivar se verifica el estado en las herramientas de seguimiento.$pea0$, null::int, null),
-  ('fa064015-e028-4ad6-855a-e673596fa583'::uuid, $pea0$Consultás el seguimiento por su DNI y le explicás que también lo ve en el Portal con su número de solicitud.$pea0$, true, 2, $pea0$Es la validación previa; solo después, si hace falta, se deriva.$pea0$, null::int, null),
-  ('3472d36e-390a-49d5-84a1-7b40069bbd2d'::uuid, $pea0$Le pedís que cargue un formulario nuevo.$pea0$, false, 3, $pea0$No hace falta un formulario nuevo para saber el estado.$pea0$, null::int, null)
+  ('4890e8cc-8829-4293-81bb-92725c8af0a2'::uuid, $pea0$Derivás a Equivalencias sin revisar nada.$pea0$, false, 3, $pea0$Antes de derivar se verifica el estado en las herramientas de seguimiento.$pea0$, null::int, null),
+  ('fa064015-e028-4ad6-855a-e673596fa583'::uuid, $pea0$Consultás el seguimiento por su DNI y le explicás que también lo ve en el Portal con su número de solicitud.$pea0$, true, 1, $pea0$Es la validación previa; solo después, si hace falta, se deriva.$pea0$, null::int, null),
+  ('3472d36e-390a-49d5-84a1-7b40069bbd2d'::uuid, $pea0$Le pedís que cargue un formulario nuevo.$pea0$, false, 2, $pea0$No hace falta un formulario nuevo para saber el estado.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '57a546cd-262b-4726-8802-60c71456fad7'::uuid)
 on conflict do nothing;
@@ -3921,9 +3921,9 @@ delete from public.opciones where pregunta_id = '5693d69d-9af3-4a20-8170-b6bdd3b
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '5693d69d-9af3-4a20-8170-b6bdd3b949fc'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('f25f52fe-063b-4aa9-86c0-063e5561dea2'::uuid, $pea0$Le creás un legajo nuevo para empezar de cero.$pea0$, false, 1, $pea0$Un legajo adicional puede impedir el traslado de las materias.$pea0$, null::int, null),
-  ('5363c4b4-b611-4ff8-8bf5-bcd89bea9bd0'::uuid, $pea0$Usás el legajo que ya existe: no hay que crear uno nuevo.$pea0$, true, 2, $pea0$Hay que evitar legajos duplicados.$pea0$, null::int, null),
-  ('cd97c7c9-2bcd-49d5-8c3a-48fb7cac3da3'::uuid, $pea0$Derivás a Admisión para que lo dupliquen.$pea0$, false, 3, $pea0$No corresponde duplicar el legajo.$pea0$, null::int, null)
+  ('f25f52fe-063b-4aa9-86c0-063e5561dea2'::uuid, $pea0$Le creás un legajo nuevo para empezar de cero.$pea0$, false, 2, $pea0$Un legajo adicional puede impedir el traslado de las materias.$pea0$, null::int, null),
+  ('5363c4b4-b611-4ff8-8bf5-bcd89bea9bd0'::uuid, $pea0$Usás el legajo que ya existe: no hay que crear uno nuevo.$pea0$, true, 3, $pea0$Hay que evitar legajos duplicados.$pea0$, null::int, null),
+  ('cd97c7c9-2bcd-49d5-8c3a-48fb7cac3da3'::uuid, $pea0$Derivás a Admisión para que lo dupliquen.$pea0$, false, 1, $pea0$No corresponde duplicar el legajo.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '5693d69d-9af3-4a20-8170-b6bdd3b949fc'::uuid)
 on conflict do nothing;
@@ -3942,9 +3942,9 @@ delete from public.opciones where pregunta_id = '29c09d34-fef0-41af-879a-a63e07a
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '29c09d34-fef0-41af-879a-a63e07a1ad1e'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('f5747e0e-e6ce-4d49-8d53-5a9299ecf992'::uuid, $pea0$Que no se reconoce.$pea0$, false, 1, $pea0$La ausencia en la matriz no significa que no se reconozca.$pea0$, null::int, null),
-  ('fe0c024d-fcc6-49ff-833d-184cbe1dcdcf'::uuid, $pea0$Que puede reconocerse sola si tiene el mismo código y nombre en las dos carreras: eso no figura en la matriz.$pea0$, true, 2, $pea0$Las materias de igual código y nombre se reconocen al crear el legajo de destino.$pea0$, null::int, null),
-  ('caac6199-661b-4c56-8562-7e2eb30215ce'::uuid, $pea0$Que hay que pedir un análisis de tutor.$pea0$, false, 3, $pea0$Primero se verifica si coincide el código y el nombre.$pea0$, null::int, null)
+  ('f5747e0e-e6ce-4d49-8d53-5a9299ecf992'::uuid, $pea0$Que no se reconoce.$pea0$, false, 2, $pea0$La ausencia en la matriz no significa que no se reconozca.$pea0$, null::int, null),
+  ('fe0c024d-fcc6-49ff-833d-184cbe1dcdcf'::uuid, $pea0$Que puede reconocerse sola si tiene el mismo código y nombre en las dos carreras: eso no figura en la matriz.$pea0$, true, 3, $pea0$Las materias de igual código y nombre se reconocen al crear el legajo de destino.$pea0$, null::int, null),
+  ('caac6199-661b-4c56-8562-7e2eb30215ce'::uuid, $pea0$Que hay que pedir un análisis de tutor.$pea0$, false, 1, $pea0$Primero se verifica si coincide el código y el nombre.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '29c09d34-fef0-41af-879a-a63e07a1ad1e'::uuid)
 on conflict do nothing;
@@ -3997,9 +3997,9 @@ delete from public.opciones where pregunta_id = '233daab9-843b-4f74-8a5f-010e225
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '233daab9-843b-4f74-8a5f-010e2259ccb4'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('0c637dcf-6887-478f-897c-5a3658bb26a6'::uuid, $pea0$Derivás "Inicio de trámite de titulación" a Operación Títulos.$pea0$, false, 1, $pea0$Ese ticket es solo si pasaron más de 15 días hábiles sin inicio.$pea0$, null::int, null),
-  ('0764663c-cf96-4e8e-88cc-a68008336e3a'::uuid, $pea0$Le explicás que el trámite arranca solo a los 15 días hábiles del egreso.$pea0$, true, 2, $pea0$El inicio es automático: no se pide por ticket.$pea0$, null::int, null),
-  ('69630e59-6c62-4b62-824b-af61cc56ebad'::uuid, $pea0$Le pedís que cargue la documentación por Digital Admin.$pea0$, false, 3, $pea0$Los egresados envían documentación por HubSpot, no por Digital Admin.$pea0$, null::int, null)
+  ('0c637dcf-6887-478f-897c-5a3658bb26a6'::uuid, $pea0$Derivás "Inicio de trámite de titulación" a Operación Títulos.$pea0$, false, 2, $pea0$Ese ticket es solo si pasaron más de 15 días hábiles sin inicio.$pea0$, null::int, null),
+  ('0764663c-cf96-4e8e-88cc-a68008336e3a'::uuid, $pea0$Le explicás que el trámite arranca solo a los 15 días hábiles del egreso.$pea0$, true, 3, $pea0$El inicio es automático: no se pide por ticket.$pea0$, null::int, null),
+  ('69630e59-6c62-4b62-824b-af61cc56ebad'::uuid, $pea0$Le pedís que cargue la documentación por Digital Admin.$pea0$, false, 1, $pea0$Los egresados envían documentación por HubSpot, no por Digital Admin.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '233daab9-843b-4f74-8a5f-010e2259ccb4'::uuid)
 on conflict do nothing;
@@ -4018,9 +4018,9 @@ delete from public.opciones where pregunta_id = '1fa59819-c382-4652-8c98-235379b
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '1fa59819-c382-4652-8c98-235379b3caa0'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('f08978fc-c9c3-49bc-89b4-30e007523dd7'::uuid, $pea0$Que tiene que empezar el trámite de nuevo.$pea0$, false, 1, $pea0$No hace falta reiniciar el trámite.$pea0$, null::int, null),
-  ('e7aaa54c-6384-42c9-893f-8be4f49cc3e6'::uuid, $pea0$Que la Universidad rectifica los datos que observó el Ministerio.$pea0$, true, 2, $pea0$Es la respuesta para Rechazado, Observado o Anulado.$pea0$, null::int, null),
-  ('1544d142-ad72-4417-84e5-bab403ed94ab'::uuid, $pea0$Que el título ya está listo para retirar.$pea0$, false, 3, $pea0$Observado no significa disponible.$pea0$, null::int, null)
+  ('f08978fc-c9c3-49bc-89b4-30e007523dd7'::uuid, $pea0$Que tiene que empezar el trámite de nuevo.$pea0$, false, 2, $pea0$No hace falta reiniciar el trámite.$pea0$, null::int, null),
+  ('e7aaa54c-6384-42c9-893f-8be4f49cc3e6'::uuid, $pea0$Que la Universidad rectifica los datos que observó el Ministerio.$pea0$, true, 3, $pea0$Es la respuesta para Rechazado, Observado o Anulado.$pea0$, null::int, null),
+  ('1544d142-ad72-4417-84e5-bab403ed94ab'::uuid, $pea0$Que el título ya está listo para retirar.$pea0$, false, 1, $pea0$Observado no significa disponible.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '1fa59819-c382-4652-8c98-235379b3caa0'::uuid)
 on conflict do nothing;
@@ -4073,9 +4073,9 @@ delete from public.opciones where pregunta_id = 'f9bdcbad-d3e7-4a95-8318-c89ab20
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'f9bdcbad-d3e7-4a95-8318-c89ab207e7fb'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('8a3ba78c-139a-4416-8327-b0e50735237c'::uuid, $pea0$No: primero tiene que aprobar la Práctica Solidaria.$pea0$, false, 1, $pea0$La Práctica Solidaria no es requisito para el intermedio.$pea0$, null::int, null),
-  ('83e71c3c-c185-4c70-8125-5782e207e3d9'::uuid, $pea0$Sí, si además tiene Inglés, el EFIP I (si es a distancia), la tasa pagada y el legajo completo.$pea0$, true, 2, $pea0$Son los requisitos del título intermedio.$pea0$, null::int, null),
-  ('145bdef4-531c-4753-8d0a-b5941f0808ae'::uuid, $pea0$Sí, sin ningún otro requisito.$pea0$, false, 3, $pea0$También hacen falta la tasa y el legajo completo.$pea0$, null::int, null)
+  ('8a3ba78c-139a-4416-8327-b0e50735237c'::uuid, $pea0$No: primero tiene que aprobar la Práctica Solidaria.$pea0$, false, 2, $pea0$La Práctica Solidaria no es requisito para el intermedio.$pea0$, null::int, null),
+  ('83e71c3c-c185-4c70-8125-5782e207e3d9'::uuid, $pea0$Sí, si además tiene Inglés, el EFIP I (si es a distancia), la tasa pagada y el legajo completo.$pea0$, true, 3, $pea0$Son los requisitos del título intermedio.$pea0$, null::int, null),
+  ('145bdef4-531c-4753-8d0a-b5941f0808ae'::uuid, $pea0$Sí, sin ningún otro requisito.$pea0$, false, 1, $pea0$También hacen falta la tasa y el legajo completo.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'f9bdcbad-d3e7-4a95-8318-c89ab207e7fb'::uuid)
 on conflict do nothing;
@@ -4094,9 +4094,9 @@ delete from public.opciones where pregunta_id = 'dfd445f5-5a44-4dd4-8626-f33833b
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'dfd445f5-5a44-4dd4-8626-f33833b5c451'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('838fc4d8-b12c-430f-8183-19825586476f'::uuid, $pea0$A Trámites, como certificado.$pea0$, false, 1, $pea0$El título intermedio no es un certificado.$pea0$, null::int, null),
-  ('96c3642b-0d5f-4eab-82b1-663f3bf4075c'::uuid, $pea0$A Operación Títulos, tipificación "Título Intermedio", con DNI y legajo.$pea0$, true, 2, $pea0$Es la derivación del título intermedio.$pea0$, null::int, null),
-  ('e41cd0aa-8173-439a-87b3-bcae04a58846'::uuid, $pea0$A Secretaría Académica, como analítico.$pea0$, false, 3, $pea0$Va a Operación Títulos.$pea0$, null::int, null)
+  ('838fc4d8-b12c-430f-8183-19825586476f'::uuid, $pea0$A Trámites, como certificado.$pea0$, false, 3, $pea0$El título intermedio no es un certificado.$pea0$, null::int, null),
+  ('96c3642b-0d5f-4eab-82b1-663f3bf4075c'::uuid, $pea0$A Operación Títulos, tipificación "Título Intermedio", con DNI y legajo.$pea0$, true, 1, $pea0$Es la derivación del título intermedio.$pea0$, null::int, null),
+  ('e41cd0aa-8173-439a-87b3-bcae04a58846'::uuid, $pea0$A Secretaría Académica, como analítico.$pea0$, false, 2, $pea0$Va a Operación Títulos.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'dfd445f5-5a44-4dd4-8626-f33833b5c451'::uuid)
 on conflict do nothing;
@@ -4149,9 +4149,9 @@ delete from public.opciones where pregunta_id = '5a40997c-b8fa-4314-8fde-34d0e21
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '5a40997c-b8fa-4314-8fde-34d0e21c190b'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('c02a1e96-c285-49fc-8e63-07a0168a177d'::uuid, $pea0$Sí: con SIDCer finalizado alcanza.$pea0$, false, 1, $pea0$No es suficiente con SIDCer.$pea0$, null::int, null),
-  ('6f2e9cfe-79b2-4cc8-82f3-67e108c73106'::uuid, $pea0$No: para el envío, SGU tiene que figurar "Título Disponible para Retirar/Enviar".$pea0$, true, 2, $pea0$Es la validación obligatoria previa.$pea0$, null::int, null),
-  ('a4086dd0-1cac-4da8-851c-331532ccce77'::uuid, $pea0$Sí, pero a Operación Títulos.$pea0$, false, 3, $pea0$El envío va a Correo, y solo con SGU disponible.$pea0$, null::int, null)
+  ('c02a1e96-c285-49fc-8e63-07a0168a177d'::uuid, $pea0$Sí: con SIDCer finalizado alcanza.$pea0$, false, 3, $pea0$No es suficiente con SIDCer.$pea0$, null::int, null),
+  ('6f2e9cfe-79b2-4cc8-82f3-67e108c73106'::uuid, $pea0$No: para el envío, SGU tiene que figurar "Título Disponible para Retirar/Enviar".$pea0$, true, 1, $pea0$Es la validación obligatoria previa.$pea0$, null::int, null),
+  ('a4086dd0-1cac-4da8-851c-331532ccce77'::uuid, $pea0$Sí, pero a Operación Títulos.$pea0$, false, 2, $pea0$El envío va a Correo, y solo con SGU disponible.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '5a40997c-b8fa-4314-8fde-34d0e21c190b'::uuid)
 on conflict do nothing;
@@ -4246,9 +4246,9 @@ delete from public.opciones where pregunta_id = 'fa6fbbc9-f121-473f-829b-619d038
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'fa6fbbc9-f121-473f-829b-619d0387521f'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('eaa9b2b2-1d76-448f-8d82-18243a37d63c'::uuid, $pea0$Sí, como "Visado Analítico".$pea0$, false, 1, $pea0$A Operación Títulos solo van los reclamos del visado documental.$pea0$, null::int, null),
-  ('642eae3f-2669-45fb-8a97-487bfcbe96a2'::uuid, $pea0$No: el visado de biblioteca se ve con su área.$pea0$, true, 2, $pea0$Cada visado, salvo el documental, se gestiona con el área correspondiente.$pea0$, null::int, null),
-  ('340238c8-8279-4a12-8ae1-5658a7e0e846'::uuid, $pea0$Sí, como "Estado de Títulos".$pea0$, false, 3, $pea0$Esa tipificación es para el estado del título.$pea0$, null::int, null)
+  ('eaa9b2b2-1d76-448f-8d82-18243a37d63c'::uuid, $pea0$Sí, como "Visado Analítico".$pea0$, false, 3, $pea0$A Operación Títulos solo van los reclamos del visado documental.$pea0$, null::int, null),
+  ('642eae3f-2669-45fb-8a97-487bfcbe96a2'::uuid, $pea0$No: el visado de biblioteca se ve con su área.$pea0$, true, 1, $pea0$Cada visado, salvo el documental, se gestiona con el área correspondiente.$pea0$, null::int, null),
+  ('340238c8-8279-4a12-8ae1-5658a7e0e846'::uuid, $pea0$Sí, como "Estado de Títulos".$pea0$, false, 2, $pea0$Esa tipificación es para el estado del título.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'fa6fbbc9-f121-473f-829b-619d0387521f'::uuid)
 on conflict do nothing;
@@ -4377,9 +4377,9 @@ delete from public.opciones where pregunta_id = '680fd940-8437-47c7-8368-df16775
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '680fd940-8437-47c7-8368-df167758f62a'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('591354d9-2a61-48e9-8dda-0cce2991a72c'::uuid, $pea0$Sí: alcanza con el promedio.$pea0$, false, 1, $pea0$También hace falta la regularidad mínima.$pea0$, null::int, null),
-  ('1d9eb0a7-3af8-4ace-8ab7-50552176b38a'::uuid, $pea0$No: necesita al menos 2 materias aprobadas en el período anterior.$pea0$, true, 2, $pea0$Es la regularidad mínima de la beca.$pea0$, null::int, null),
-  ('4746fcfa-431b-480a-8cba-be35f8d4856f'::uuid, $pea0$Sí, si paga la diferencia.$pea0$, false, 3, $pea0$No es una cuestión de pago.$pea0$, null::int, null)
+  ('591354d9-2a61-48e9-8dda-0cce2991a72c'::uuid, $pea0$Sí: alcanza con el promedio.$pea0$, false, 2, $pea0$También hace falta la regularidad mínima.$pea0$, null::int, null),
+  ('1d9eb0a7-3af8-4ace-8ab7-50552176b38a'::uuid, $pea0$No: necesita al menos 2 materias aprobadas en el período anterior.$pea0$, true, 3, $pea0$Es la regularidad mínima de la beca.$pea0$, null::int, null),
+  ('4746fcfa-431b-480a-8cba-be35f8d4856f'::uuid, $pea0$Sí, si paga la diferencia.$pea0$, false, 1, $pea0$No es una cuestión de pago.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '680fd940-8437-47c7-8368-df167758f62a'::uuid)
 on conflict do nothing;
@@ -4398,9 +4398,9 @@ delete from public.opciones where pregunta_id = '478f0f6f-e34b-49c1-8822-ed019bf
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '478f0f6f-e34b-49c1-8822-ed019bfcdea4'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('7bcbb271-8f53-40e2-86fa-516ea10c6edf'::uuid, $pea0$4 horas por semana.$pea0$, false, 1, $pea0$Eso corresponde a la beca del 30 %.$pea0$, null::int, null),
-  ('c80d20c1-e8c0-487c-8b73-e97e55239d16'::uuid, $pea0$8 horas por semana, sin relación laboral.$pea0$, true, 2, $pea0$Es lo que corresponde al 50 %.$pea0$, null::int, null),
-  ('060ff8dc-a94e-4358-8eac-559be3b44051'::uuid, $pea0$Ninguna: es solo un descuento.$pea0$, false, 3, $pea0$Las becas académicas y económicas tienen horas de retribución.$pea0$, null::int, null)
+  ('7bcbb271-8f53-40e2-86fa-516ea10c6edf'::uuid, $pea0$4 horas por semana.$pea0$, false, 2, $pea0$Eso corresponde a la beca del 30 %.$pea0$, null::int, null),
+  ('c80d20c1-e8c0-487c-8b73-e97e55239d16'::uuid, $pea0$8 horas por semana, sin relación laboral.$pea0$, true, 3, $pea0$Es lo que corresponde al 50 %.$pea0$, null::int, null),
+  ('060ff8dc-a94e-4358-8eac-559be3b44051'::uuid, $pea0$Ninguna: es solo un descuento.$pea0$, false, 1, $pea0$Las becas académicas y económicas tienen horas de retribución.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '478f0f6f-e34b-49c1-8822-ed019bfcdea4'::uuid)
 on conflict do nothing;
@@ -4474,9 +4474,9 @@ delete from public.opciones where pregunta_id = 'b764285c-b4d2-4b2a-8ea5-759ddbd
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'b764285c-b4d2-4b2a-8ea5-759ddbd510d1'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('65fe8768-8162-44dd-8c91-0d0b9a5be825'::uuid, $pea0$Que ya tenga todas las materias cargadas en el nuevo legajo.$pea0$, false, 1, $pea0$No hace falta que estén impactadas todavía.$pea0$, null::int, null),
-  ('b5904723-146b-4825-8686-248a67ba379a'::uuid, $pea0$Que haya iniciado las equivalencias de doble titulación.$pea0$, true, 2, $pea0$Sin ese trámite iniciado no corresponde.$pea0$, null::int, null),
-  ('416a2136-7315-4dc0-8e22-7fb0950e87b9'::uuid, $pea0$Que haya egresado de la primera carrera.$pea0$, false, 3, $pea0$Si ya egresó, corresponde el de segunda carrera.$pea0$, null::int, null)
+  ('65fe8768-8162-44dd-8c91-0d0b9a5be825'::uuid, $pea0$Que ya tenga todas las materias cargadas en el nuevo legajo.$pea0$, false, 2, $pea0$No hace falta que estén impactadas todavía.$pea0$, null::int, null),
+  ('b5904723-146b-4825-8686-248a67ba379a'::uuid, $pea0$Que haya iniciado las equivalencias de doble titulación.$pea0$, true, 3, $pea0$Sin ese trámite iniciado no corresponde.$pea0$, null::int, null),
+  ('416a2136-7315-4dc0-8e22-7fb0950e87b9'::uuid, $pea0$Que haya egresado de la primera carrera.$pea0$, false, 1, $pea0$Si ya egresó, corresponde el de segunda carrera.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'b764285c-b4d2-4b2a-8ea5-759ddbd510d1'::uuid)
 on conflict do nothing;
@@ -4550,9 +4550,9 @@ delete from public.opciones where pregunta_id = 'ac0ed75d-22d2-4b3e-8fdc-3de84e3
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'ac0ed75d-22d2-4b3e-8fdc-3de84e3ebbad'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('9d64875f-644c-4894-8990-207decb7ceff'::uuid, $pea0$Sí: tiene el promedio.$pea0$, false, 1, $pea0$También cuenta la cantidad de materias.$pea0$, null::int, null),
-  ('4cbb8a57-d089-44df-87d2-cfc2c59ad6c8'::uuid, $pea0$No: tienen que quedarle como máximo 2 materias por cursar.$pea0$, true, 2, $pea0$Es el motivo "adeudar más de dos materias".$pea0$, null::int, null),
-  ('c76af129-4e20-4465-88c8-d9a2f99e4457'::uuid, $pea0$Sí, pero solo el 15 %.$pea0$, false, 3, $pea0$No hay un porcentaje reducido.$pea0$, null::int, null)
+  ('9d64875f-644c-4894-8990-207decb7ceff'::uuid, $pea0$Sí: tiene el promedio.$pea0$, false, 3, $pea0$También cuenta la cantidad de materias.$pea0$, null::int, null),
+  ('4cbb8a57-d089-44df-87d2-cfc2c59ad6c8'::uuid, $pea0$No: tienen que quedarle como máximo 2 materias por cursar.$pea0$, true, 1, $pea0$Es el motivo "adeudar más de dos materias".$pea0$, null::int, null),
+  ('c76af129-4e20-4465-88c8-d9a2f99e4457'::uuid, $pea0$Sí, pero solo el 15 %.$pea0$, false, 2, $pea0$No hay un porcentaje reducido.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'ac0ed75d-22d2-4b3e-8fdc-3de84e3ebbad'::uuid)
 on conflict do nothing;
@@ -4605,9 +4605,9 @@ delete from public.opciones where pregunta_id = '70d7cdca-3dcc-4ace-8a58-7a0a8f6
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '70d7cdca-3dcc-4ace-8a58-7a0a8f6f811a'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('fd32abc6-6b8c-487a-89e3-22fb3fa7133d'::uuid, $pea0$Lo inscribís por excepción: seguro se las otorgan.$pea0$, false, 1, $pea0$No se inscribe asumiendo que se otorgarán.$pea0$, null::int, null),
-  ('e9eafae5-a244-4933-8b43-2a7980040e0e'::uuid, $pea0$Le explicás que primero tiene que terminar el trámite de equivalencias.$pea0$, true, 2, $pea0$Con equivalencias pendientes no hay excepción.$pea0$, null::int, null),
-  ('820d3464-71ce-46f1-8cf7-30a7e1bb8c8b'::uuid, $pea0$Derivás a Operativo SOA.$pea0$, false, 3, $pea0$No corresponde mientras esté pendiente.$pea0$, null::int, null)
+  ('fd32abc6-6b8c-487a-89e3-22fb3fa7133d'::uuid, $pea0$Lo inscribís por excepción: seguro se las otorgan.$pea0$, false, 3, $pea0$No se inscribe asumiendo que se otorgarán.$pea0$, null::int, null),
+  ('e9eafae5-a244-4933-8b43-2a7980040e0e'::uuid, $pea0$Le explicás que primero tiene que terminar el trámite de equivalencias.$pea0$, true, 1, $pea0$Con equivalencias pendientes no hay excepción.$pea0$, null::int, null),
+  ('820d3464-71ce-46f1-8cf7-30a7e1bb8c8b'::uuid, $pea0$Derivás a Operativo SOA.$pea0$, false, 2, $pea0$No corresponde mientras esté pendiente.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '70d7cdca-3dcc-4ace-8a58-7a0a8f6f811a'::uuid)
 on conflict do nothing;
@@ -4626,9 +4626,9 @@ delete from public.opciones where pregunta_id = '5f1517c1-b0c4-4c2c-8188-e83a652
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '5f1517c1-b0c4-4c2c-8188-e83a652136e6'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('5bd5515d-52be-4ab7-832d-6d62a85162b3'::uuid, $pea0$Le decís que espere al próximo período.$pea0$, false, 1, $pea0$Si cumple todo y hay apertura, se puede gestionar.$pea0$, null::int, null),
-  ('a18e5490-0a79-4d12-8179-b27323a52216'::uuid, $pea0$Derivás a Gestiones N2 como "Inscripción por excepción a materias", con DNI, legajo y código de materia.$pea0$, true, 2, $pea0$Tarda 3 días hábiles.$pea0$, null::int, null),
-  ('9b32585c-f2eb-4bfa-8b1e-aae9e5374dd4'::uuid, $pea0$Le pedís que pague otro ticket.$pea0$, false, 3, $pea0$El pago ya está validado.$pea0$, null::int, null)
+  ('5bd5515d-52be-4ab7-832d-6d62a85162b3'::uuid, $pea0$Le decís que espere al próximo período.$pea0$, false, 3, $pea0$Si cumple todo y hay apertura, se puede gestionar.$pea0$, null::int, null),
+  ('a18e5490-0a79-4d12-8179-b27323a52216'::uuid, $pea0$Derivás a Gestiones N2 como "Inscripción por excepción a materias", con DNI, legajo y código de materia.$pea0$, true, 1, $pea0$Tarda 3 días hábiles.$pea0$, null::int, null),
+  ('9b32585c-f2eb-4bfa-8b1e-aae9e5374dd4'::uuid, $pea0$Le pedís que pague otro ticket.$pea0$, false, 2, $pea0$El pago ya está validado.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '5f1517c1-b0c4-4c2c-8188-e83a652136e6'::uuid)
 on conflict do nothing;
@@ -4702,9 +4702,9 @@ delete from public.opciones where pregunta_id = 'e2a0ecff-173c-4925-8488-9c2078c
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'e2a0ecff-173c-4925-8488-9c2078cd52d5'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('bdccb8ff-2188-4aa3-8d66-f6ec6fd745a3'::uuid, $pea0$Derivás a Operativo SOA.$pea0$, false, 1, $pea0$No corresponde derivar.$pea0$, null::int, null),
-  ('8a8411b6-e99f-4c46-8709-57ec2d6bd955'::uuid, $pea0$Le explicás el paso a paso en el Portal y creás la tipificación solo para dejar registro.$pea0$, true, 2, $pea0$La renuncia es autogestiva.$pea0$, null::int, null),
-  ('cf664723-46a2-44e2-8c7d-58f7140fe74e'::uuid, $pea0$La das de baja vos desde SGU.$pea0$, false, 3, $pea0$La hace el estudiante desde su Portal.$pea0$, null::int, null)
+  ('bdccb8ff-2188-4aa3-8d66-f6ec6fd745a3'::uuid, $pea0$Derivás a Operativo SOA.$pea0$, false, 2, $pea0$No corresponde derivar.$pea0$, null::int, null),
+  ('8a8411b6-e99f-4c46-8709-57ec2d6bd955'::uuid, $pea0$Le explicás el paso a paso en el Portal y creás la tipificación solo para dejar registro.$pea0$, true, 3, $pea0$La renuncia es autogestiva.$pea0$, null::int, null),
+  ('cf664723-46a2-44e2-8c7d-58f7140fe74e'::uuid, $pea0$La das de baja vos desde SGU.$pea0$, false, 1, $pea0$La hace el estudiante desde su Portal.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'e2a0ecff-173c-4925-8488-9c2078cd52d5'::uuid)
 on conflict do nothing;
@@ -4757,9 +4757,9 @@ delete from public.opciones where pregunta_id = '74b75f5e-3b85-4424-8314-c3ed9ec
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '74b75f5e-3b85-4424-8314-c3ed9ec1d3d6'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('b6765c64-9ff8-4df7-86df-2e150bdd0c81'::uuid, $pea0$Derivás enseguida a Operativo SOA.$pea0$, false, 1, $pea0$No corresponde pedir un reproceso anticipado.$pea0$, null::int, null),
-  ('bd101b91-d5af-4de5-80c6-01e378758136'::uuid, $pea0$Que el reproceso automático tarda 72 horas desde el fin del cursado.$pea0$, true, 2, $pea0$Recién después, si no cambió, se deriva.$pea0$, null::int, null),
-  ('ee547269-8b7a-4a28-8f81-8a499beac8b8'::uuid, $pea0$Que lo pida a SGEA.$pea0$, false, 3, $pea0$SGEA solo para el reproceso de Idioma.$pea0$, null::int, null)
+  ('b6765c64-9ff8-4df7-86df-2e150bdd0c81'::uuid, $pea0$Derivás enseguida a Operativo SOA.$pea0$, false, 3, $pea0$No corresponde pedir un reproceso anticipado.$pea0$, null::int, null),
+  ('bd101b91-d5af-4de5-80c6-01e378758136'::uuid, $pea0$Que el reproceso automático tarda 72 horas desde el fin del cursado.$pea0$, true, 1, $pea0$Recién después, si no cambió, se deriva.$pea0$, null::int, null),
+  ('ee547269-8b7a-4a28-8f81-8a499beac8b8'::uuid, $pea0$Que lo pida a SGEA.$pea0$, false, 2, $pea0$SGEA solo para el reproceso de Idioma.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '74b75f5e-3b85-4424-8314-c3ed9ec1d3d6'::uuid)
 on conflict do nothing;
@@ -4833,9 +4833,9 @@ delete from public.opciones where pregunta_id = 'b7477cb2-4e4a-4535-83c8-0028faf
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'b7477cb2-4e4a-4535-83c8-0028fafe543e'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('3d546362-60c2-4204-8109-01ae5b0d4a53'::uuid, $pea0$Derivás a SGEA como demora en respuesta.$pea0$, false, 1, $pea0$El reclamo se gestiona solo si escribió por la mensajería del Aula.$pea0$, null::int, null),
-  ('e76d92d9-8f3b-414e-8ff6-80b9a63af0c7'::uuid, $pea0$Le explicás que escriba por la mensajería del Aula Virtual, que es el canal oficial.$pea0$, true, 2, $pea0$Por otros medios no corresponde la tipificación.$pea0$, null::int, null),
-  ('07b71a96-4475-4fa3-81ed-67addbf6febe'::uuid, $pea0$Le das el teléfono del docente.$pea0$, false, 3, $pea0$El contacto es por el Aula Virtual.$pea0$, null::int, null)
+  ('3d546362-60c2-4204-8109-01ae5b0d4a53'::uuid, $pea0$Derivás a SGEA como demora en respuesta.$pea0$, false, 2, $pea0$El reclamo se gestiona solo si escribió por la mensajería del Aula.$pea0$, null::int, null),
+  ('e76d92d9-8f3b-414e-8ff6-80b9a63af0c7'::uuid, $pea0$Le explicás que escriba por la mensajería del Aula Virtual, que es el canal oficial.$pea0$, true, 3, $pea0$Por otros medios no corresponde la tipificación.$pea0$, null::int, null),
+  ('07b71a96-4475-4fa3-81ed-67addbf6febe'::uuid, $pea0$Le das el teléfono del docente.$pea0$, false, 1, $pea0$El contacto es por el Aula Virtual.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'b7477cb2-4e4a-4535-83c8-0028fafe543e'::uuid)
 on conflict do nothing;
@@ -4854,9 +4854,9 @@ delete from public.opciones where pregunta_id = '2b56dd48-8d2a-43a5-8348-07862c8
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '2b56dd48-8d2a-43a5-8348-07862c82508a'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('7c321de5-bca5-40fb-8e9c-2c36937745d8'::uuid, $pea0$Como "Demora en corrección de trabajo práctico".$pea0$, false, 1, $pea0$Esa es para el TP sin corregir ni calificar.$pea0$, null::int, null),
-  ('af869af2-a40a-4a2e-8bf4-5432e832808c'::uuid, $pea0$Como "Carga de nota TP con corrección docente", explicando que falta la devolución.$pea0$, true, 2, $pea0$Es la revisión de calificación.$pea0$, null::int, null),
-  ('fbd853e8-61c2-494b-833d-b847e408e289'::uuid, $pea0$No se deriva: ya tiene nota.$pea0$, false, 3, $pea0$La falta de devolución se puede reclamar.$pea0$, null::int, null)
+  ('7c321de5-bca5-40fb-8e9c-2c36937745d8'::uuid, $pea0$Como "Demora en corrección de trabajo práctico".$pea0$, false, 3, $pea0$Esa es para el TP sin corregir ni calificar.$pea0$, null::int, null),
+  ('af869af2-a40a-4a2e-8bf4-5432e832808c'::uuid, $pea0$Como "Carga de nota TP con corrección docente", explicando que falta la devolución.$pea0$, true, 1, $pea0$Es la revisión de calificación.$pea0$, null::int, null),
+  ('fbd853e8-61c2-494b-833d-b847e408e289'::uuid, $pea0$No se deriva: ya tiene nota.$pea0$, false, 2, $pea0$La falta de devolución se puede reclamar.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '2b56dd48-8d2a-43a5-8348-07862c82508a'::uuid)
 on conflict do nothing;
@@ -4930,9 +4930,9 @@ delete from public.opciones where pregunta_id = '5e4d1802-3b27-4b41-8d68-935ad09
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '5e4d1802-3b27-4b41-8d68-935ad093c135'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('eac04ce0-94fd-47ef-82a7-94e57352564e'::uuid, $pea0$Lo conserva para el próximo cursado.$pea0$, false, 1, $pea0$El progreso no se conserva al recursar.$pea0$, null::int, null),
-  ('6d0e496c-5aa6-4c6a-8f75-5ed70e4f64de'::uuid, $pea0$Empieza de cero al volver a cursar.$pea0$, true, 2, $pea0$Pasa si vence el año, los 18 meses o las 3 oportunidades.$pea0$, null::int, null),
-  ('a49656ac-eb62-4132-883c-4c1b60bb852f'::uuid, $pea0$Rinde directamente el final.$pea0$, false, 3, $pea0$Sin regularidad no puede rendir el final.$pea0$, null::int, null)
+  ('eac04ce0-94fd-47ef-82a7-94e57352564e'::uuid, $pea0$Lo conserva para el próximo cursado.$pea0$, false, 3, $pea0$El progreso no se conserva al recursar.$pea0$, null::int, null),
+  ('6d0e496c-5aa6-4c6a-8f75-5ed70e4f64de'::uuid, $pea0$Empieza de cero al volver a cursar.$pea0$, true, 1, $pea0$Pasa si vence el año, los 18 meses o las 3 oportunidades.$pea0$, null::int, null),
+  ('a49656ac-eb62-4132-883c-4c1b60bb852f'::uuid, $pea0$Rinde directamente el final.$pea0$, false, 2, $pea0$Sin regularidad no puede rendir el final.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '5e4d1802-3b27-4b41-8d68-935ad093c135'::uuid)
 on conflict do nothing;
@@ -4985,9 +4985,9 @@ delete from public.opciones where pregunta_id = '8a372d72-4e42-4670-8af0-9a1bb00
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '8a372d72-4e42-4670-8af0-9a1bb00aad91'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('23ee1c10-9800-4ac1-8554-383e271e6a29'::uuid, $pea0$Derivás a SGEA la rehabilitación.$pea0$, false, 1, $pea0$Estar disconforme con el nivel no es motivo.$pea0$, null::int, null),
-  ('436d347d-c952-4d2b-80a0-7bc814842ee3'::uuid, $pea0$Le explicás que solo se rehabilita por un problema técnico acreditable.$pea0$, true, 2, $pea0$Por otras causas no corresponde.$pea0$, null::int, null),
-  ('7b254ece-d36d-4ce5-8f0d-656d52632542'::uuid, $pea0$Le decís que lo vuelva a hacer él solo.$pea0$, false, 3, $pea0$Se hace una sola vez por licencia.$pea0$, null::int, null)
+  ('23ee1c10-9800-4ac1-8554-383e271e6a29'::uuid, $pea0$Derivás a SGEA la rehabilitación.$pea0$, false, 2, $pea0$Estar disconforme con el nivel no es motivo.$pea0$, null::int, null),
+  ('436d347d-c952-4d2b-80a0-7bc814842ee3'::uuid, $pea0$Le explicás que solo se rehabilita por un problema técnico acreditable.$pea0$, true, 3, $pea0$Por otras causas no corresponde.$pea0$, null::int, null),
+  ('7b254ece-d36d-4ce5-8f0d-656d52632542'::uuid, $pea0$Le decís que lo vuelva a hacer él solo.$pea0$, false, 1, $pea0$Se hace una sola vez por licencia.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '8a372d72-4e42-4670-8af0-9a1bb00aad91'::uuid)
 on conflict do nothing;
@@ -5006,9 +5006,9 @@ delete from public.opciones where pregunta_id = '05f95acb-da80-4390-81dc-47a4c8b
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '05f95acb-da80-4390-81dc-47a4c8be5c6c'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('ce7ae416-8eb7-4073-853c-aa1db25f6724'::uuid, $pea0$A Gestiones N2 como error de plataforma.$pea0$, false, 1, $pea0$No es un error de la plataforma.$pea0$, null::int, null),
-  ('6592de80-1244-4a2d-8661-7aceb2db9a0f'::uuid, $pea0$A Operativo SOA como "Condición de materia idiomas", con las capturas de SGU y de los niveles o del TP1.$pea0$, true, 2, $pea0$Es la gestión de condición, y sin capturas no se recibe.$pea0$, null::int, null),
-  ('4a5585de-a691-4b29-8107-0acbc275fb83'::uuid, $pea0$A SGEA como rehabilitación.$pea0$, false, 3, $pea0$No tiene que ver con el Placement Test.$pea0$, null::int, null)
+  ('ce7ae416-8eb7-4073-853c-aa1db25f6724'::uuid, $pea0$A Gestiones N2 como error de plataforma.$pea0$, false, 2, $pea0$No es un error de la plataforma.$pea0$, null::int, null),
+  ('6592de80-1244-4a2d-8661-7aceb2db9a0f'::uuid, $pea0$A Operativo SOA como "Condición de materia idiomas", con las capturas de SGU y de los niveles o del TP1.$pea0$, true, 3, $pea0$Es la gestión de condición, y sin capturas no se recibe.$pea0$, null::int, null),
+  ('4a5585de-a691-4b29-8107-0acbc275fb83'::uuid, $pea0$A SGEA como rehabilitación.$pea0$, false, 1, $pea0$No tiene que ver con el Placement Test.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '05f95acb-da80-4390-81dc-47a4c8be5c6c'::uuid)
 on conflict do nothing;
@@ -5082,9 +5082,9 @@ delete from public.opciones where pregunta_id = '22298870-7c68-4adf-8c0d-d23072f
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '22298870-7c68-4adf-8c0d-d23072fc2c77'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('0533cba3-1b72-4861-8343-1ca687f63215'::uuid, $pea0$Aprobada igual.$pea0$, false, 1, $pea0$Necesita las correlativas aprobadas.$pea0$, null::int, null),
-  ('c1f2b4e0-559a-446e-89fc-2a80c1828db3'::uuid, $pea0$Regular por hasta 18 meses.$pea0$, true, 2, $pea0$Si no aprueba la correlativa en ese plazo, queda libre.$pea0$, null::int, null),
-  ('698558bb-3786-46bb-8a99-ff40c9f563b6'::uuid, $pea0$Libre de inmediato.$pea0$, false, 3, $pea0$Primero tiene 18 meses para aprobar la correlativa.$pea0$, null::int, null)
+  ('0533cba3-1b72-4861-8343-1ca687f63215'::uuid, $pea0$Aprobada igual.$pea0$, false, 3, $pea0$Necesita las correlativas aprobadas.$pea0$, null::int, null),
+  ('c1f2b4e0-559a-446e-89fc-2a80c1828db3'::uuid, $pea0$Regular por hasta 18 meses.$pea0$, true, 1, $pea0$Si no aprueba la correlativa en ese plazo, queda libre.$pea0$, null::int, null),
+  ('698558bb-3786-46bb-8a99-ff40c9f563b6'::uuid, $pea0$Libre de inmediato.$pea0$, false, 2, $pea0$Primero tiene 18 meses para aprobar la correlativa.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '22298870-7c68-4adf-8c0d-d23072fc2c77'::uuid)
 on conflict do nothing;
@@ -5137,9 +5137,9 @@ delete from public.opciones where pregunta_id = '30cda9b7-7901-4ee0-83d5-5d0b753
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '30cda9b7-7901-4ee0-83d5-5d0b753c85d8'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('e5ff6e57-18b7-49cf-8c02-3b23b44fc497'::uuid, $pea0$Derivás el caso a Práctica Profesional.$pea0$, false, 1, $pea0$Se deriva recién pasados 10 días hábiles.$pea0$, null::int, null),
-  ('40a0eaf4-e0c4-44ed-847f-16f51de0e7d5'::uuid, $pea0$Le pedís que espere y revise Soy Siglo por su cuenta.$pea0$, true, 2, $pea0$La asignación no es inmediata y la consulta ella.$pea0$, null::int, null),
-  ('2889f0e4-8dba-4b44-895a-22badbd812b6'::uuid, $pea0$Le decís que proponga otra organización.$pea0$, false, 3, $pea0$Todavía está dentro del plazo.$pea0$, null::int, null)
+  ('e5ff6e57-18b7-49cf-8c02-3b23b44fc497'::uuid, $pea0$Derivás el caso a Práctica Profesional.$pea0$, false, 3, $pea0$Se deriva recién pasados 10 días hábiles.$pea0$, null::int, null),
+  ('40a0eaf4-e0c4-44ed-847f-16f51de0e7d5'::uuid, $pea0$Le pedís que espere y revise Soy Siglo por su cuenta.$pea0$, true, 1, $pea0$La asignación no es inmediata y la consulta ella.$pea0$, null::int, null),
+  ('2889f0e4-8dba-4b44-895a-22badbd812b6'::uuid, $pea0$Le decís que proponga otra organización.$pea0$, false, 2, $pea0$Todavía está dentro del plazo.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '30cda9b7-7901-4ee0-83d5-5d0b753c85d8'::uuid)
 on conflict do nothing;
@@ -5158,9 +5158,9 @@ delete from public.opciones where pregunta_id = '3e485445-2a63-48b4-8a54-49b184a
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '3e485445-2a63-48b4-8a54-49b184ac3b74'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('632f7ca4-35f8-4227-81a7-97c42c36a3ff'::uuid, $pea0$Sí, porque es un estudio contable.$pea0$, false, 1, $pea0$El tutor no puede ser familiar directo.$pea0$, null::int, null),
-  ('32fa96af-3f05-4685-8872-1cc2e34017b2'::uuid, $pea0$No, porque el tutor es familiar directo.$pea0$, true, 2, $pea0$Podría ser ese estudio con otro tutor que cumpla los requisitos.$pea0$, null::int, null),
-  ('d1b83caa-cf04-46c3-86ad-df26c52b703e'::uuid, $pea0$Sí, si adjunta el título del padre.$pea0$, false, 3, $pea0$El vínculo familiar es causa de rechazo igual.$pea0$, null::int, null)
+  ('632f7ca4-35f8-4227-81a7-97c42c36a3ff'::uuid, $pea0$Sí, porque es un estudio contable.$pea0$, false, 3, $pea0$El tutor no puede ser familiar directo.$pea0$, null::int, null),
+  ('32fa96af-3f05-4685-8872-1cc2e34017b2'::uuid, $pea0$No, porque el tutor es familiar directo.$pea0$, true, 1, $pea0$Podría ser ese estudio con otro tutor que cumpla los requisitos.$pea0$, null::int, null),
+  ('d1b83caa-cf04-46c3-86ad-df26c52b703e'::uuid, $pea0$Sí, si adjunta el título del padre.$pea0$, false, 2, $pea0$El vínculo familiar es causa de rechazo igual.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '3e485445-2a63-48b4-8a54-49b184ac3b74'::uuid)
 on conflict do nothing;
@@ -5213,9 +5213,9 @@ delete from public.opciones where pregunta_id = 'c0a40456-3fb5-4198-8145-7b41dbc
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'c0a40456-3fb5-4198-8145-7b41dbc36d6e'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('ea8659db-54a0-4c63-826d-342b55e2846c'::uuid, $pea0$Que lo firme y lo suba a Canvas.$pea0$, false, 1, $pea0$El estudiante no firma ni presenta convenios.$pea0$, null::int, null),
-  ('020c4f73-1fce-4942-8a11-cd1308558861'::uuid, $pea0$Que el convenio se firma de forma digital en Soy Siglo, sin su intervención.$pea0$, true, 2, $pea0$Desde 1-2026 no se aceptan firmas manuscritas.$pea0$, null::int, null),
-  ('d9af2760-6258-4133-8fb2-f5b9c0f07c40'::uuid, $pea0$Que lo mande por mail a Empleabilidad.$pea0$, false, 3, $pea0$Ese correo no responde a estudiantes.$pea0$, null::int, null)
+  ('ea8659db-54a0-4c63-826d-342b55e2846c'::uuid, $pea0$Que lo firme y lo suba a Canvas.$pea0$, false, 3, $pea0$El estudiante no firma ni presenta convenios.$pea0$, null::int, null),
+  ('020c4f73-1fce-4942-8a11-cd1308558861'::uuid, $pea0$Que el convenio se firma de forma digital en Soy Siglo, sin su intervención.$pea0$, true, 1, $pea0$Desde 1-2026 no se aceptan firmas manuscritas.$pea0$, null::int, null),
+  ('d9af2760-6258-4133-8fb2-f5b9c0f07c40'::uuid, $pea0$Que lo mande por mail a Empleabilidad.$pea0$, false, 2, $pea0$Ese correo no responde a estudiantes.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'c0a40456-3fb5-4198-8145-7b41dbc36d6e'::uuid)
 on conflict do nothing;
@@ -5310,9 +5310,9 @@ delete from public.opciones where pregunta_id = '411612f1-3a3e-493f-8fb7-8922960
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '411612f1-3a3e-493f-8fb7-89229603e1e2'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('85789368-80ae-4472-80ac-269dddbcce2c'::uuid, $pea0$Desde el primer cuatrimestre.$pea0$, false, 1, $pea0$Recién desde el tercero.$pea0$, null::int, null),
-  ('7a7f26c9-d872-4986-8789-2d2861b7cbee'::uuid, $pea0$Desde el tercer cuatrimestre.$pea0$, true, 2, $pea0$Es obligatoria y no tiene costo.$pea0$, null::int, null),
-  ('a7da2ec3-0079-4eda-8a49-86e07c7589cf'::uuid, $pea0$Solo en el último año.$pea0$, false, 3, $pea0$Puede cursarla antes.$pea0$, null::int, null)
+  ('85789368-80ae-4472-80ac-269dddbcce2c'::uuid, $pea0$Desde el primer cuatrimestre.$pea0$, false, 2, $pea0$Recién desde el tercero.$pea0$, null::int, null),
+  ('7a7f26c9-d872-4986-8789-2d2861b7cbee'::uuid, $pea0$Desde el tercer cuatrimestre.$pea0$, true, 3, $pea0$Es obligatoria y no tiene costo.$pea0$, null::int, null),
+  ('a7da2ec3-0079-4eda-8a49-86e07c7589cf'::uuid, $pea0$Solo en el último año.$pea0$, false, 1, $pea0$Puede cursarla antes.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '411612f1-3a3e-493f-8fb7-89229603e1e2'::uuid)
 on conflict do nothing;
@@ -5365,9 +5365,9 @@ delete from public.opciones where pregunta_id = '63e50e46-62ee-43fb-88fe-eb74ad3
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '63e50e46-62ee-43fb-88fe-eb74ad3046c0'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('369bad22-047f-457f-8833-24faa46060d1'::uuid, $pea0$Pedir una nueva asignación.$pea0$, false, 1, $pea0$No se puede pedir otra asignación.$pea0$, null::int, null),
-  ('7f42979d-616e-4935-827c-f9b2058a1129'::uuid, $pea0$Proponer una organización con el formulario correspondiente.$pea0$, true, 2, $pea0$La propuesta tiene que cumplir los requisitos.$pea0$, null::int, null),
-  ('6ce61874-3433-4047-8b72-94bcd07e671f'::uuid, $pea0$Dejar la materia en pausa hasta que le asignen otra.$pea0$, false, 3, $pea0$No existe esa opción.$pea0$, null::int, null)
+  ('369bad22-047f-457f-8833-24faa46060d1'::uuid, $pea0$Pedir una nueva asignación.$pea0$, false, 2, $pea0$No se puede pedir otra asignación.$pea0$, null::int, null),
+  ('7f42979d-616e-4935-827c-f9b2058a1129'::uuid, $pea0$Proponer una organización con el formulario correspondiente.$pea0$, true, 3, $pea0$La propuesta tiene que cumplir los requisitos.$pea0$, null::int, null),
+  ('6ce61874-3433-4047-8b72-94bcd07e671f'::uuid, $pea0$Dejar la materia en pausa hasta que le asignen otra.$pea0$, false, 1, $pea0$No existe esa opción.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '63e50e46-62ee-43fb-88fe-eb74ad3046c0'::uuid)
 on conflict do nothing;
@@ -5386,9 +5386,9 @@ delete from public.opciones where pregunta_id = '6ffc1676-bf09-44a8-8388-0edb702
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '6ffc1676-bf09-44a8-8388-0edb702237d2'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('a2b26011-cc1e-422c-83f4-a624e8b17f4a'::uuid, $pea0$Un certificado laboral.$pea0$, false, 1, $pea0$Ese se pide en Práctica Profesional para empleados públicos.$pea0$, null::int, null),
-  ('fb277908-427f-44be-8b37-1b8e21c0b222'::uuid, $pea0$El Certificado Único de Discapacidad (CUD).$pea0$, true, 2, $pea0$Se adjunta en el formulario de Soy Siglo.$pea0$, null::int, null),
-  ('f7d79252-b213-4890-862e-797db8374356'::uuid, $pea0$Una nota del docente.$pea0$, false, 3, $pea0$El docente comunica la respuesta, no acredita la situación.$pea0$, null::int, null)
+  ('a2b26011-cc1e-422c-83f4-a624e8b17f4a'::uuid, $pea0$Un certificado laboral.$pea0$, false, 3, $pea0$Ese se pide en Práctica Profesional para empleados públicos.$pea0$, null::int, null),
+  ('fb277908-427f-44be-8b37-1b8e21c0b222'::uuid, $pea0$El Certificado Único de Discapacidad (CUD).$pea0$, true, 1, $pea0$Se adjunta en el formulario de Soy Siglo.$pea0$, null::int, null),
+  ('f7d79252-b213-4890-862e-797db8374356'::uuid, $pea0$Una nota del docente.$pea0$, false, 2, $pea0$El docente comunica la respuesta, no acredita la situación.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '6ffc1676-bf09-44a8-8388-0edb702237d2'::uuid)
 on conflict do nothing;
@@ -5441,9 +5441,9 @@ delete from public.opciones where pregunta_id = 'f304924c-8c67-4ef5-8bb5-b9b4b51
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'f304924c-8c67-4ef5-8bb5-b9b4b51e9b89'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('5c7fc43d-d173-4206-8975-c1f81aa6a42d'::uuid, $pea0$Que la vuelva a cargar.$pea0$, false, 1, $pea0$Todavía está dentro del plazo.$pea0$, null::int, null),
-  ('474e6074-f4f1-42bb-8544-ef895d6402f7'::uuid, $pea0$Que puede demorar hasta 7 días hábiles en verse.$pea0$, true, 2, $pea0$Es la demora entre Digital Admin y Documentos Digitales.$pea0$, null::int, null),
-  ('8c6b64db-519a-4f26-87e0-56607f6b3afc'::uuid, $pea0$Que la mande por el chat.$pea0$, false, 3, $pea0$El chat es para egresados con el trámite frenado.$pea0$, null::int, null)
+  ('5c7fc43d-d173-4206-8975-c1f81aa6a42d'::uuid, $pea0$Que la vuelva a cargar.$pea0$, false, 2, $pea0$Todavía está dentro del plazo.$pea0$, null::int, null),
+  ('474e6074-f4f1-42bb-8544-ef895d6402f7'::uuid, $pea0$Que puede demorar hasta 7 días hábiles en verse.$pea0$, true, 3, $pea0$Es la demora entre Digital Admin y Documentos Digitales.$pea0$, null::int, null),
+  ('8c6b64db-519a-4f26-87e0-56607f6b3afc'::uuid, $pea0$Que la mande por el chat.$pea0$, false, 1, $pea0$El chat es para egresados con el trámite frenado.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'f304924c-8c67-4ef5-8bb5-b9b4b51e9b89'::uuid)
 on conflict do nothing;
@@ -5462,9 +5462,9 @@ delete from public.opciones where pregunta_id = '450d12ed-65b6-4f3c-893a-ade5bc3
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '450d12ed-65b6-4f3c-893a-ade5bc3df653'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('11080a3c-ff4d-49a5-80dd-8eee4875df7e'::uuid, $pea0$Porque no tiene foto.$pea0$, false, 1, $pea0$Sí tiene foto.$pea0$, null::int, null),
-  ('6390d760-b970-4155-8d3d-b383c6806786'::uuid, $pea0$Porque no tiene la localidad y provincia de nacimiento.$pea0$, true, 2, $pea0$Se pide la foto del frente y dorso del DNI físico.$pea0$, null::int, null),
-  ('72300a75-7a66-4c38-8e71-0aa3f8d257c5'::uuid, $pea0$Porque está vencido.$pea0$, false, 3, $pea0$El problema es el dato que le falta.$pea0$, null::int, null)
+  ('11080a3c-ff4d-49a5-80dd-8eee4875df7e'::uuid, $pea0$Porque no tiene foto.$pea0$, false, 2, $pea0$Sí tiene foto.$pea0$, null::int, null),
+  ('6390d760-b970-4155-8d3d-b383c6806786'::uuid, $pea0$Porque no tiene la localidad y provincia de nacimiento.$pea0$, true, 3, $pea0$Se pide la foto del frente y dorso del DNI físico.$pea0$, null::int, null),
+  ('72300a75-7a66-4c38-8e71-0aa3f8d257c5'::uuid, $pea0$Porque está vencido.$pea0$, false, 1, $pea0$El problema es el dato que le falta.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '450d12ed-65b6-4f3c-893a-ade5bc3df653'::uuid)
 on conflict do nothing;
@@ -5517,9 +5517,9 @@ delete from public.opciones where pregunta_id = 'd6ae93ea-601c-4b94-8970-ec3f593
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'd6ae93ea-601c-4b94-8970-ec3f5937076e'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('31990e14-c286-4f5b-8d89-c59e2480b50d'::uuid, $pea0$Sí, porque tiene más de 25 años.$pea0$, false, 1, $pea0$Le falta el ciclo básico.$pea0$, null::int, null),
-  ('f12e594f-8611-4328-8e79-f2f440ca2810'::uuid, $pea0$No, porque necesita los primeros 3 años del nivel medio aprobados.$pea0$, true, 2, $pea0$El ciclo básico es indispensable.$pea0$, null::int, null),
-  ('297efa19-dc77-4363-8de1-eb777d60d753'::uuid, $pea0$Sí, si presenta un buen CV.$pea0$, false, 3, $pea0$El ciclo básico es requisito, no se compensa.$pea0$, null::int, null)
+  ('31990e14-c286-4f5b-8d89-c59e2480b50d'::uuid, $pea0$Sí, porque tiene más de 25 años.$pea0$, false, 2, $pea0$Le falta el ciclo básico.$pea0$, null::int, null),
+  ('f12e594f-8611-4328-8e79-f2f440ca2810'::uuid, $pea0$No, porque necesita los primeros 3 años del nivel medio aprobados.$pea0$, true, 3, $pea0$El ciclo básico es indispensable.$pea0$, null::int, null),
+  ('297efa19-dc77-4363-8de1-eb777d60d753'::uuid, $pea0$Sí, si presenta un buen CV.$pea0$, false, 1, $pea0$El ciclo básico es requisito, no se compensa.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'd6ae93ea-601c-4b94-8970-ec3f5937076e'::uuid)
 on conflict do nothing;
@@ -5538,9 +5538,9 @@ delete from public.opciones where pregunta_id = 'b552ad6c-9306-40eb-8575-5ea42f1
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'b552ad6c-9306-40eb-8575-5ea42f140073'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('ab1affb1-e2c4-4cb6-8aa9-e893c3fb3f99'::uuid, $pea0$Le decís que siga esperando.$pea0$, false, 1, $pea0$Ya pasó el plazo para consultar.$pea0$, null::int, null),
-  ('f6435874-b015-45ec-8004-9fa9cc2b1a7d'::uuid, $pea0$Derivás a Equivalencias con la tipificación de mayor de 25 años.$pea0$, true, 2, $pea0$Se consulta pasados 30 días hábiles.$pea0$, null::int, null),
-  ('d97fd15a-a4aa-4f93-89c6-9b245af0220e'::uuid, $pea0$Le pedís que vuelva a presentar todo.$pea0$, false, 3, $pea0$No hace falta: hay que consultar el estado.$pea0$, null::int, null)
+  ('ab1affb1-e2c4-4cb6-8aa9-e893c3fb3f99'::uuid, $pea0$Le decís que siga esperando.$pea0$, false, 2, $pea0$Ya pasó el plazo para consultar.$pea0$, null::int, null),
+  ('f6435874-b015-45ec-8004-9fa9cc2b1a7d'::uuid, $pea0$Derivás a Equivalencias con la tipificación de mayor de 25 años.$pea0$, true, 3, $pea0$Se consulta pasados 30 días hábiles.$pea0$, null::int, null),
+  ('d97fd15a-a4aa-4f93-89c6-9b245af0220e'::uuid, $pea0$Le pedís que vuelva a presentar todo.$pea0$, false, 1, $pea0$No hace falta: hay que consultar el estado.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'b552ad6c-9306-40eb-8575-5ea42f140073'::uuid)
 on conflict do nothing;
@@ -5821,9 +5821,9 @@ delete from public.opciones where pregunta_id = '1bb434ff-0a00-446f-85c2-5c9577e
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '1bb434ff-0a00-446f-85c2-5c9577e49f79'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('e46df738-41c8-46db-8721-fa773bdc7471'::uuid, $pea0$A Tesorería.$pea0$, false, 1, $pea0$Tesorería es para cuando no hay deuda real.$pea0$, null::int, null),
-  ('c2367d04-023f-49ff-8c5d-9513e7c6f74c'::uuid, $pea0$A SOPER, para analizar el motivo de la deuda.$pea0$, true, 2, $pea0$Con la tipificación "Análisis motivo de deuda".$pea0$, null::int, null),
-  ('8881455c-46a8-4f86-8207-3de28da927d4'::uuid, $pea0$A Administración.$pea0$, false, 3, $pea0$No es un tema de facturación.$pea0$, null::int, null)
+  ('e46df738-41c8-46db-8721-fa773bdc7471'::uuid, $pea0$A Tesorería.$pea0$, false, 2, $pea0$Tesorería es para cuando no hay deuda real.$pea0$, null::int, null),
+  ('c2367d04-023f-49ff-8c5d-9513e7c6f74c'::uuid, $pea0$A SOPER, para analizar el motivo de la deuda.$pea0$, true, 3, $pea0$Con la tipificación "Análisis motivo de deuda".$pea0$, null::int, null),
+  ('8881455c-46a8-4f86-8207-3de28da927d4'::uuid, $pea0$A Administración.$pea0$, false, 1, $pea0$No es un tema de facturación.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '1bb434ff-0a00-446f-85c2-5c9577e49f79'::uuid)
 on conflict do nothing;
@@ -5842,9 +5842,9 @@ delete from public.opciones where pregunta_id = '9c5287be-35a0-4c12-80ab-2ce49a9
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '9c5287be-35a0-4c12-80ab-2ce49a9ccc92'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('77c04e19-d110-45ec-8d55-8eb342997c6d'::uuid, $pea0$Que derive un ticket a Administración.$pea0$, false, 1, $pea0$Puede hacerlo él mismo.$pea0$, null::int, null),
-  ('64562817-3811-4f8b-8ad7-8a2ca98b2085'::uuid, $pea0$Que lo haga desde Pago Electrónico, asociando el CUIT en Datos de facturación.$pea0$, true, 2, $pea0$La factura llega a su correo.$pea0$, null::int, null),
-  ('eb02cd03-d14b-4111-85a7-2e79d721a450'::uuid, $pea0$Que no se puede.$pea0$, false, 3, $pea0$Sí se puede.$pea0$, null::int, null)
+  ('77c04e19-d110-45ec-8d55-8eb342997c6d'::uuid, $pea0$Que derive un ticket a Administración.$pea0$, false, 3, $pea0$Puede hacerlo él mismo.$pea0$, null::int, null),
+  ('64562817-3811-4f8b-8ad7-8a2ca98b2085'::uuid, $pea0$Que lo haga desde Pago Electrónico, asociando el CUIT en Datos de facturación.$pea0$, true, 1, $pea0$La factura llega a su correo.$pea0$, null::int, null),
+  ('eb02cd03-d14b-4111-85a7-2e79d721a450'::uuid, $pea0$Que no se puede.$pea0$, false, 2, $pea0$Sí se puede.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '9c5287be-35a0-4c12-80ab-2ce49a9ccc92'::uuid)
 on conflict do nothing;
@@ -5897,9 +5897,9 @@ delete from public.opciones where pregunta_id = 'ea6198ee-9a5f-458c-8588-7d905ea
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'ea6198ee-9a5f-458c-8588-7d905ea9dcc2'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('cba643da-9ae5-4be6-857c-e2a094f30a7b'::uuid, $pea0$Sí, porque aprobó 3 de 4.$pea0$, false, 1, $pea0$La Entrega 4 es obligatoria.$pea0$, null::int, null),
-  ('0caee289-f9b1-4c2e-89cc-523e289e275a'::uuid, $pea0$No, porque la Entrega 4 se aprueba obligatoriamente.$pea0$, true, 2, $pea0$Con 50 % o más.$pea0$, null::int, null),
-  ('187951bb-5401-4270-883e-2116ed351073'::uuid, $pea0$Sí, si tiene 75 % de asistencia.$pea0$, false, 3, $pea0$La asistencia no reemplaza la Entrega 4.$pea0$, null::int, null)
+  ('cba643da-9ae5-4be6-857c-e2a094f30a7b'::uuid, $pea0$Sí, porque aprobó 3 de 4.$pea0$, false, 2, $pea0$La Entrega 4 es obligatoria.$pea0$, null::int, null),
+  ('0caee289-f9b1-4c2e-89cc-523e289e275a'::uuid, $pea0$No, porque la Entrega 4 se aprueba obligatoriamente.$pea0$, true, 3, $pea0$Con 50 % o más.$pea0$, null::int, null),
+  ('187951bb-5401-4270-883e-2116ed351073'::uuid, $pea0$Sí, si tiene 75 % de asistencia.$pea0$, false, 1, $pea0$La asistencia no reemplaza la Entrega 4.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'ea6198ee-9a5f-458c-8588-7d905ea9dcc2'::uuid)
 on conflict do nothing;
@@ -5918,9 +5918,9 @@ delete from public.opciones where pregunta_id = '1536e3a4-822a-4206-8286-7a273ff
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '1536e3a4-822a-4206-8286-7a273ffb92f3'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('abeafa05-1a04-4578-80cb-73e0c8138f2c'::uuid, $pea0$Que derivás a Operativo SOA.$pea0$, false, 1, $pea0$No corresponde para el EFIP II.$pea0$, null::int, null),
-  ('256d75d8-9091-472c-8692-b7faa9592245'::uuid, $pea0$Que no corresponde extenderla para rendir el EFIP II.$pea0$, true, 2, $pea0$Es uno de los casos excluidos.$pea0$, null::int, null),
-  ('afb6bdf6-2ad9-4137-82c3-fce780b79c27'::uuid, $pea0$Que la pida al Profesor Director.$pea0$, false, 3, $pea0$La aprobación es del Director de Carrera, y igual no aplica.$pea0$, null::int, null)
+  ('abeafa05-1a04-4578-80cb-73e0c8138f2c'::uuid, $pea0$Que derivás a Operativo SOA.$pea0$, false, 2, $pea0$No corresponde para el EFIP II.$pea0$, null::int, null),
+  ('256d75d8-9091-472c-8692-b7faa9592245'::uuid, $pea0$Que no corresponde extenderla para rendir el EFIP II.$pea0$, true, 3, $pea0$Es uno de los casos excluidos.$pea0$, null::int, null),
+  ('afb6bdf6-2ad9-4137-82c3-fce780b79c27'::uuid, $pea0$Que la pida al Profesor Director.$pea0$, false, 1, $pea0$La aprobación es del Director de Carrera, y igual no aplica.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '1536e3a4-822a-4206-8286-7a273ffb92f3'::uuid)
 on conflict do nothing;
@@ -5973,9 +5973,9 @@ delete from public.opciones where pregunta_id = 'ceeae94f-8e64-4d6a-8cf8-083833b
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'ceeae94f-8e64-4d6a-8cf8-083833bf3696'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('5a1a9744-c219-4cff-86e6-2e49dc46112c'::uuid, $pea0$Sí, con una constancia laboral.$pea0$, false, 1, $pea0$Los motivos laborales no se consideran.$pea0$, null::int, null),
-  ('62c0bfe2-be59-44b5-8815-707a98cc0cd0'::uuid, $pea0$No: la virtual es solo para privados de la libertad o residentes en el exterior.$pea0$, true, 2, $pea0$No se aceptan motivos personales, económicos ni laborales.$pea0$, null::int, null),
-  ('052f1400-8a54-4b7e-8514-e48ff538f7df'::uuid, $pea0$Sí, si es de CAU Virtual.$pea0$, false, 3, $pea0$La defensa es presencial igual.$pea0$, null::int, null)
+  ('5a1a9744-c219-4cff-86e6-2e49dc46112c'::uuid, $pea0$Sí, con una constancia laboral.$pea0$, false, 3, $pea0$Los motivos laborales no se consideran.$pea0$, null::int, null),
+  ('62c0bfe2-be59-44b5-8815-707a98cc0cd0'::uuid, $pea0$No: la virtual es solo para privados de la libertad o residentes en el exterior.$pea0$, true, 1, $pea0$No se aceptan motivos personales, económicos ni laborales.$pea0$, null::int, null),
+  ('052f1400-8a54-4b7e-8514-e48ff538f7df'::uuid, $pea0$Sí, si es de CAU Virtual.$pea0$, false, 2, $pea0$La defensa es presencial igual.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'ceeae94f-8e64-4d6a-8cf8-083833bf3696'::uuid)
 on conflict do nothing;
@@ -5994,9 +5994,9 @@ delete from public.opciones where pregunta_id = '31001762-2d59-4a03-81a2-6400aa0
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '31001762-2d59-4a03-81a2-6400aa04af9a'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('501548f9-de21-4298-8ac5-6e5708a9d65e'::uuid, $pea0$60 %$pea0$, false, 1, $pea0$Ese es el peso de Seminario Final + CAE.$pea0$, null::int, null),
-  ('4d39091e-444d-4377-894d-39c722c3c707'::uuid, $pea0$40 %$pea0$, true, 2, $pea0$Y las dos instancias deben estar aprobadas.$pea0$, null::int, null),
-  ('12019a9b-3f7c-4783-8361-4fa983946350'::uuid, $pea0$100 %$pea0$, false, 3, $pea0$La nota combina las dos instancias.$pea0$, null::int, null)
+  ('501548f9-de21-4298-8ac5-6e5708a9d65e'::uuid, $pea0$60 %$pea0$, false, 3, $pea0$Ese es el peso de Seminario Final + CAE.$pea0$, null::int, null),
+  ('4d39091e-444d-4377-894d-39c722c3c707'::uuid, $pea0$40 %$pea0$, true, 1, $pea0$Y las dos instancias deben estar aprobadas.$pea0$, null::int, null),
+  ('12019a9b-3f7c-4783-8361-4fa983946350'::uuid, $pea0$100 %$pea0$, false, 2, $pea0$La nota combina las dos instancias.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '31001762-2d59-4a03-81a2-6400aa04af9a'::uuid)
 on conflict do nothing;
@@ -6049,9 +6049,9 @@ delete from public.opciones where pregunta_id = 'a9fa9a41-b6ee-423a-8703-a783a58
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'a9fa9a41-b6ee-423a-8703-a783a5882474'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('0706c49d-e24b-4031-881c-a3301239dd1c'::uuid, $pea0$Derivás a SOA.$pea0$, false, 1, $pea0$Ya no se deriva por este motivo.$pea0$, null::int, null),
-  ('e33f1b6f-597a-45f8-8333-64460e9e3cc1'::uuid, $pea0$La buscás en la plataforma de trámites digitales y se la reenviás.$pea0$, true, 2, $pea0$Podés copiar el enlace o compartirla por correo.$pea0$, null::int, null),
-  ('7cf87cfe-f10e-4d6c-863b-62fdf5cc2f78'::uuid, $pea0$Le pedís que inicie el trámite otra vez.$pea0$, false, 3, $pea0$El documento ya existe.$pea0$, null::int, null)
+  ('0706c49d-e24b-4031-881c-a3301239dd1c'::uuid, $pea0$Derivás a SOA.$pea0$, false, 3, $pea0$Ya no se deriva por este motivo.$pea0$, null::int, null),
+  ('e33f1b6f-597a-45f8-8333-64460e9e3cc1'::uuid, $pea0$La buscás en la plataforma de trámites digitales y se la reenviás.$pea0$, true, 1, $pea0$Podés copiar el enlace o compartirla por correo.$pea0$, null::int, null),
+  ('7cf87cfe-f10e-4d6c-863b-62fdf5cc2f78'::uuid, $pea0$Le pedís que inicie el trámite otra vez.$pea0$, false, 2, $pea0$El documento ya existe.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'a9fa9a41-b6ee-423a-8703-a783a5882474'::uuid)
 on conflict do nothing;
@@ -6070,9 +6070,9 @@ delete from public.opciones where pregunta_id = '6515bbfb-3ec2-4903-8390-fb5b37f
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '6515bbfb-3ec2-4903-8390-fb5b37f11365'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('43bd27e7-8090-45de-87a7-c305f5c0352d'::uuid, $pea0$Que lo imprima y lo firme él.$pea0$, false, 1, $pea0$Impreso pierde la validez como original.$pea0$, null::int, null),
-  ('fc6817c9-6cdd-4227-8f4a-d3b80db74765'::uuid, $pea0$Que el documento vale en formato digital y la empresa puede validar la firma online.$pea0$, true, 2, $pea0$Se comparte por medios digitales.$pea0$, null::int, null),
-  ('60c72eb9-c333-4c87-8daf-f4941d5f9c95'::uuid, $pea0$Que pida uno en papel a SOA.$pea0$, false, 3, $pea0$Se emite con firma digital.$pea0$, null::int, null)
+  ('43bd27e7-8090-45de-87a7-c305f5c0352d'::uuid, $pea0$Que lo imprima y lo firme él.$pea0$, false, 3, $pea0$Impreso pierde la validez como original.$pea0$, null::int, null),
+  ('fc6817c9-6cdd-4227-8f4a-d3b80db74765'::uuid, $pea0$Que el documento vale en formato digital y la empresa puede validar la firma online.$pea0$, true, 1, $pea0$Se comparte por medios digitales.$pea0$, null::int, null),
+  ('60c72eb9-c333-4c87-8daf-f4941d5f9c95'::uuid, $pea0$Que pida uno en papel a SOA.$pea0$, false, 2, $pea0$Se emite con firma digital.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '6515bbfb-3ec2-4903-8390-fb5b37f11365'::uuid)
 on conflict do nothing;
@@ -6125,9 +6125,9 @@ delete from public.opciones where pregunta_id = '8a1b1c52-149a-441e-8d22-ef6010c
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '8a1b1c52-149a-441e-8d22-ef6010c4ecdc'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('e4e71795-4ffa-4b7c-816e-c6063c7aa274'::uuid, $pea0$"Error Plataformas" a SITA.$pea0$, false, 1, $pea0$SITA no interviene en Klarway.$pea0$, null::int, null),
-  ('2b9ddae7-7e73-42cb-84d0-1be5f963c7fe'::uuid, $pea0$Con la tipificación correspondiente de Sistema Q.$pea0$, true, 2, $pea0$Klarway va por Sistema Q.$pea0$, null::int, null),
-  ('85236cc4-93fe-4a74-86d2-f93da0e1dbbc'::uuid, $pea0$No se deriva nunca.$pea0$, false, 3, $pea0$Se deriva por el circuito de Klarway.$pea0$, null::int, null)
+  ('e4e71795-4ffa-4b7c-816e-c6063c7aa274'::uuid, $pea0$"Error Plataformas" a SITA.$pea0$, false, 3, $pea0$SITA no interviene en Klarway.$pea0$, null::int, null),
+  ('2b9ddae7-7e73-42cb-84d0-1be5f963c7fe'::uuid, $pea0$Con la tipificación correspondiente de Sistema Q.$pea0$, true, 1, $pea0$Klarway va por Sistema Q.$pea0$, null::int, null),
+  ('85236cc4-93fe-4a74-86d2-f93da0e1dbbc'::uuid, $pea0$No se deriva nunca.$pea0$, false, 2, $pea0$Se deriva por el circuito de Klarway.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '8a1b1c52-149a-441e-8d22-ef6010c4ecdc'::uuid)
 on conflict do nothing;
@@ -6201,9 +6201,9 @@ delete from public.opciones where pregunta_id = '77a58429-e80c-4785-83bf-5a2b0fe
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '77a58429-e80c-4785-83bf-5a2b0fe0fb91'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('b25606e9-f125-4481-83d2-f336d03c496f'::uuid, $pea0$Derivás "Descarga de materia en Nuevo SAM".$pea0$, false, 1, $pea0$Todavía no pasaron 72 horas.$pea0$, null::int, null),
-  ('931f4b5f-d227-436e-8d3c-19306e6c2279'::uuid, $pea0$Le pedís que espere a que pasen 72 horas.$pea0$, true, 2, $pea0$Después, si sigue sin verla, se deriva.$pea0$, null::int, null),
-  ('cfbd21a1-1f94-46b6-8997-6fd3b293500a'::uuid, $pea0$Derivás a Contenido.$pea0$, false, 3, $pea0$Contenido no atiende demoras de descarga.$pea0$, null::int, null)
+  ('b25606e9-f125-4481-83d2-f336d03c496f'::uuid, $pea0$Derivás "Descarga de materia en Nuevo SAM".$pea0$, false, 2, $pea0$Todavía no pasaron 72 horas.$pea0$, null::int, null),
+  ('931f4b5f-d227-436e-8d3c-19306e6c2279'::uuid, $pea0$Le pedís que espere a que pasen 72 horas.$pea0$, true, 3, $pea0$Después, si sigue sin verla, se deriva.$pea0$, null::int, null),
+  ('cfbd21a1-1f94-46b6-8997-6fd3b293500a'::uuid, $pea0$Derivás a Contenido.$pea0$, false, 1, $pea0$Contenido no atiende demoras de descarga.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '77a58429-e80c-4785-83bf-5a2b0fe0fb91'::uuid)
 on conflict do nothing;
@@ -6298,9 +6298,9 @@ delete from public.opciones where pregunta_id = '5ab6aca1-0e7d-4b84-87ad-5d2e6be
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '5ab6aca1-0e7d-4b84-87ad-5d2e6bea1de0'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('a317a70d-f325-4c7c-8746-5a8a9712af2f'::uuid, $pea0$Sí, para que carguen la nota.$pea0$, false, 1, $pea0$No hay entrega registrada.$pea0$, null::int, null),
-  ('2cb094eb-a30c-4060-866e-26902a5bb0f1'::uuid, $pea0$No, porque nunca entregó la tarea.$pea0$, true, 2, $pea0$Es uno de los casos que no se derivan.$pea0$, null::int, null),
-  ('1618466d-ccbb-4359-872d-742f2fc99026'::uuid, $pea0$Sí, como excepción.$pea0$, false, 3, $pea0$No se piden excepciones.$pea0$, null::int, null)
+  ('a317a70d-f325-4c7c-8746-5a8a9712af2f'::uuid, $pea0$Sí, para que carguen la nota.$pea0$, false, 3, $pea0$No hay entrega registrada.$pea0$, null::int, null),
+  ('2cb094eb-a30c-4060-866e-26902a5bb0f1'::uuid, $pea0$No, porque nunca entregó la tarea.$pea0$, true, 1, $pea0$Es uno de los casos que no se derivan.$pea0$, null::int, null),
+  ('1618466d-ccbb-4359-872d-742f2fc99026'::uuid, $pea0$Sí, como excepción.$pea0$, false, 2, $pea0$No se piden excepciones.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '5ab6aca1-0e7d-4b84-87ad-5d2e6bea1de0'::uuid)
 on conflict do nothing;
@@ -6374,9 +6374,9 @@ delete from public.opciones where pregunta_id = 'eed45110-65a3-4927-83ff-1b227d0
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'eed45110-65a3-4927-83ff-1b227d0c874e'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('f4e1f119-6ee0-41f0-87e8-5fef28ee920e'::uuid, $pea0$Lo pide por correo antes del visado.$pea0$, false, 1, $pea0$Se genera solo.$pea0$, null::int, null),
-  ('8389e18e-db43-4bf5-8ad0-5666eecefb7d'::uuid, $pea0$Se genera automáticamente al pedir el visado.$pea0$, true, 2, $pea0$Solo se pide aparte si hay un problema.$pea0$, null::int, null),
-  ('d8867b89-e52f-48ab-8dcb-697ace84dc11'::uuid, $pea0$Lo pide al docente.$pea0$, false, 3, $pea0$No interviene el docente.$pea0$, null::int, null)
+  ('f4e1f119-6ee0-41f0-87e8-5fef28ee920e'::uuid, $pea0$Lo pide por correo antes del visado.$pea0$, false, 2, $pea0$Se genera solo.$pea0$, null::int, null),
+  ('8389e18e-db43-4bf5-8ad0-5666eecefb7d'::uuid, $pea0$Se genera automáticamente al pedir el visado.$pea0$, true, 3, $pea0$Solo se pide aparte si hay un problema.$pea0$, null::int, null),
+  ('d8867b89-e52f-48ab-8dcb-697ace84dc11'::uuid, $pea0$Lo pide al docente.$pea0$, false, 1, $pea0$No interviene el docente.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'eed45110-65a3-4927-83ff-1b227d0c874e'::uuid)
 on conflict do nothing;
@@ -6429,9 +6429,9 @@ delete from public.opciones where pregunta_id = '8fadabcc-54e3-4ecb-8179-8b50e12
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '8fadabcc-54e3-4ecb-8179-8b50e1256e14'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('4d66a9cc-aab4-4f8b-8166-dc3563ef0290'::uuid, $pea0$Le pedís que siga esperando.$pea0$, false, 1, $pea0$Ya pasó el plazo de notificación.$pea0$, null::int, null),
-  ('afffbeaf-c4bf-4068-8bbc-0594edb3f3ba'::uuid, $pea0$Derivás "Consulta sanciones" a SOA - Legalidad.$pea0$, true, 2, $pea0$Se validó que no hay notificación y pasó el plazo.$pea0$, null::int, null),
-  ('2ebde9ac-fa22-456b-8f5d-b364a5a9c664'::uuid, $pea0$Le decís que presente un Recurso Jerárquico.$pea0$, false, 3, $pea0$No se ofrece de manera proactiva.$pea0$, null::int, null)
+  ('4d66a9cc-aab4-4f8b-8166-dc3563ef0290'::uuid, $pea0$Le pedís que siga esperando.$pea0$, false, 2, $pea0$Ya pasó el plazo de notificación.$pea0$, null::int, null),
+  ('afffbeaf-c4bf-4068-8bbc-0594edb3f3ba'::uuid, $pea0$Derivás "Consulta sanciones" a SOA - Legalidad.$pea0$, true, 3, $pea0$Se validó que no hay notificación y pasó el plazo.$pea0$, null::int, null),
+  ('2ebde9ac-fa22-456b-8f5d-b364a5a9c664'::uuid, $pea0$Le decís que presente un Recurso Jerárquico.$pea0$, false, 1, $pea0$No se ofrece de manera proactiva.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '8fadabcc-54e3-4ecb-8179-8b50e1256e14'::uuid)
 on conflict do nothing;
@@ -6450,9 +6450,9 @@ delete from public.opciones where pregunta_id = '3c0a2d3f-367d-45c6-8f9c-9b1a87e
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '3c0a2d3f-367d-45c6-8f9c-9b1a87e84d86'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('6dcbf90e-6ece-44d6-8bb3-1d15b15c864c'::uuid, $pea0$En el Recurso Jerárquico.$pea0$, false, 1, $pea0$Ahí se analiza el video, pero no se ofrece prueba nueva.$pea0$, null::int, null),
-  ('e2a23310-dd7f-4174-8ac5-d68ff352f736'::uuid, $pea0$En el descargo.$pea0$, true, 2, $pea0$Es la única instancia para ofrecer prueba.$pea0$, null::int, null),
-  ('fa59f96e-fdaf-49e5-80ca-e9a9cd27ee10'::uuid, $pea0$Por HubSpot, en cualquier momento.$pea0$, false, 3, $pea0$No se reciben descargos por HubSpot.$pea0$, null::int, null)
+  ('6dcbf90e-6ece-44d6-8bb3-1d15b15c864c'::uuid, $pea0$En el Recurso Jerárquico.$pea0$, false, 2, $pea0$Ahí se analiza el video, pero no se ofrece prueba nueva.$pea0$, null::int, null),
+  ('e2a23310-dd7f-4174-8ac5-d68ff352f736'::uuid, $pea0$En el descargo.$pea0$, true, 3, $pea0$Es la única instancia para ofrecer prueba.$pea0$, null::int, null),
+  ('fa59f96e-fdaf-49e5-80ca-e9a9cd27ee10'::uuid, $pea0$Por HubSpot, en cualquier momento.$pea0$, false, 1, $pea0$No se reciben descargos por HubSpot.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '3c0a2d3f-367d-45c6-8f9c-9b1a87e84d86'::uuid)
 on conflict do nothing;
@@ -6505,9 +6505,9 @@ delete from public.opciones where pregunta_id = '78451171-d37b-43ab-8fcd-fe859db
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '78451171-d37b-43ab-8fcd-fe859dbbb29f'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('ca05dc23-fa62-4d38-855f-814b3008f93b'::uuid, $pea0$A Accesibilidad, con "Ajustes acordados por discapacidad".$pea0$, false, 1, $pea0$Eso es para la primera solicitud.$pea0$, null::int, null),
-  ('1c837996-471b-49b2-8c40-e5e03ba7d01f'::uuid, $pea0$A Sistema Q, con "Extensión de tiempo del examen – Discapacidad".$pea0$, true, 2, $pea0$Con fecha, tipo de examen y materia.$pea0$, null::int, null),
-  ('cab5e660-5507-4cee-8e37-dfa287cac3da'::uuid, $pea0$No hace falta derivar.$pea0$, false, 3, $pea0$Hay que pedirlo para cada examen.$pea0$, null::int, null)
+  ('ca05dc23-fa62-4d38-855f-814b3008f93b'::uuid, $pea0$A Accesibilidad, con "Ajustes acordados por discapacidad".$pea0$, false, 2, $pea0$Eso es para la primera solicitud.$pea0$, null::int, null),
+  ('1c837996-471b-49b2-8c40-e5e03ba7d01f'::uuid, $pea0$A Sistema Q, con "Extensión de tiempo del examen – Discapacidad".$pea0$, true, 3, $pea0$Con fecha, tipo de examen y materia.$pea0$, null::int, null),
+  ('cab5e660-5507-4cee-8e37-dfa287cac3da'::uuid, $pea0$No hace falta derivar.$pea0$, false, 1, $pea0$Hay que pedirlo para cada examen.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '78451171-d37b-43ab-8fcd-fe859dbbb29f'::uuid)
 on conflict do nothing;
@@ -6581,9 +6581,9 @@ delete from public.opciones where pregunta_id = 'a9e5a47f-d3e5-4f1c-8db6-ca03064
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'a9e5a47f-d3e5-4f1c-8db6-ca03064f1139'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('757c65f1-633c-46a0-8d00-f4f2bb8b3c62'::uuid, $pea0$Solo el analítico.$pea0$, false, 1, $pea0$Para las materias sin regla se pide más.$pea0$, null::int, null),
-  ('e7c5cf22-30af-403c-8d52-ac8e9544b215'::uuid, $pea0$El programa de la materia y los contenidos mínimos.$pea0$, true, 2, $pea0$Desde el signo + al lado de la materia.$pea0$, null::int, null),
-  ('c352d498-c26c-4a98-815a-522f51ac9db6'::uuid, $pea0$Una nota del docente de origen.$pea0$, false, 3, $pea0$No es lo que pide el portal.$pea0$, null::int, null)
+  ('757c65f1-633c-46a0-8d00-f4f2bb8b3c62'::uuid, $pea0$Solo el analítico.$pea0$, false, 3, $pea0$Para las materias sin regla se pide más.$pea0$, null::int, null),
+  ('e7c5cf22-30af-403c-8d52-ac8e9544b215'::uuid, $pea0$El programa de la materia y los contenidos mínimos.$pea0$, true, 1, $pea0$Desde el signo + al lado de la materia.$pea0$, null::int, null),
+  ('c352d498-c26c-4a98-815a-522f51ac9db6'::uuid, $pea0$Una nota del docente de origen.$pea0$, false, 2, $pea0$No es lo que pide el portal.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'a9e5a47f-d3e5-4f1c-8db6-ca03064f1139'::uuid)
 on conflict do nothing;
@@ -6602,9 +6602,9 @@ delete from public.opciones where pregunta_id = 'b4b90aa0-5d7f-47f4-89e3-5b5c711
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'b4b90aa0-5d7f-47f4-89e3-5b5c7110b177'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('8118edfb-b8a7-4360-8cf4-d61dae943c2f'::uuid, $pea0$Con su legajo y contraseña del Campus.$pea0$, false, 1, $pea0$Eso es para el seguimiento del asesor.$pea0$, null::int, null),
-  ('5e74ba18-9b1f-4706-8864-dd1737d8a17b'::uuid, $pea0$Con el número de solicitud y su DNI.$pea0$, true, 2, $pea0$El número llega por correo al terminar la carga.$pea0$, null::int, null),
-  ('b1dcb956-ac35-4aa0-8f6e-ae21ca7550b6'::uuid, $pea0$Solo con su nombre.$pea0$, false, 3, $pea0$No alcanza.$pea0$, null::int, null)
+  ('8118edfb-b8a7-4360-8cf4-d61dae943c2f'::uuid, $pea0$Con su legajo y contraseña del Campus.$pea0$, false, 2, $pea0$Eso es para el seguimiento del asesor.$pea0$, null::int, null),
+  ('5e74ba18-9b1f-4706-8864-dd1737d8a17b'::uuid, $pea0$Con el número de solicitud y su DNI.$pea0$, true, 3, $pea0$El número llega por correo al terminar la carga.$pea0$, null::int, null),
+  ('b1dcb956-ac35-4aa0-8f6e-ae21ca7550b6'::uuid, $pea0$Solo con su nombre.$pea0$, false, 1, $pea0$No alcanza.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'b4b90aa0-5d7f-47f4-89e3-5b5c7110b177'::uuid)
 on conflict do nothing;
@@ -6657,9 +6657,9 @@ delete from public.opciones where pregunta_id = 'f7d05d9f-6b8e-4372-8ad4-474a0e7
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'f7d05d9f-6b8e-4372-8ad4-474a0e7adc5f'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('411a7aba-7034-49c2-8836-22bde4110438'::uuid, $pea0$Que la Universidad todavía no lo revisó.$pea0$, false, 1, $pea0$La Universidad ya aprobó.$pea0$, null::int, null),
-  ('cd3720ad-5a6b-40ff-8aae-b8b27b3b6c52'::uuid, $pea0$Que la Universidad aprobó y falta la aprobación del tutor.$pea0$, true, 2, $pea0$El proceso está al 50 %.$pea0$, null::int, null),
-  ('6cebaa62-f4bb-403c-890a-75046d954407'::uuid, $pea0$Que fue rechazado.$pea0$, false, 3, $pea0$Los rechazados no se ven.$pea0$, null::int, null)
+  ('411a7aba-7034-49c2-8836-22bde4110438'::uuid, $pea0$Que la Universidad todavía no lo revisó.$pea0$, false, 3, $pea0$La Universidad ya aprobó.$pea0$, null::int, null),
+  ('cd3720ad-5a6b-40ff-8aae-b8b27b3b6c52'::uuid, $pea0$Que la Universidad aprobó y falta la aprobación del tutor.$pea0$, true, 1, $pea0$El proceso está al 50 %.$pea0$, null::int, null),
+  ('6cebaa62-f4bb-403c-890a-75046d954407'::uuid, $pea0$Que fue rechazado.$pea0$, false, 2, $pea0$Los rechazados no se ven.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'f7d05d9f-6b8e-4372-8ad4-474a0e7adc5f'::uuid)
 on conflict do nothing;
@@ -6678,9 +6678,9 @@ delete from public.opciones where pregunta_id = 'a70e128a-3ad5-4db8-8ea2-7146962
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'a70e128a-3ad5-4db8-8ea2-7146962fe338'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('dede8d93-d86f-44f6-80ab-d0f6130a654e'::uuid, $pea0$Que el estudiante entregó tarde.$pea0$, false, 1, $pea0$Se refiere al aprobador.$pea0$, null::int, null),
-  ('7b8b878e-51ad-4e6a-84bb-ecad9a1955eb'::uuid, $pea0$Que pasaron más de 3 días sin que haga la revisión.$pea0$, true, 2, $pea0$Permite seguir el avance de las aprobaciones.$pea0$, null::int, null),
-  ('6e873623-60d9-481c-828c-70cf316f20b3'::uuid, $pea0$Que venció la inscripción a la materia.$pea0$, false, 3, $pea0$No tiene relación.$pea0$, null::int, null)
+  ('dede8d93-d86f-44f6-80ab-d0f6130a654e'::uuid, $pea0$Que el estudiante entregó tarde.$pea0$, false, 2, $pea0$Se refiere al aprobador.$pea0$, null::int, null),
+  ('7b8b878e-51ad-4e6a-84bb-ecad9a1955eb'::uuid, $pea0$Que pasaron más de 3 días sin que haga la revisión.$pea0$, true, 3, $pea0$Permite seguir el avance de las aprobaciones.$pea0$, null::int, null),
+  ('6e873623-60d9-481c-828c-70cf316f20b3'::uuid, $pea0$Que venció la inscripción a la materia.$pea0$, false, 1, $pea0$No tiene relación.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'a70e128a-3ad5-4db8-8ea2-7146962fe338'::uuid)
 on conflict do nothing;
@@ -6733,9 +6733,9 @@ delete from public.opciones where pregunta_id = '77181a22-9cb5-4882-8d1e-20e82e0
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '77181a22-9cb5-4882-8d1e-20e82e03ed56'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('7324d0c9-8cf0-4a90-83e9-87d667747d57'::uuid, $pea0$Sí, se bonifica la matrícula.$pea0$, false, 1, $pea0$Necesita al menos una matrícula y un ticket pagos.$pea0$, null::int, null),
-  ('40cf17ff-341c-4ffc-87b7-4092a9baa766'::uuid, $pea0$No, porque necesita también un ticket de arancel pago.$pea0$, true, 2, $pea0$Con solo la matrícula no corresponde.$pea0$, null::int, null),
-  ('cf5fd82f-c01b-4db2-88e0-6d175c1fd1ba'::uuid, $pea0$Sí, si tiene materias aprobadas.$pea0$, false, 3, $pea0$Con materias aprobadas tampoco corresponde.$pea0$, null::int, null)
+  ('7324d0c9-8cf0-4a90-83e9-87d667747d57'::uuid, $pea0$Sí, se bonifica la matrícula.$pea0$, false, 3, $pea0$Necesita al menos una matrícula y un ticket pagos.$pea0$, null::int, null),
+  ('40cf17ff-341c-4ffc-87b7-4092a9baa766'::uuid, $pea0$No, porque necesita también un ticket de arancel pago.$pea0$, true, 1, $pea0$Con solo la matrícula no corresponde.$pea0$, null::int, null),
+  ('cf5fd82f-c01b-4db2-88e0-6d175c1fd1ba'::uuid, $pea0$Sí, si tiene materias aprobadas.$pea0$, false, 2, $pea0$Con materias aprobadas tampoco corresponde.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '77181a22-9cb5-4882-8d1e-20e82e03ed56'::uuid)
 on conflict do nothing;
@@ -6809,9 +6809,9 @@ delete from public.opciones where pregunta_id = '99464747-a564-489f-845b-2961a8d
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '99464747-a564-489f-845b-2961a8d47015'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('e89f38ee-7928-47ba-8fa7-dc8f1e37cb3e'::uuid, $pea0$Que se la devuelven si pide la baja.$pea0$, false, 1, $pea0$La matrícula no es reintegrable.$pea0$, null::int, null),
-  ('5553c946-8394-426d-8ef1-8e3bb46d7992'::uuid, $pea0$Que la matrícula no es reintegrable y que escuchás su situación.$pea0$, true, 2, $pea0$Cambiar de opinión no justifica un reintegro.$pea0$, null::int, null),
-  ('195d1b2a-55e0-4bb2-8047-982d13261c32'::uuid, $pea0$Que la anulás desde la botonera.$pea0$, false, 3, $pea0$No se ofrecen anulaciones como solución.$pea0$, null::int, null)
+  ('e89f38ee-7928-47ba-8fa7-dc8f1e37cb3e'::uuid, $pea0$Que se la devuelven si pide la baja.$pea0$, false, 3, $pea0$La matrícula no es reintegrable.$pea0$, null::int, null),
+  ('5553c946-8394-426d-8ef1-8e3bb46d7992'::uuid, $pea0$Que la matrícula no es reintegrable y que escuchás su situación.$pea0$, true, 1, $pea0$Cambiar de opinión no justifica un reintegro.$pea0$, null::int, null),
+  ('195d1b2a-55e0-4bb2-8047-982d13261c32'::uuid, $pea0$Que la anulás desde la botonera.$pea0$, false, 2, $pea0$No se ofrecen anulaciones como solución.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '99464747-a564-489f-845b-2961a8d47015'::uuid)
 on conflict do nothing;
@@ -6906,9 +6906,9 @@ delete from public.opciones where pregunta_id = 'b74c773a-4120-4cd3-8f24-a2fa2a8
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'b74c773a-4120-4cd3-8f24-a2fa2a8931ff'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('3d7a4be4-a182-4223-8da3-fe77d3814844'::uuid, $pea0$Que lo gestionás en el momento.$pea0$, false, 1, $pea0$No se ofrecen traspasos entre estudiantes.$pea0$, null::int, null),
-  ('f0f9e104-3d09-45b9-8091-551147812860'::uuid, $pea0$Que solo se hace si ella se da de baja, y eso lo analiza Grupo de Riesgo.$pea0$, true, 2, $pea0$Fuera de un pago mal imputado, implica la baja del cedente.$pea0$, null::int, null),
-  ('1d5c1f0b-85ec-4e5a-814e-a4dbc88aea67'::uuid, $pea0$Que no hace falta ningún acuerdo.$pea0$, false, 3, $pea0$Se pide un acuerdo firmado por los dos.$pea0$, null::int, null)
+  ('3d7a4be4-a182-4223-8da3-fe77d3814844'::uuid, $pea0$Que lo gestionás en el momento.$pea0$, false, 2, $pea0$No se ofrecen traspasos entre estudiantes.$pea0$, null::int, null),
+  ('f0f9e104-3d09-45b9-8091-551147812860'::uuid, $pea0$Que solo se hace si ella se da de baja, y eso lo analiza Grupo de Riesgo.$pea0$, true, 3, $pea0$Fuera de un pago mal imputado, implica la baja del cedente.$pea0$, null::int, null),
+  ('1d5c1f0b-85ec-4e5a-814e-a4dbc88aea67'::uuid, $pea0$Que no hace falta ningún acuerdo.$pea0$, false, 1, $pea0$Se pide un acuerdo firmado por los dos.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'b74c773a-4120-4cd3-8f24-a2fa2a8931ff'::uuid)
 on conflict do nothing;
@@ -6982,9 +6982,9 @@ delete from public.opciones where pregunta_id = '12c1c4bf-a57f-46c7-87c4-ae7a398
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, '12c1c4bf-a57f-46c7-87c4-ae7a398aff15'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('29ab9dde-f3a4-4dfd-843c-f1b2e8d18607'::uuid, $pea0$Derivás a Cobranzas.$pea0$, false, 1, $pea0$No es un error del sistema.$pea0$, null::int, null),
-  ('cafeabc2-fb8f-4b46-8e31-d5b79493079c'::uuid, $pea0$Le explicás que podrá sumar extras después de pagar su segunda matrícula.$pea0$, true, 2, $pea0$Los ingresantes no hacen materias extras.$pea0$, null::int, null),
-  ('0b6ed196-c556-490b-8c59-d740fdea99a7'::uuid, $pea0$Le generás el ticket a mano.$pea0$, false, 3, $pea0$No corresponde.$pea0$, null::int, null)
+  ('29ab9dde-f3a4-4dfd-843c-f1b2e8d18607'::uuid, $pea0$Derivás a Cobranzas.$pea0$, false, 2, $pea0$No es un error del sistema.$pea0$, null::int, null),
+  ('cafeabc2-fb8f-4b46-8e31-d5b79493079c'::uuid, $pea0$Le explicás que podrá sumar extras después de pagar su segunda matrícula.$pea0$, true, 3, $pea0$Los ingresantes no hacen materias extras.$pea0$, null::int, null),
+  ('0b6ed196-c556-490b-8c59-d740fdea99a7'::uuid, $pea0$Le generás el ticket a mano.$pea0$, false, 1, $pea0$No corresponde.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = '12c1c4bf-a57f-46c7-87c4-ae7a398aff15'::uuid)
 on conflict do nothing;
@@ -7037,9 +7037,9 @@ delete from public.opciones where pregunta_id = 'd4702993-ec97-4ebb-87ce-a4c8eea
 
 insert into public.opciones (id, pregunta_id, texto, es_correcta, orden, explicacion, posicion_correcta, grupo)
 select x.id, 'd4702993-ec97-4ebb-87ce-a4c8eea07793'::uuid, x.texto, x.correcta, x.orden, x.explicacion, x.posicion, x.grupo from (values
-  ('fb3e52f5-cd59-453f-8abe-b1a50b5b0376'::uuid, $pea0$Sí, porque ahora tiene la beca.$pea0$, false, 1, $pea0$Las becas no son retroactivas.$pea0$, null::int, null),
-  ('71010f40-2599-49f4-8da6-280858e4deba'::uuid, $pea0$No, porque pagó antes de que la beca estuviera vigente.$pea0$, true, 2, $pea0$Solo corresponde si estaba vigente al pagar.$pea0$, null::int, null),
-  ('72ee464c-aaa5-4667-84e0-27357d256e1a'::uuid, $pea0$Sí, si la pide en 48 horas.$pea0$, false, 3, $pea0$El plazo no cambia la vigencia.$pea0$, null::int, null)
+  ('fb3e52f5-cd59-453f-8abe-b1a50b5b0376'::uuid, $pea0$Sí, porque ahora tiene la beca.$pea0$, false, 3, $pea0$Las becas no son retroactivas.$pea0$, null::int, null),
+  ('71010f40-2599-49f4-8da6-280858e4deba'::uuid, $pea0$No, porque pagó antes de que la beca estuviera vigente.$pea0$, true, 1, $pea0$Solo corresponde si estaba vigente al pagar.$pea0$, null::int, null),
+  ('72ee464c-aaa5-4667-84e0-27357d256e1a'::uuid, $pea0$Sí, si la pide en 48 horas.$pea0$, false, 2, $pea0$El plazo no cambia la vigencia.$pea0$, null::int, null)
 ) as x(id, texto, correcta, orden, explicacion, posicion, grupo)
 where exists (select 1 from public.preguntas where id = 'd4702993-ec97-4ebb-87ce-a4c8eea07793'::uuid)
 on conflict do nothing;

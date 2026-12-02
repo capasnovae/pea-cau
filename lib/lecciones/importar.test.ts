@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { esquemaLeccion, esquemaLeccionV2, esLeccionV2, type LeccionV2 } from "../dominio/lecciones";
 import { z } from "zod";
-import { CURSOS, armarSqlLecciones, idDe, leerLeccion } from "./importar";
+import { CURSOS, armarSqlLecciones, idDe, leerLeccion, ordenOpciones } from "./importar";
 
 const md = `---
 titulo: "Cambio de modalidad"
@@ -376,5 +376,17 @@ describe("lecciones por tarjetas", () => {
   });
   it("arma el SQL con la versión 2", () => {
     expect(armarSqlLecciones([l])).toContain('"version":2');
+  });
+});
+
+describe("ordenOpciones", () => {
+  it("da una permutación estable de las posiciones", () => {
+    const o = ordenOpciones("pea-pregunta:x:1", 3);
+    expect([...o].sort()).toEqual([1, 2, 3]);
+    expect(ordenOpciones("pea-pregunta:x:1", 3)).toEqual(o);
+  });
+  it("reparte la opción correcta en todas las posiciones (no siempre la del medio)", () => {
+    const lugares = new Set(Array.from({ length: 30 }, (_, k) => ordenOpciones(`pea-pregunta:x:${k}`, 3)[1]));
+    expect(lugares).toEqual(new Set([1, 2, 3]));
   });
 });

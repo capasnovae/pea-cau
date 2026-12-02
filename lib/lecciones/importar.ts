@@ -288,6 +288,15 @@ export function idDe(clave: string): string {
 }
 const id = (clave: string) => `'${idDe(clave)}'::uuid`;
 
+/**
+ * Orden en pantalla (1, 2, 3…) de cada opción, en el orden en que están escritas. Es estable por pregunta
+ * pero cambia de una a otra: escritas a mano, la correcta quedaba casi siempre segunda.
+ */
+export function ordenOpciones(clave: string, cantidad: number): number[] {
+  const giro = createHash("md5").update(clave).digest().readUInt32BE(0) % cantidad;
+  return Array.from({ length: cantidad }, (_, k) => ((k + giro) % cantidad) + 1);
+}
+
 /** Un curso de capacitación en borrador por tema, con sus módulos, lecciones (fuente = artículo relevado) y Probalo. */
 export function armarSqlLecciones(lecciones: LeccionArchivo[]): string {
   const s: string[] = [
@@ -342,10 +351,15 @@ on conflict (id) do update set tipo = excluded.tipo, enunciado_md = excluded.enu
 where ${enBorrador};`);
       const valor = (v: string | number | undefined) =>
         v === undefined ? "null" : typeof v === "number" ? String(v) : literal(v);
+      // Única: la correcta no puede quedar siempre en el mismo lugar. Verdadero/Falso y ordenar mantienen su orden.
+      const orden =
+        p.tipo === "opcion_multiple"
+          ? ordenOpciones(`pea-pregunta:${l.slug}:${n + 1}`, p.opciones.length)
+          : p.opciones.map((_, k) => k + 1);
       const filas = p.opciones
         .map(
           (o, k) =>
-            `  (${id(`pea-opcion:${l.slug}:${n + 1}:${k + 1}`)}, ${literal(o.texto)}, ${o.correcta}, ${k + 1}, ${valor(o.explicacion)}, ${valor(o.posicion)}::int, ${valor(o.grupo)})`,
+            `  (${id(`pea-opcion:${l.slug}:${n + 1}:${k + 1}`)}, ${literal(o.texto)}, ${o.correcta}, ${orden[k]}, ${valor(o.explicacion)}, ${valor(o.posicion)}::int, ${valor(o.grupo)})`,
         )
         .join(",\n");
       s.push(`delete from public.opciones where pregunta_id = ${pid} and ${enBorrador};`);
