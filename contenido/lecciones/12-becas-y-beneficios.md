@@ -7,6 +7,10 @@ fuente: "rg-14-3-becas-y-beneficios"
 formato: "tarjetas"
 ---
 
+## video
+
+ruta: modulos/m08-becas-y-beneficios.mp4
+
 ## caso
 
 persona: Ezequiel

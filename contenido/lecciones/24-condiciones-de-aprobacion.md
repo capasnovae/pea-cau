@@ -7,6 +7,10 @@ fuente: "rg-4-5-sitema-de-evaluacion-de-los-aprendizajes-eva-21"
 formato: "tarjetas"
 ---
 
+## video
+
+ruta: modulos/m05-aprobacion.mp4
+
 ## caso
 
 persona: Rodrigo

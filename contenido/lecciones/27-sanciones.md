@@ -7,6 +7,10 @@ fuente: "rg-13-1-regimen-general-de-sanciones"
 formato: "tarjetas"
 ---
 
+## video
+
+ruta: modulos/m13-normas.mp4
+
 ## caso
 
 persona: Tamara

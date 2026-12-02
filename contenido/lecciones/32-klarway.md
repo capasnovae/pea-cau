@@ -7,6 +7,10 @@ fuente: "ln-klarway"
 formato: "tarjetas"
 ---
 
+## video
+
+ruta: modulos/m12-examenes-online.mp4
+
 ## caso
 
 persona: Ludmila

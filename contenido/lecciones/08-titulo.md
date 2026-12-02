@@ -7,6 +7,10 @@ fuente: "rg-12-5-proceso-de-titulacion"
 formato: "tarjetas"
 ---
 
+## video
+
+ruta: modulos/m10-titulo.mp4
+
 ## caso
 
 persona: Camila

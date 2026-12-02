@@ -7,6 +7,10 @@ fuente: "rg-3-1-modalidades-de-cursado"
 formato: "tarjetas"
 ---
 
+## video
+
+ruta: modulos/m02-modalidades.mp4
+
 ## caso
 
 persona: Agustina

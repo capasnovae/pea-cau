@@ -7,6 +7,10 @@ fuente: "rg-5-2-inscripcion-a-materias"
 formato: "tarjetas"
 ---
 
+## video
+
+ruta: modulos/m03-cursado.mp4
+
 ## caso
 
 persona: Bruno

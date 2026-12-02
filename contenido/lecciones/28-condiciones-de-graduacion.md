@@ -7,6 +7,10 @@ fuente: "rg-12-1-condiciones-para-la-graduacion"
 formato: "tarjetas"
 ---
 
+## video
+
+ruta: modulos/m09-trabajo-final.mp4
+
 ## caso
 
 persona: Natalia

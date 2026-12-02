@@ -7,6 +7,10 @@ fuente: "ln-gabinete-de-bienestar-1"
 formato: "tarjetas"
 ---
 
+## video
+
+ruta: modulos/m14-acompanamiento.mp4
+
 ## caso
 
 persona: Abril

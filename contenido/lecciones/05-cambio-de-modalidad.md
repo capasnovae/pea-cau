@@ -9,7 +9,7 @@ formato: "tarjetas"
 
 ## video
 
-ruta: lecciones/05-cambio-de-modalidad.mp4
+ruta: modulos/m15-tramites.mp4
 
 ## caso
 

@@ -7,6 +7,10 @@ fuente: "ln-portal-de-estudiantes"
 formato: "tarjetas"
 ---
 
+## video
+
+ruta: modulos/m11-portal-y-aula.mp4
+
 ## caso
 
 persona: Kevin

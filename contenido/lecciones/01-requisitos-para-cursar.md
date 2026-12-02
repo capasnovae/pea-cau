@@ -7,6 +7,10 @@ fuente: "rg-2-5-requisitos-para-cursado"
 formato: "tarjetas"
 ---
 
+## video
+
+ruta: modulos/m01-ingreso.mp4
+
 ## caso
 
 persona: Sofía

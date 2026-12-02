@@ -7,6 +7,10 @@ fuente: "rg-14-4-normas-arancelarias"
 formato: "tarjetas"
 ---
 
+## video
+
+ruta: modulos/m07-aranceles-y-pagos.mp4
+
 ## caso
 
 persona: Matías

@@ -7,6 +7,10 @@ fuente: "rg-4-5-sitema-de-evaluacion-de-los-aprendizajes-eva-21"
 formato: "tarjetas"
 ---
 
+## video
+
+ruta: modulos/m06-materias-especiales.mp4
+
 ## caso
 
 persona: Andrés
