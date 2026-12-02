@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import { decidirRedireccion, destinoInactivo, esRutaPublica } from "./acceso";
 
 describe("decidirRedireccion", () => {
+  it("deja pasar sin sesión la llamada diaria que mantiene activa la base", () => {
+    expect(decidirRedireccion("/api/mantener-activa", "anonimo")).toBeNull();
+  });
   it("manda al anónimo a ingresar", () => {
     expect(decidirRedireccion("/inicio", "anonimo")).toBe("/ingresar");
   });

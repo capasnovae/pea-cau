@@ -8,6 +8,8 @@ const RUTAS_PUBLICAS = [
   "/auth/confirm",
   "/verificar",
   "/salir",
+  // Llamada diaria de Vercel: con el plan gratis, Supabase pausa el proyecto tras 7 días sin uso
+  "/api/mantener-activa",
 ];
 
 export function esRutaPublica(ruta: string): boolean {
